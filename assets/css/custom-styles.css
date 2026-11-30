@@ -40421,7 +40421,8 @@ button.ocs__hub-card {
 }
 
 .ncs-media {
-  width: min(1280px, 92vw);
+  width: 100%;
+  max-width: 1280px;
   margin: 1.5rem auto 4.5rem;
   padding: 0 1.5rem;
   color: #ffffff;
@@ -40749,7 +40750,8 @@ button.ocs__hub-card {
 }
 
 .ncs-event-detail {
-  width: min(1120px, 92vw);
+  width: 100%;
+  max-width: 1120px;
   margin: 1.5rem auto 4.5rem;
   padding: 0 1.5rem;
   color: #ffffff;

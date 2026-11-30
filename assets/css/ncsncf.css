@@ -3668,6 +3668,14 @@ body.ncsncf p {
   margin-top: 1rem;
 }
 
+.page-content > .wrapper {
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+}
+
 .ncsncf .ncsncf__announcement {
   background: var(--ncsncf-band);
   color: var(--ncsncf-on-band);
@@ -4509,7 +4517,8 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 
 .ncs-media {
-  width: min(1280px, 92vw);
+  width: 100%;
+  max-width: 1280px;
   margin: 1.5rem auto 4.5rem;
   padding: 0 1.5rem;
   color: #ffffff;
@@ -4837,7 +4846,8 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 
 .ncs-event-detail {
-  width: min(1120px, 92vw);
+  width: 100%;
+  max-width: 1120px;
   margin: 1.5rem auto 4.5rem;
   padding: 0 1.5rem;
   color: #ffffff;

@@ -62,3 +62,12 @@ $ncsncf-split-breakpoint: 54rem;
     margin-top: 1rem;
   }
 }
+
+// Ensure Minima page-content wrapper accommodates full-width NCSNCF sections without right-overflow
+.page-content > .wrapper {
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+}

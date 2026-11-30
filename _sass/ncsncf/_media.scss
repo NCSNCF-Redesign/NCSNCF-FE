@@ -13,7 +13,8 @@
   $media-border: rgba(247, 238, 223, 0.22);
   $media-border-strong: rgba(247, 238, 223, 0.42);
 
-  width: min(1280px, 92vw);
+  width: 100%;
+  max-width: 1280px;
   margin: 1.5rem auto 4.5rem;
   padding: 0 1.5rem;
   color: $media-ink-bright;
