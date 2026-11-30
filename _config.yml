@@ -89,6 +89,7 @@ minima:
     - navigation/about.md
     - calendar.html
     - gallery.html
+    - media.html
     - resources.html
 
 # ==========================================

@@ -73,7 +73,8 @@ show_reading_time: false
 
   <div class="ncs-dialog-actions">
     <button type="button" id="download-ics" class="ocs__btn ncs-btn" hidden>Add to Calendar (.ics)</button>
-    <a id="detail-rsvp-link" class="ocs__btn ncs-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Register / More Info</a>
+    <a id="detail-rsvp-page-link" class="ocs__btn ncs-btn" href="{{ '/event/' | relative_url }}">RSVP / Event Details &rarr;</a>
+    <a id="detail-rsvp-link" class="ocs__btn ncs-btn ncs-btn-surface" href="#" target="_blank" rel="noopener noreferrer" hidden>External Registration</a>
     <button type="button" id="close-details-bottom" class="ocs__btn ncs-btn ncs-btn-secondary">Close Details</button>
   </div>
 </dialog>
@@ -445,6 +446,13 @@ show_reading_time: false
       setOptionalRow('detail-accessibility-row', 'detail-accessibility', item.accessibility);
       setOptionalRow('detail-cost-row', 'detail-cost', item.cost);
 
+      const rsvpPageLink = document.getElementById('detail-rsvp-page-link');
+      if (rsvpPageLink) {
+        const eventId = item.id || '';
+        const eventTitle = encodeURIComponent(item.title || '');
+        rsvpPageLink.href = `{{ '/event/' | relative_url }}?id=${encodeURIComponent(eventId)}&title=${eventTitle}`;
+      }
+
       const rsvpLink = document.getElementById('detail-rsvp-link');
       if (item.rsvpUrl) {
         rsvpLink.href = item.rsvpUrl;
@@ -543,11 +551,22 @@ show_reading_time: false
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'ocs__btn ncs-btn';
-      button.textContent = 'View Details';
+      button.textContent = 'View Quick Details';
       button.setAttribute('aria-label', `View details for ${item.title || 'event'}`);
       button.addEventListener('click', () => showDetails(item));
 
-      card.append(pillRow, title, metaList, description, button);
+      const rsvpBtn = document.createElement('a');
+      rsvpBtn.className = 'ocs__btn ncs-btn';
+      rsvpBtn.style.marginTop = '0.5rem';
+      rsvpBtn.style.display = 'block';
+      rsvpBtn.style.textAlign = 'center';
+      rsvpBtn.style.textDecoration = 'none';
+      const eventId = item.id || '';
+      const eventTitle = encodeURIComponent(item.title || '');
+      rsvpBtn.href = `{{ '/event/' | relative_url }}?id=${encodeURIComponent(eventId)}&title=${eventTitle}`;
+      rsvpBtn.textContent = 'RSVP / Event Page →';
+
+      card.append(pillRow, title, metaList, description, button, rsvpBtn);
       return card;
     }
 

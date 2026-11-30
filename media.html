@@ -1,0 +1,502 @@
+---
+layout: post
+title: Media & Publicity Hub
+permalink: /media/
+comments: false
+show_reading_time: false
+---
+
+<section class="ncs-media" aria-labelledby="ncs-media-title">
+  <!-- Header -->
+  <header class="ncs-media__header">
+    <h1 id="ncs-media-title" class="ncs-media__title">Media &amp; Publicity Hub</h1>
+    <p class="ncs-media__subtitle">
+      Explore news articles, press coverage, photo features, and videos highlighting the athletes, caregivers, and community programs of the North County Special Needs Community Foundation.
+    </p>
+  </header>
+
+  <!-- Admin / Tony Rubino Bar (Shown dynamically if authorized) -->
+  <div id="media-admin-bar" class="ncs-media__admin-bar">
+    <div class="ncs-media__admin-info">
+      <span>🛡️</span>
+      <span><strong>President &amp; Editor Controls:</strong> Welcome, Tony Rubino / Staff. You can publish, modify, or remove press coverage items.</span>
+    </div>
+    <button type="button" id="toggle-add-media-btn" class="ocs__btn ncs-btn">
+      + Add Press / Media Item
+    </button>
+  </div>
+
+  <!-- Admin Add / Edit Panel -->
+  <div id="media-admin-panel" class="ncs-media__admin-panel">
+    <h3 id="media-panel-heading">Add Press Coverage or Media Item</h3>
+    <form id="media-item-form">
+      <input type="hidden" id="media-edit-id" value="">
+      
+      <div class="ncs-media-group">
+        <label for="media-input-title">Headline / Title *</label>
+        <input type="text" id="media-input-title" placeholder="e.g. Poway Padres Softball Team Wins Championship" required>
+      </div>
+
+      <div class="ncs-media-group">
+        <label for="media-input-date">Publication Date *</label>
+        <input type="date" id="media-input-date" required>
+      </div>
+
+      <div class="ncs-media-group">
+        <label for="media-input-category">Category *</label>
+        <select id="media-input-category" required>
+          <option value="Article">Article</option>
+          <option value="Video">Video</option>
+          <option value="Press Release">Press Release</option>
+          <option value="Photo Gallery">Photo Gallery</option>
+        </select>
+      </div>
+
+      <div class="ncs-media-group">
+        <label for="media-input-source">Source / Publication Name</label>
+        <input type="text" id="media-input-source" placeholder="e.g. San Diego Union-Tribune">
+      </div>
+
+      <div class="ncs-media-group">
+        <label for="media-input-url">Link URL (Article / Video Link)</label>
+        <input type="url" id="media-input-url" placeholder="https://...">
+      </div>
+
+      <div class="ncs-media-group">
+        <label for="media-input-thumbnail">Image / Thumbnail URL</label>
+        <input type="url" id="media-input-thumbnail" placeholder="https://... (or leave blank for placeholder)">
+      </div>
+
+      <div class="ncs-media-group">
+        <label for="media-input-author">Author / Byline</label>
+        <input type="text" id="media-input-author" placeholder="e.g. Tony Rubino or Staff Reporter">
+      </div>
+
+      <div class="ncs-media-group ncs-media-group--full">
+        <label for="media-input-summary">Summary / Description</label>
+        <textarea id="media-input-summary" rows="3" placeholder="Brief overview of the article, segment, or press announcement..."></textarea>
+      </div>
+
+      <div class="ncs-media-actions">
+        <button type="button" id="cancel-media-btn" class="ocs__btn ncs-btn-secondary">Cancel</button>
+        <button type="submit" id="save-media-btn" class="ocs__btn ncs-btn">Save Article</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Filter & Sort Toolbar -->
+  <div class="ncs-media__toolbar" role="toolbar" aria-label="Media filtering and sorting">
+    <div class="ncs-media__categories" role="group" aria-label="Filter media by category">
+      <button type="button" class="ncs-media__filter-btn is-active" data-cat="all">All Coverage</button>
+      <button type="button" class="ncs-media__filter-btn" data-cat="Article">Articles</button>
+      <button type="button" class="ncs-media__filter-btn" data-cat="Video">Videos</button>
+      <button type="button" class="ncs-media__filter-btn" data-cat="Press Release">Press Releases</button>
+      <button type="button" class="ncs-media__filter-btn" data-cat="Photo Gallery">Photos</button>
+    </div>
+
+    <div class="ncs-media__sort-wrap">
+      <label for="media-sort-select">Sort by:</label>
+      <select id="media-sort-select">
+        <option value="date_desc">Date: Newest First</option>
+        <option value="date_asc">Date: Oldest First</option>
+        <option value="title_asc">Title: A &rarr; Z</option>
+        <option value="title_desc">Title: Z &rarr; A</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Media Grid -->
+  <div id="media-grid" class="ncs-media__grid" aria-live="polite">
+    <div class="ncs-media__empty">
+      <h3>Loading media &amp; press coverage...</h3>
+      <p>Please wait while we connect to the media library.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Include Footer -->
+{% include ncsncf/footer.html %}
+
+<script type="module">
+  import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+
+  // Fallback items in case backend is offline or loading
+  const FALLBACK_MEDIA = [
+    {
+      id: "fallback-1",
+      title: "Poway Padres Softball Team Celebrates Gold Medal Season",
+      date: "2026-10-15",
+      category: "Article",
+      source: "San Diego Union-Tribune",
+      url: "https://www.sandiegouniontribune.com",
+      summary: "Athletes with special needs and volunteer coaches from Poway finish an undefeated season, inspiring community members across North County.",
+      thumbnail: "{{ site.baseurl }}/images/gallery/poway-padres-gold-medal.jpg",
+      author: "Sports Desk"
+    },
+    {
+      id: "fallback-2",
+      title: "Monte Vista Independent Living Housing Project Groundbreaking",
+      date: "2026-09-22",
+      category: "Article",
+      source: "Poway News Chieftain",
+      url: "https://www.sandiegouniontribune.com/pomerado-news",
+      summary: "Foundation President Tony Rubino and local civic leaders unveil blueprints for affordable, supported independent housing in North County.",
+      thumbnail: "{{ site.baseurl }}/images/gallery/community-fundrasing-event.jpg",
+      author: "Local News Staff"
+    },
+    {
+      id: "fallback-3",
+      title: "FOX 5 San Diego Feature: Building Community for Special Needs Families",
+      date: "2026-08-10",
+      category: "Video",
+      source: "FOX 5 San Diego",
+      url: "https://fox5sandiego.com",
+      summary: "Special broadcast highlighting NCSNCF's recreational tournaments, weekend socials, and life-skills workshops for adults with disabilities.",
+      thumbnail: "{{ site.baseurl }}/images/NCSNCF.jpg",
+      author: "Community News"
+    },
+    {
+      id: "fallback-4",
+      title: "Two Decades of Inclusion: Celebrating 20 Years of NCSNCF",
+      date: "2026-06-04",
+      category: "Press Release",
+      source: "NCSNCF Official Press",
+      url: "{{ site.baseurl }}/about/",
+      summary: "Official foundation statement marking 20 years of humanitarian service, athletic programs, and caregiver retreat weekends across Poway and Ramona.",
+      thumbnail: "{{ site.baseurl }}/images/gallery/celebrating-20-years.jpg",
+      author: "Tony Rubino"
+    },
+    {
+      id: "fallback-5",
+      title: "Annual Caregiver Retreat in Julian Offers Rest and Respite",
+      date: "2026-05-18",
+      category: "Photo Gallery",
+      source: "North County Community Voice",
+      url: "{{ site.baseurl }}/gallery/",
+      summary: "Photographic retrospective of the annual mountain retreat providing respite, friendship, and collaborative circles for family caregivers.",
+      thumbnail: "{{ site.baseurl }}/images/gallery/group-photo.jpg",
+      author: "Staff Reporter"
+    },
+    {
+      id: "fallback-6",
+      title: "NBC 7 San Diego: Softball League Connects Neurodivergent Youth",
+      date: "2026-03-12",
+      category: "Video",
+      source: "NBC 7 San Diego",
+      url: "https://www.nbcsandiego.com",
+      summary: "Inspiring video interview with athletes, parents, and community volunteers highlighting the transformative impact of inclusive sports.",
+      thumbnail: "{{ site.baseurl }}/images/gallery/bowling-party-1.jpg",
+      author: "NBC 7 Spotlight"
+    }
+  ];
+
+  let mediaItems = [];
+  let currentCategory = 'all';
+  let currentSort = 'date_desc';
+  let isAuthorizedEditor = false;
+
+  async function checkPermissions() {
+    try {
+      const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
+      if (res.ok) {
+        const user = await res.json();
+        const uid = (user.uid || '').toLowerCase();
+        const name = (user.name || '').toLowerCase();
+        const role = (user.role || '').toLowerCase();
+
+        if (user.is_admin || role === 'admin' || role === 'teacher' || role === 'staff' ||
+            uid.includes('tony') || uid.includes('rubino') || name.includes('tony') || name.includes('rubino')) {
+          isAuthorizedEditor = true;
+          const adminBar = document.getElementById('media-admin-bar');
+          if (adminBar) adminBar.style.display = 'flex';
+        }
+      }
+    } catch (err) {
+      console.warn("Could not verify permissions for media hub:", err);
+    }
+  }
+
+  async function fetchMedia() {
+    try {
+      const url = `${pythonURI}/api/media-hub?category=${encodeURIComponent(currentCategory)}&sort=${encodeURIComponent(currentSort)}`;
+      const res = await fetch(url, fetchOptions);
+      if (res.ok) {
+        const data = await res.json();
+        mediaItems = (Array.isArray(data) && data.length > 0) ? data : FALLBACK_MEDIA;
+      } else {
+        mediaItems = FALLBACK_MEDIA;
+      }
+    } catch (e) {
+      console.warn("Network error fetching media hub, using fallback items:", e);
+      mediaItems = FALLBACK_MEDIA;
+    }
+
+    renderMediaGrid();
+  }
+
+  function filterAndSortLocal(items) {
+    let list = [...items];
+
+    if (currentCategory && currentCategory !== 'all') {
+      list = list.filter(item => (item.category || '').toLowerCase() === currentCategory.toLowerCase());
+    }
+
+    list.sort((a, b) => {
+      if (currentSort === 'date_asc') {
+        return (a.date || '').localeCompare(b.date || '');
+      } else if (currentSort === 'title_asc') {
+        return (a.title || '').localeCompare(b.title || '');
+      } else if (currentSort === 'title_desc') {
+        return (b.title || '').localeCompare(a.title || '');
+      } else {
+        // date_desc
+        return (b.date || '').localeCompare(a.date || '');
+      }
+    });
+
+    return list;
+  }
+
+  function formatDate(isoStr) {
+    if (!isoStr) return 'Date TBD';
+    const parts = isoStr.split('-');
+    if (parts.length === 3) {
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    return isoStr;
+  }
+
+  function renderMediaGrid() {
+    const grid = document.getElementById('media-grid');
+    if (!grid) return;
+
+    const displayed = filterAndSortLocal(mediaItems);
+    grid.innerHTML = '';
+
+    if (displayed.length === 0) {
+      grid.innerHTML = `
+        <div class="ncs-media__empty">
+          <h3>No Media Coverage Found</h3>
+          <p>No articles or videos match the selected category.</p>
+        </div>
+      `;
+      return;
+    }
+
+    displayed.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'ncs-media__card';
+
+      const catLower = (item.category || 'Article').toLowerCase().replace(/\s+/g, '-');
+      const badgeClass = `ncs-media__badge--${catLower}`;
+      const placeholderImg = `https://placehold.co/600x400/604140/f7eedf?text=${encodeURIComponent(item.category || 'Press')}`;
+      const thumb = item.thumbnail || placeholderImg;
+      const formattedDate = formatDate(item.date);
+      const linkUrl = item.url || '#';
+
+      card.innerHTML = `
+        <div class="ncs-media__card-media">
+          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${placeholderImg}';" loading="lazy">
+          <span class="ncs-media__badge ${badgeClass}">${escapeHtml(item.category || 'Article')}</span>
+        </div>
+        <div class="ncs-media__card-body">
+          <div class="ncs-media__card-meta">
+            <span>📅 ${escapeHtml(formattedDate)}</span>
+            ${item.source ? `<span>📰 ${escapeHtml(item.source)}</span>` : ''}
+            ${item.author ? `<span>✍️ ${escapeHtml(item.author)}</span>` : ''}
+          </div>
+          <h2 class="ncs-media__card-title">
+            <a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+          </h2>
+          <p class="ncs-media__card-desc">${escapeHtml(item.summary || 'Click below to read full coverage.')}</p>
+          <div class="ncs-media__card-footer">
+            <a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="ocs__btn ncs-btn">
+              ${item.category === 'Video' ? 'Watch Video &rarr;' : (item.category === 'Photo Gallery' ? 'View Photos &rarr;' : 'Read Article &rarr;')}
+            </a>
+            ${isAuthorizedEditor ? `
+              <div class="ncs-media__card-admin-actions">
+                <button type="button" class="ocs__btn ncs-btn-secondary btn-edit-media" data-id="${escapeHtml(item.id)}">Edit</button>
+                <button type="button" class="ocs__btn ncs-btn-secondary btn-delete-media" data-id="${escapeHtml(item.id)}" style="background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #ffb4ab;">Delete</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      if (isAuthorizedEditor) {
+        const editBtn = card.querySelector('.btn-edit-media');
+        const delBtn = card.querySelector('.btn-delete-media');
+
+        if (editBtn) {
+          editBtn.addEventListener('click', () => openEditPanel(item));
+        }
+        if (delBtn) {
+          delBtn.addEventListener('click', () => handleDeleteItem(item.id));
+        }
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  function openEditPanel(item) {
+    const panel = document.getElementById('media-admin-panel');
+    const heading = document.getElementById('media-panel-heading');
+    if (!panel) return;
+
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth' });
+
+    if (item) {
+      heading.textContent = `Edit Press Item: ${item.title}`;
+      document.getElementById('media-edit-id').value = item.id || '';
+      document.getElementById('media-input-title').value = item.title || '';
+      document.getElementById('media-input-date').value = item.date || '';
+      document.getElementById('media-input-category').value = item.category || 'Article';
+      document.getElementById('media-input-source').value = item.source || '';
+      document.getElementById('media-input-url').value = item.url || '';
+      document.getElementById('media-input-thumbnail').value = item.thumbnail || '';
+      document.getElementById('media-input-author').value = item.author || '';
+      document.getElementById('media-input-summary').value = item.summary || '';
+    } else {
+      heading.textContent = 'Add Press Coverage or Media Item';
+      document.getElementById('media-item-form').reset();
+      document.getElementById('media-edit-id').value = '';
+    }
+  }
+
+  async function handleSaveItem(e) {
+    e.preventDefault();
+    const id = document.getElementById('media-edit-id').value;
+    const isEdit = Boolean(id);
+
+    const payload = {
+      id: id || undefined,
+      title: document.getElementById('media-input-title').value.trim(),
+      date: document.getElementById('media-input-date').value,
+      category: document.getElementById('media-input-category').value,
+      source: document.getElementById('media-input-source').value.trim(),
+      url: document.getElementById('media-input-url').value.trim(),
+      thumbnail: document.getElementById('media-input-thumbnail').value.trim(),
+      author: document.getElementById('media-input-author').value.trim(),
+      summary: document.getElementById('media-input-summary').value.trim()
+    };
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub`, {
+        ...fetchOptions,
+        method: isEdit ? 'PUT' : 'POST',
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Server returned ${res.status}`);
+      }
+
+      const resData = await res.json();
+      if (resData.articles) {
+        mediaItems = resData.articles;
+      } else {
+        await fetchMedia();
+      }
+
+      document.getElementById('media-admin-panel').style.display = 'none';
+      document.getElementById('media-item-form').reset();
+      renderMediaGrid();
+      alert(`Article ${isEdit ? 'updated' : 'added'} successfully!`);
+    } catch (err) {
+      alert(`Error saving media item: ${err.message}`);
+    }
+  }
+
+  async function handleDeleteItem(itemId) {
+    if (!confirm('Are you sure you want to remove this media coverage item?')) return;
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub`, {
+        ...fetchOptions,
+        method: 'DELETE',
+        body: JSON.stringify({ id: itemId })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Server returned ${res.status}`);
+      }
+
+      const resData = await res.json();
+      if (resData.articles) {
+        mediaItems = resData.articles;
+      } else {
+        mediaItems = mediaItems.filter(m => m.id !== itemId);
+      }
+      renderMediaGrid();
+    } catch (err) {
+      alert(`Error deleting item: ${err.message}`);
+    }
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkPermissions();
+    await fetchMedia();
+
+    // Category button filters
+    const filterBtns = document.querySelectorAll('.ncs-media__filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentCategory = btn.getAttribute('data-cat');
+        fetchMedia();
+      });
+    });
+
+    // Sort dropdown
+    const sortSelect = document.getElementById('media-sort-select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        fetchMedia();
+      });
+    }
+
+    // Admin toggle button
+    const toggleAddBtn = document.getElementById('toggle-add-media-btn');
+    if (toggleAddBtn) {
+      toggleAddBtn.addEventListener('click', () => {
+        const panel = document.getElementById('media-admin-panel');
+        if (panel.style.display === 'block') {
+          panel.style.display = 'none';
+        } else {
+          openEditPanel(null);
+        }
+      });
+    }
+
+    // Cancel panel button
+    const cancelBtn = document.getElementById('cancel-media-btn');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => {
+        document.getElementById('media-admin-panel').style.display = 'none';
+      });
+    }
+
+    // Form submit
+    const form = document.getElementById('media-item-form');
+    if (form) {
+      form.addEventListener('submit', handleSaveItem);
+    }
+  });
+</script>

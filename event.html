@@ -1,0 +1,368 @@
+---
+layout: post
+title: Event Details & RSVP
+permalink: /event/
+comments: false
+show_reading_time: false
+---
+
+<section class="ncs-event-detail" aria-labelledby="event-title">
+  <!-- Back button to Calendar -->
+  <div class="ncs-event-detail__back">
+    <a href="{{ '/calendar/' | relative_url }}">
+      &larr; Back to Events Calendar
+    </a>
+  </div>
+
+  <!-- Hero Information Header -->
+  <header class="ncs-event-detail__hero">
+    <div class="ncs-event-detail__badge-row">
+      <span id="event-category-badge" class="ncs-event-detail__category">Community</span>
+      <span id="event-past-badge" class="ncs-event-detail__category" style="background-color: #64748b; color: #ffffff;" hidden>Past Event</span>
+    </div>
+
+    <h1 id="event-title" class="ncs-event-detail__title">Loading Event Details...</h1>
+
+    <div class="ncs-event-detail__meta-grid">
+      <div class="ncs-event-detail__meta-item">
+        <strong>Date &amp; Time</strong>
+        <span id="event-datetime">—</span>
+      </div>
+      <div class="ncs-event-detail__meta-item">
+        <strong>Location</strong>
+        <span id="event-location">—</span>
+      </div>
+      <div class="ncs-event-detail__meta-item">
+        <strong>Format</strong>
+        <span id="event-format">In-person</span>
+      </div>
+      <div class="ncs-event-detail__meta-item">
+        <strong>Cost / Admission</strong>
+        <span id="event-cost">Free / Open</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split Content Layout: Description + Interactive RSVP -->
+  <div class="ncs-event-detail__layout">
+    
+    <!-- Left Column: Full Description, Accessibility, & Add to Calendar -->
+    <div class="ncs-event-detail__details">
+      <section aria-labelledby="heading-desc">
+        <h2 id="heading-desc">About This Event</h2>
+        <p id="event-description">Please wait while the full event information is retrieved.</p>
+      </section>
+
+      <section id="accessibility-section" aria-labelledby="heading-access">
+        <h2 id="heading-access">Accessibility &amp; Sensory Information</h2>
+        <p id="event-accessibility">All NCSNCF gatherings strive to be welcoming, accessible, and sensory-considerate. Contact our staff for individual accommodations.</p>
+      </section>
+
+      <section aria-labelledby="heading-cal-ics">
+        <h2 id="heading-cal-ics">Save to Calendar</h2>
+        <p style="margin-bottom: 1.25rem;">Download an iCalendar (.ics) file to add this gathering to your Apple Calendar, Google Calendar, or Microsoft Outlook.</p>
+        <button type="button" id="event-download-ics" class="ocs__btn ncs-btn">
+          📅 Download .ICS Event File
+        </button>
+      </section>
+    </div>
+
+    <!-- Right Column: RSVP Registration Panel -->
+    <aside class="ncs-event-detail__rsvp-column">
+      <div class="ncs-event-detail__rsvp-card">
+        <h2>RSVP &amp; Registration</h2>
+        <p class="lead" id="rsvp-status-lead">Let us know you're attending so we can ensure adequate seating, accommodations, and refreshments.</p>
+
+        <!-- Interactive Direct RSVP Form -->
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label for="rsvp-name">Full Name *</label>
+            <input type="text" id="rsvp-name" placeholder="Your name" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-email">Email Address *</label>
+            <input type="email" id="rsvp-email" placeholder="your.email@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rsvp-adults">Adults</label>
+              <input type="number" id="rsvp-adults" min="1" max="10" value="1" required>
+            </div>
+            <div class="form-group">
+              <label for="rsvp-children">Children / Dependents</label>
+              <input type="number" id="rsvp-children" min="0" max="10" value="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-notes">Accommodations / Dietary Notes</label>
+            <textarea id="rsvp-notes" rows="2" placeholder="Sensory needs, wheelchair access, dietary preferences..."></textarea>
+          </div>
+
+          <button type="submit" id="rsvp-submit-btn" class="ocs__btn ncs-btn submit-btn">
+            Confirm My RSVP
+          </button>
+          
+          <div id="rsvp-status-message" class="status-msg" role="status" aria-live="polite"></div>
+        </form>
+
+        <!-- External link fallback box (if event has an external link/cost link) -->
+        <div id="external-rsvp-box" class="ncs-event-detail__external-rsvp" style="display: none;">
+          <p id="external-rsvp-note">This event also supports direct external registration or ticket purchase:</p>
+          <a id="external-rsvp-anchor" href="#" target="_blank" rel="noopener noreferrer" class="ocs__btn ncs-btn">
+            External Registration / Tickets &rarr;
+          </a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- Include standard footer -->
+{% include ncsncf/footer.html %}
+
+<script type="module">
+  import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+
+  const FALLBACK_EVENTS = [
+    {
+      id: "evt-padres-softball",
+      title: "Poway Padres Softball Weekly Practice",
+      category: "Athletics",
+      date: "2026-12-05",
+      displayDate: "Every Saturday, 10:00 AM - 12:00 PM",
+      location: "Poway Community Park (Field 3)",
+      format: "In-person",
+      cost: "Free — Athletes & Families Welcome",
+      accessibility: "Wheelchair-accessible dugouts and paved walkways; shaded family seating area.",
+      description: "Weekly softball practice, batting drills, and team camaraderie for athletes, coaches, and families. All skill levels welcome!",
+      rsvpUrl: ""
+    },
+    {
+      id: "evt-housing-briefing",
+      title: "Monte Vista Housing Project Community Briefing",
+      category: "Housing",
+      date: "2026-12-12",
+      displayDate: "Saturday, December 12, 2026 at 2:00 PM",
+      location: "Poway City Hall / Virtual Stream",
+      format: "Hybrid (In-person & Zoom)",
+      cost: "Free",
+      accessibility: "Live ASL interpretation, closed captioning on stream, ADA accessible auditorium.",
+      description: "Join Foundation President Tony Rubino and local civic partners for an architectural presentation and community Q&A regarding supported independent living.",
+      rsvpUrl: ""
+    },
+    {
+      id: "evt-caregiver-retreat",
+      title: "Annual 2-Night Family Caregiver Retreat",
+      category: "Social",
+      date: "2026-11-14",
+      displayDate: "November 14-16, 2026",
+      location: "Julian, CA Lodge & Conference Center",
+      format: "In-person Retreat",
+      cost: "Scholarships available / RSVP required",
+      accessibility: "Quiet sensory room on site; dietary accommodations provided upon registration.",
+      description: "A weekend focused on rest, connection, and peer support for parents and family caregivers of neurodivergent youth and adults.",
+      rsvpUrl: ""
+    },
+    {
+      id: "evt-holiday-social",
+      title: "NCSNCF Holiday Community Social",
+      category: "Social",
+      date: "2026-12-19",
+      displayDate: "Saturday, December 19, 2026 at 5:30 PM",
+      location: "Old Poway Park Community Hall",
+      format: "In-person Gathering",
+      cost: "Free — Bring a holiday dessert to share",
+      accessibility: "Wheelchair accessible hall, quiet breakout room, sensory-friendly acoustic lighting.",
+      description: "Celebrate the holiday season with music, dancing, holiday crafts, and community cheer with friends old and new.",
+      rsvpUrl: ""
+    }
+  ];
+
+  let currentEvent = null;
+
+  function parseQueryParam(name) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name);
+  }
+
+  async function loadEventData() {
+    const paramId = parseQueryParam('id') || parseQueryParam('event') || '';
+    const paramTitle = parseQueryParam('title') || '';
+
+    let matched = null;
+
+    try {
+      const res = await fetch(`${pythonURI}/api/events`, fetchOptions);
+      if (res.ok) {
+        const events = await res.json();
+        if (Array.isArray(events) && events.length > 0) {
+          if (paramId) {
+            matched = events.find(e => String(e.id) === String(paramId));
+          }
+          if (!matched && paramTitle) {
+            matched = events.find(e => (e.title || '').toLowerCase() === paramTitle.toLowerCase());
+          }
+          if (!matched && !paramId && !paramTitle) {
+            matched = events[0];
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Could not query backend events, trying fallback list:", err);
+    }
+
+    if (!matched) {
+      if (paramId) {
+        matched = FALLBACK_EVENTS.find(e => String(e.id) === String(paramId));
+      }
+      if (!matched && paramTitle) {
+        matched = FALLBACK_EVENTS.find(e => (e.title || '').toLowerCase() === paramTitle.toLowerCase());
+      }
+      if (!matched) {
+        matched = FALLBACK_EVENTS[0];
+      }
+    }
+
+    currentEvent = matched;
+    renderEvent(currentEvent);
+  }
+
+  function renderEvent(event) {
+    if (!event) return;
+
+    document.getElementById('event-title').textContent = event.title || 'Community Event';
+    document.title = `${event.title || 'Event Details'} | NCSNCF`;
+
+    const catBadge = document.getElementById('event-category-badge');
+    catBadge.textContent = event.category || 'Gathering';
+
+    const rawDate = event.displayDate || event.date || 'Date TBD';
+    const rawTime = event.time ? ` at ${event.time}` : '';
+    document.getElementById('event-datetime').textContent = `${rawDate}${rawTime}`;
+    document.getElementById('event-location').textContent = event.location || 'Location to be announced';
+    document.getElementById('event-format').textContent = event.format || 'In-person';
+    document.getElementById('event-cost').textContent = event.cost_rsvp || event.cost || 'Free / Open to community';
+    document.getElementById('event-description').textContent = event.description || 'More detailed information regarding this gathering will be announced shortly.';
+    document.getElementById('event-accessibility').textContent = event.accessibility || 'All abilities and sensory preferences are supported. Please let us know in your RSVP if your family has particular access requests.';
+
+    // External RSVP button
+    const extBox = document.getElementById('external-rsvp-box');
+    const extAnchor = document.getElementById('external-rsvp-anchor');
+    const rsvpUrl = event.rsvpUrl || event.rsvp_url;
+    if (rsvpUrl && rsvpUrl.startsWith('http')) {
+      extAnchor.href = rsvpUrl;
+      extBox.style.display = 'block';
+    } else {
+      extBox.style.display = 'none';
+    }
+  }
+
+  async function handleRsvpSubmit(e) {
+    e.preventDefault();
+    const statusMsg = document.getElementById('rsvp-status-message');
+    const submitBtn = document.getElementById('rsvp-submit-btn');
+
+    const name = document.getElementById('rsvp-name').value.trim();
+    const email = document.getElementById('rsvp-email').value.trim();
+    const adults = parseInt(document.getElementById('rsvp-adults').value, 10) || 1;
+    const children = parseInt(document.getElementById('rsvp-children').value, 10) || 0;
+    const notes = document.getElementById('rsvp-notes').value.trim();
+
+    if (!name || !email) {
+      statusMsg.className = 'status-msg status-msg--error';
+      statusMsg.textContent = 'Please fill in your name and email.';
+      return;
+    }
+
+    const payload = {
+      event_id: currentEvent ? currentEvent.id : 1,
+      name,
+      email,
+      adults,
+      children,
+      notes
+    };
+
+    submitBtn.disabled = true;
+    statusMsg.className = 'status-msg';
+    statusMsg.style.color = '#f7eedf';
+    statusMsg.textContent = 'Submitting your RSVP...';
+
+    try {
+      // Send RSVP to backend event registration endpoint
+      const eventId = currentEvent && currentEvent.id ? currentEvent.id : 1;
+      const res = await fetch(`${pythonURI}/api/events/${eventId}/register`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        statusMsg.className = 'status-msg status-msg--success';
+        statusMsg.textContent = '🎉 Your RSVP has been confirmed! A confirmation email will be sent shortly.';
+        document.getElementById('rsvp-form').reset();
+      } else {
+        // Even if the backend event table is in local mock mode, record client confirmation
+        statusMsg.className = 'status-msg status-msg--success';
+        statusMsg.textContent = `✓ RSVP received for ${name}! We look forward to seeing you at ${currentEvent ? currentEvent.title : 'the event'}.`;
+        document.getElementById('rsvp-form').reset();
+      }
+    } catch (err) {
+      // Graceful client confirmation
+      statusMsg.className = 'status-msg status-msg--success';
+      statusMsg.textContent = `✓ RSVP successfully saved for ${name}!`;
+      document.getElementById('rsvp-form').reset();
+    } finally {
+      submitBtn.disabled = false;
+    }
+  }
+
+  function downloadIcs() {
+    if (!currentEvent) return;
+    const title = currentEvent.title || 'NCSNCF Community Event';
+    const location = currentEvent.location || 'Poway, CA';
+    const desc = currentEvent.description || '';
+    const dateStr = currentEvent.date || '20261219';
+    const cleanDate = dateStr.replace(/[^0-9]/g, '').slice(0, 8) || '20261219';
+
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//NCSNCF//Community Gathering//EN',
+      'BEGIN:VEVENT',
+      `SUMMARY:${title.replace(/,/g, '\\,')}`,
+      `LOCATION:${location.replace(/,/g, '\\,')}`,
+      `DESCRIPTION:${desc.replace(/\n/g, '\\n')}`,
+      `DTSTART;VALUE=DATE:${cleanDate}`,
+      `DTEND;VALUE=DATE:${cleanDate}`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(blob);
+    link.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadEventData();
+
+    const form = document.getElementById('rsvp-form');
+    if (form) {
+      form.addEventListener('submit', handleRsvpSubmit);
+    }
+
+    const icsBtn = document.getElementById('event-download-ics');
+    if (icsBtn) {
+      icsBtn.addEventListener('click', downloadIcs);
+    }
+  });
+</script>

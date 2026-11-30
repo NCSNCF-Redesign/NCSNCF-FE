@@ -1,0 +1,274 @@
+// NCSNCF Dedicated Event Detail and RSVP Page Stylesheet
+// Strict Open Coding Society (OCS) SASS Grammar & Design Tokens
+
+.ncs-event-detail {
+  $event-bg: #6e5555;
+  $event-panel-bg: #604140;
+  $event-card-bg: #5a3d3c;
+  $event-ink-bright: #ffffff;
+  $event-ink-cream: #f7eedf;
+  $event-ink-muted: #e8ded4;
+  $event-accent: #fde047;
+  $event-border: rgba(247, 238, 223, 0.22);
+  $event-border-strong: rgba(247, 238, 223, 0.42);
+
+  width: min(1120px, 92vw);
+  margin: 1.5rem auto 4.5rem;
+  padding: 0 1.5rem;
+  color: $event-ink-bright;
+  box-sizing: border-box;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  // Back link navigation
+  &__back {
+    margin-bottom: 2rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $event-ink-cream !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $event-accent !important;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // Hero container
+  &__hero {
+    background-color: $event-panel-bg;
+    border: 1px solid $event-border-strong;
+    border-radius: 14px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+
+    @media (max-width: 600px) {
+      padding: 1.75rem 1.25rem;
+    }
+  }
+
+  &__badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__category {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: #dceee5;
+    color: #1b513b;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 800;
+    color: $event-ink-bright !important;
+    line-height: 1.25;
+    margin: 0 0 1.5rem;
+  }
+
+  // Quick meta grid
+  &__meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    background-color: $event-card-bg;
+    border: 1px solid $event-border;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  &__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    strong {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $event-accent;
+    }
+
+    span {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: $event-ink-bright;
+    }
+  }
+
+  // Main content split layout
+  &__layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Left side: Description & Accessibility
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    section {
+      background-color: $event-panel-bg;
+      border: 1px solid $event-border;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+      h2 {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: $event-ink-bright !important;
+        margin: 0 0 1rem;
+        border-bottom: 1px solid $event-border;
+        padding-bottom: 0.5rem;
+      }
+
+      p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: $event-ink-cream;
+        margin: 0;
+      }
+    }
+  }
+
+  // Right side: RSVP Box
+  &__rsvp-card {
+    background-color: $event-panel-bg;
+    border: 2px solid $event-border-strong;
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    position: sticky;
+    top: 2rem;
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: $event-ink-bright !important;
+      margin: 0 0 0.5rem;
+    }
+
+    p.lead {
+      font-size: 0.95rem;
+      color: $event-ink-cream;
+      margin: 0 0 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+
+      label {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: $event-ink-cream !important;
+      }
+
+      input, select, textarea {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: #ffffff;
+        color: #2b2626 !important;
+        font-family: inherit;
+        font-size: 0.95rem;
+
+        &:focus {
+          outline: none;
+          border-color: $event-accent;
+          box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+        }
+      }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .status-msg {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 1.25rem;
+
+      &--success {
+        color: #86efac !important;
+      }
+
+      &--error {
+        color: #fca5a5 !important;
+      }
+    }
+  }
+
+  // External RSVP Link Box
+  &__external-rsvp {
+    background-color: $event-card-bg;
+    border: 1px solid $event-border-strong;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+
+    p {
+      color: $event-ink-cream;
+      font-size: 0.95rem;
+      margin: 0 0 1rem;
+    }
+
+    a.ocs__btn {
+      display: inline-block;
+      width: 100%;
+      font-weight: 700;
+      padding: 0.75rem;
+      text-align: center;
+    }
+  }
+}

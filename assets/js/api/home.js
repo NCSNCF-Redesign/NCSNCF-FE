@@ -1,4 +1,4 @@
-import { pythonURI, javaURI, fetchOptions } from '../api/config.js';
+import { pythonURI, javaURI, fetchOptions, baseurl } from '../api/config.js';
 
 const FALLBACK_EVENTS = [
   {
@@ -160,6 +160,9 @@ function renderEvents(list) {
     const fallbackImg = `https://placehold.co/600x300/fdf3e7/604140?text=${encodeURIComponent(evt.category || 'Event')}`;
     const thumbSrc = evt.image_url || fallbackImg;
     const thumbAlt = evt.image_alt || evt.title || "Event thumbnail";
+    const eventId = evt.id || '';
+    const eventTitle = encodeURIComponent(evt.title || '');
+    const eventDetailUrl = `${baseurl || ''}/event/?id=${encodeURIComponent(eventId)}&title=${eventTitle}`;
 
     cell.innerHTML = `
       <img src="${thumbSrc}"
@@ -171,9 +174,14 @@ function renderEvents(list) {
         <p style="margin: 0 0 0.5rem; color: #f7eedf; font-size: 1.05rem;">
           <strong>Category:</strong> ${evt.category || 'Foundation'} | <strong>Date:</strong> ${evt.date || 'TBD'}
         </p>
-        <p style="margin: 0; color: #FFFFFF; font-size: 1rem;">
+        <p style="margin: 0 0 1rem; color: #FFFFFF; font-size: 1rem;">
           ${evt.location ? 'Location: ' + evt.location : (evt.price ? 'Price: $' + evt.price : 'Open community event')}
         </p>
+        <div style="margin-top: 1rem;">
+          <a class="ocs_btn" href="${eventDetailUrl}" style="display: inline-block; background-color: #f4e6ce; color: #3d2827; padding: 0.55rem 1.25rem; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 0.95rem;">
+            RSVP &amp; Event Details &rarr;
+          </a>
+        </div>
       </div>
     `;
     gridContainer.appendChild(cell);
