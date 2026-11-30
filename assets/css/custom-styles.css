@@ -40987,3 +40987,11 @@ button.ocs__hub-card {
   fill: #ffffff;
   stroke: #ffffff;
 }
+
+.page-content > .wrapper {
+  max-width: 1280px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  padding-inline: 1.5rem !important;
+  box-sizing: border-box !important;
+}
