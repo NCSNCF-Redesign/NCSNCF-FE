@@ -69,17 +69,15 @@ show_reading_time: false
       </div>
     </div>
 
-    <!-- Featured Milestone -->
-    <h2 style="color: #FFFFFF; font-size: 2.25rem; margin-bottom: 1.5rem;">Community Milestones</h2>
-    <div class="ocs_card" style="margin-bottom: 4.5rem; padding: 3rem; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; background-color: #5b4241; box-shadow: 0 6px 20px rgba(0,0,0,0.2);">
-      <div style="flex: 1 1 400px;">
-        <h3 style="color: #FFFFFF; margin-top: 0; font-size: 2rem; margin-bottom: 1rem;">Monte Vista Housing Project<br><span style="font-size: 1.35rem; font-weight: normal; color: #f7eedf;">(Opening Fall 2025)</span></h3>
-        <p class="ocs_description" style="color: #FFFFFF; line-height: 1.8; font-size: 1.25rem; margin-bottom: 0;">
-          Approved by the Poway City Council, this 60-unit affordable housing community located directly across from Pomerado Hospital will dedicate 30 units specifically for Individuals with Developmental Disabilities. This project marks a transformative step forward in expanding safe, permanent, and accessible independent housing in North County.
-        </p>
-      </div>
-      <div style="flex: 1 1 400px; text-align: right;">
-        <img src="https://placehold.co/800x500/fdf3e7/604140?text=Monte+Vista+Housing" alt="Placeholder for the Monte Vista affordable housing community" style="width: 100%; border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,0.3); object-fit: cover;">
+        <!-- Dynamic Community Milestones -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <h2 style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Community Milestones</h2>
+      <a href="{{ site.baseurl }}/about/#milestones-container" style="color: #f7eedf; text-decoration: underline; font-size: 1.1rem;">View &amp; Manage All &rarr;</a>
+    </div>
+
+    <div id="home-milestones-container" style="display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: 4.5rem;">
+      <div class="ocs_card" style="padding: 2.5rem; border-radius: 12px; background-color: #5b4241; color: #f7eedf; text-align: center;">
+        Loading community milestones...
       </div>
     </div>
 

@@ -188,8 +188,67 @@ function renderEvents(list) {
   });
 }
 
+async function loadHomeMilestones() {
+  const container = document.getElementById('home-milestones-container');
+  if (!container) return;
+
+  try {
+    const res = await fetch(`${pythonURI}/api/milestones`, fetchOptions);
+    if (!res.ok) throw new Error(`HTTP Error status: ${res.status}`);
+    const milestones = await res.json();
+
+    if (!Array.isArray(milestones) || milestones.length === 0) {
+      container.innerHTML = `
+        <div class="ocs_card" style="padding: 2.5rem; border-radius: 12px; background-color: #5b4241; color: #f7eedf; text-align: center;">
+          No community milestones found yet.
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = '';
+
+    milestones.forEach((m, index) => {
+      const isReverse = index % 2 === 1;
+      const flexDir = isReverse ? 'row-reverse' : 'row';
+
+      const mediaHTML = m.image_url
+        ? `<div style="flex: 1 1 400px; text-align: right;">
+             <img src="${m.image_url}" alt="${m.title}" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); object-fit: cover;">
+           </div>`
+        : `<div style="flex: 1 1 400px; background-color: #604140; border: 2px dashed #7c6161; border-radius: 12px; padding: 3rem 2rem; text-align: center; min-height: 220px; display: flex; align-items: center; justify-content: center;">
+             <span style="color: #f7eedf; font-size: 1.5rem; font-weight: bold;">${m.title}</span>
+           </div>`;
+
+      const card = document.createElement('div');
+      card.className = 'ocs_card';
+      card.style.cssText = `padding: 3rem; border-radius: 12px; display: flex; flex-wrap: wrap; flex-direction: ${flexDir}; gap: 3rem; align-items: center; background-color: #5b4241; box-shadow: 0 6px 20px rgba(0,0,0,0.2);`;
+      card.innerHTML = `
+        <div style="flex: 1 1 400px;">
+          <h3 style="color: #FFFFFF; margin-top: 0; font-size: 2rem; margin-bottom: 1rem;">
+            ${m.title}<br>
+            <span style="font-size: 1.35rem; font-weight: normal; color: #f7eedf;">(${m.year})</span>
+          </h3>
+          <p class="ocs_description" style="color: #FFFFFF; line-height: 1.8; font-size: 1.25rem; margin-bottom: 0;">
+            ${m.description}
+          </p>
+        </div>
+        ${mediaHTML}
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error('Error loading home milestones:', err);
+    container.innerHTML = `
+      <div class="ocs_card" style="padding: 2.5rem; border-radius: 12px; background-color: #5b4241; color: #fca5a5; text-align: center;">
+        Unable to load community milestones from server.
+      </div>`;
+  }
+}
+
+
 document.addEventListener("DOMContentLoaded", () => {
   checkAdminAccess();
   loadHomeContent();
   loadRecentEvents();
+  loadHomeMilestones();
 });
