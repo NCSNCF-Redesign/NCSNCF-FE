@@ -61,11 +61,7 @@ navigation:
 
   - title: Event Calendar
     url: /calendar/
-
-  - title: Gallery
-    url: /gallery/
-
-  - title: Resources
+- title: Resources
     url: /resources/
 
   - title: Login
