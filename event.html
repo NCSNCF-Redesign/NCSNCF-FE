@@ -307,9 +307,11 @@ show_reading_time: false
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          ...payload,
+          full_name: payload.name,
+          email: payload.email,
           adults: parseInt(payload.adults, 10) || 1,
-          children: parseInt(payload.children, 10) || 0
+          children: parseInt(payload.children, 10) || 0,
+          accommodation_notes: payload.notes || ''
         })
       });
 
