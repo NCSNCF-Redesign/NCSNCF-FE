@@ -293,29 +293,45 @@ show_reading_time: false
     statusMsg.textContent = 'Submitting your RSVP...';
 
     try {
-      // Send RSVP to backend event registration endpoint
-      const eventId = currentEvent && currentEvent.id ? currentEvent.id : 1;
-      const res = await fetch(`${pythonURI}/api/events/${eventId}/register`, {
+      if (!currentEvent || !currentEvent.id) {
+        statusMsg.className = 'status-msg status-msg--error';
+        statusMsg.textContent = 'Unable to identify this event. Please return to the Event Calendar and try again.';
+        return;
+      }
+
+      const res = await fetch(`${pythonURI}/api/events/${currentEvent.id}/register`, {
         ...fetchOptions,
         method: 'POST',
-        body: JSON.stringify(payload)
+        headers: {
+          ...(fetchOptions.headers || {}),
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          full_name: payload.name,
+          email: payload.email,
+          adults: parseInt(payload.adults, 10) || 1,
+          children: parseInt(payload.children, 10) || 0,
+          accommodation_notes: payload.notes || ''
+        })
       });
 
+      const data = await res.json().catch(() => ({}));
+
       if (res.ok) {
+        const isWaitlisted = data.registration && data.registration.status === 'waitlisted';
         statusMsg.className = 'status-msg status-msg--success';
-        statusMsg.textContent = '🎉 Your RSVP has been confirmed! A confirmation email will be sent shortly.';
+        statusMsg.textContent = isWaitlisted
+          ? `You have been added to the waitlist for ${currentEvent.title}.`
+          : `🎉 Your RSVP for ${currentEvent.title} has been confirmed!`;
         document.getElementById('rsvp-form').reset();
       } else {
-        // Even if the backend event table is in local mock mode, record client confirmation
-        statusMsg.className = 'status-msg status-msg--success';
-        statusMsg.textContent = `✓ RSVP received for ${name}! We look forward to seeing you at ${currentEvent ? currentEvent.title : 'the event'}.`;
-        document.getElementById('rsvp-form').reset();
+        statusMsg.className = 'status-msg status-msg--error';
+        statusMsg.textContent = data.error || 'Unable to submit RSVP. Please check your details and try again.';
       }
     } catch (err) {
-      // Graceful client confirmation
-      statusMsg.className = 'status-msg status-msg--success';
-      statusMsg.textContent = `✓ RSVP successfully saved for ${name}!`;
-      document.getElementById('rsvp-form').reset();
+      console.error('RSVP submission error:', err);
+      statusMsg.className = 'status-msg status-msg--error';
+      statusMsg.textContent = 'Network error submitting RSVP. Please try again.';
     } finally {
       submitBtn.disabled = false;
     }
