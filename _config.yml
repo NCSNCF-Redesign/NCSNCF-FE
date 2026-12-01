@@ -61,12 +61,13 @@ navigation:
 
   - title: Event Calendar
     url: /calendar/
-
+    
   - title: Resources
     url: /resources/
 
   - title: Login
     url: /login
+
 
 # ==========================================
 # Minima Theme Settings
