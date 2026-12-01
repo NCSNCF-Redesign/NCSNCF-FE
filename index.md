@@ -111,8 +111,7 @@ show_reading_time: false
           From softball tournament victories and bowling parties to community fundraisers, see our athletes, families, and volunteers in action.
         </p>
         <div>
-          <a class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.8rem 2rem; font-size: 1.15rem; border-radius: 8px;" href="{{ site.baseurl }}/gallery/">Explore Our Gallery &rarr;</a>
-        </div>
+</div>
       </div>
     </div>
 
