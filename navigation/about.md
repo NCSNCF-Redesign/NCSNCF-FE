@@ -10,14 +10,14 @@ show_reading_time: false
 
   <!-- Centered Top Title Forced to 1 Line with text-shadow override -->
   <div style="display: block !important; width: 100% !important; text-align: center !important; padding: 2rem 5% 0 5% !important; box-sizing: border-box !important; background: transparent !important; box-shadow: none !important; border: none !important;">
-    <h1 style="display: block !important; font-size: 2.25rem !important; font-weight: bold !important; color: #ffffff !important; text-transform: uppercase !important; letter-spacing: 1px !important; text-align: center !important; width: 100% !important; margin: 0 auto 3rem auto !important; white-space: nowrap !important; text-shadow: none !important; box-shadow: none !important; background: transparent !important;">North County Special Needs Community Foundation</h1>
+    <h1 data-cms-key="about_top_title" style="display: block !important; font-size: 2.25rem !important; font-weight: bold !important; color: #ffffff !important; text-transform: uppercase !important; letter-spacing: 1px !important; text-align: center !important; width: 100% !important; margin: 0 auto 3rem auto !important; white-space: nowrap !important; text-shadow: none !important; box-shadow: none !important; background: transparent !important;">North County Special Needs Community Foundation</h1>
   </div>
 
   <!-- Unified, Clear Introduction -->
   <header class="ncs-hero" style="padding: 0 10% 4rem 10% !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 3rem !important; box-sizing: border-box !important; flex-wrap: nowrap !important; background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: none !important;">
     <div style="flex: 1 1 55% !important; box-shadow: none !important; background: transparent !important;">
-      <h2 style="font-size: 2.5rem !important; margin-top: 0 !important; color: #ffffff !important; text-shadow: none !important;">Bringing People Together.<br>Creating Opportunities.</h2>
-      <p style="font-size: 1.25rem !important; line-height: 1.6 !important; color: #ffffff !important; text-shadow: none !important;">
+      <h2 data-cms-key="about_hero_heading" style="font-size: 2.5rem !important; margin-top: 0 !important; color: #ffffff !important; text-shadow: none !important;">Bringing People Together.<br>Creating Opportunities.</h2>
+      <p data-cms-key="about_hero_desc" style="font-size: 1.25rem !important; line-height: 1.6 !important; color: #ffffff !important; text-shadow: none !important;">
         Founded on genuine empathy and human connection, NCSNCF is dedicated to enriching the lives of adults with developmental disabilities and their families throughout Poway and North County San Diego. We foster lifelong friendships through athletics, advocate for permanent independent living communities, and provide educational and support resources so every individual can thrive.
       </p>
       <div class="ncs-actions" style="display: flex !important; flex-direction: row !important; gap: 1rem !important; margin-top: 2rem !important; flex-wrap: wrap !important;">
@@ -40,11 +40,11 @@ show_reading_time: false
       </div>
       <!-- Text Right -->
       <div style="flex: 0 0 55%;">
-        <h2 style="color: #FFFFFF; margin-top: 0; font-size: 2.5rem; margin-bottom: 1rem;">Bringing People Together</h2>
-        <p style="color: #FFFFFF; font-size: 1.25rem; line-height: 1.8; margin-bottom: 1.25rem;">
+        <h2 data-cms-key="tribute_heading" style="color: #FFFFFF; margin-top: 0; font-size: 2.5rem; margin-bottom: 1rem;">Bringing People Together</h2>
+        <p data-cms-key="tribute_p1" style="color: #FFFFFF; font-size: 1.25rem; line-height: 1.8; margin-bottom: 1.25rem;">
           At the core of the North County Special Needs Community Foundation is something profound yet simple: <strong>human connection</strong>. Foundation President Tony Rubio often speaks of the deep, irreplaceable bond with his dear friend pictured here. He never let his disabilities stand in the way of living life to the fullest, sharing laughter, and inspiring everyone around him.
         </p>
-        <p style="color: #FFFFFF; font-size: 1.25rem; line-height: 1.8; margin-bottom: 1.75rem;">
+        <p data-cms-key="tribute_p2" style="color: #FFFFFF; font-size: 1.25rem; line-height: 1.8; margin-bottom: 1.75rem;">
           Though he has passed on, his vibrant spirit, perseverance, and genuine warmth continue to shape every program we champion. Our mission is not just about programs or buildings-it is about honoring each person's individuality, celebrating their contributions, and ensuring every member of our special needs family feels valued, respected, and truly loved.
         </p>
         <div class="ocs__links">
@@ -56,13 +56,13 @@ show_reading_time: false
 
   <!-- Essential Community Services & Programs -->
   <section aria-labelledby="community-services" style="padding: 0 10% 4rem 10% !important; box-sizing: border-box !important; background-color: transparent !important;">
-    <h2 id="community-services" style="display: block !important; width: 100% !important; text-align: center !important; font-size: 2.25rem !important; margin: 0 auto 2.5rem auto !important; color: #ffffff !important;">Essential Community Programs &amp; Support</h2>
+    <h2 id="community-services" data-cms-key="services_heading" style="display: block !important; width: 100% !important; text-align: center !important; font-size: 2.25rem !important; margin: 0 auto 2.5rem auto !important; color: #ffffff !important;">Essential Community Programs &amp; Support</h2>
     
     <div class="ncs-grid" style="display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 2rem !important; width: 100% !important;">
       <article class="ncs-card" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 1.5rem !important; padding: 2rem !important; background-color: #5b4241 !important; border-radius: 12px !important; box-shadow: none !important;">
         <div style="flex: 1 !important;">
-          <h3 style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Poway Padres Softball</h3>
-          <p style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Over 25 years of Special Olympics athletics, team camaraderie, and weekly physical recreation for players of all ability levels and their families.</p>
+          <h3 data-cms-key="service1_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Poway Padres Softball</h3>
+          <p data-cms-key="service1_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Over 25 years of Special Olympics athletics, team camaraderie, and weekly physical recreation for players of all ability levels and their families.</p>
           <a class="ncs-card-link" href="{{ site.baseurl }}/calendar/" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Check Practice Schedule &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
@@ -72,8 +72,8 @@ show_reading_time: false
 
       <article class="ncs-card" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 1.5rem !important; padding: 2rem !important; background-color: #5b4241 !important; border-radius: 12px !important; box-shadow: none !important;">
         <div style="flex: 1 !important;">
-          <h3 style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Independent Living Housing</h3>
-          <p style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Spearheading affordable, supportive residential models-including our 53-unit community and the new 60-unit Monte Vista project opening in Poway in 2025.</p>
+          <h3 data-cms-key="service2_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Independent Living Housing</h3>
+          <p data-cms-key="service2_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Spearheading affordable, supportive residential models-including our 53-unit community and the new 60-unit Monte Vista project opening in Poway in 2025.</p>
           <a class="ncs-card-link" href="#our-story" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Learn About Housing Milestones &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
@@ -83,8 +83,8 @@ show_reading_time: false
 
       <article class="ncs-card" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 1.5rem !important; padding: 2rem !important; background-color: #5b4241 !important; border-radius: 12px !important; box-shadow: none !important;">
         <div style="flex: 1 !important;">
-          <h3 style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">2-Night Caregiver Retreats</h3>
-          <p style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Dedicated weekend getaways in Julian, CA, offering vital rest, rejuvenation, and peer support for dedicated family caregivers who give so much every day.</p>
+          <h3 data-cms-key="service3_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">2-Night Caregiver Retreats</h3>
+          <p data-cms-key="service3_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Dedicated weekend getaways in Julian, CA, offering vital rest, rejuvenation, and peer support for dedicated family caregivers who give so much every day.</p>
           <a class="ncs-card-link" href="mailto:info@ncspecialneedsfoundation.com" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Inquire About Retreats &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
@@ -94,8 +94,8 @@ show_reading_time: false
 
       <article class="ncs-card" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 1.5rem !important; padding: 2rem !important; background-color: #5b4241 !important; border-radius: 12px !important; box-shadow: none !important;">
         <div style="flex: 1 !important;">
-          <h3 style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Post-Secondary Life Skills</h3>
-          <p style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Vocational readiness workshops and supportive guidance to help young adults transition smoothly beyond high school into fulfilling community participation.</p>
+          <h3 data-cms-key="service4_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Post-Secondary Life Skills</h3>
+          <p data-cms-key="service4_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Vocational readiness workshops and supportive guidance to help young adults transition smoothly beyond high school into fulfilling community participation.</p>
           <a class="ncs-card-link" href="{{ site.baseurl }}/survey" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Give Feedback on Needs &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
@@ -107,8 +107,8 @@ show_reading_time: false
 
   <!-- Our Journey & Milestones (Dynamic Container) -->
   <section id="our-story" aria-labelledby="our-story-title" style="padding: 0 10% 4rem 10% !important; box-sizing: border-box !important; background-color: transparent !important;">
-    <h2 id="our-story-title" style="display: block !important; width: 100% !important; text-align: center !important; font-size: 2.5rem !important; margin: 0 auto 1.5rem auto !important; color: #ffffff !important;">Our Story &amp; Community Milestones</h2>
-    <p class="ncs-lead" style="display: block !important; width: 100% !important; font-size: 1.35rem !important; line-height: 1.6 !important; color: #ffffff !important; text-align: center !important; max-width: 900px !important; margin: 0 auto 4rem auto !important;">What started on a softball field in Poway grew into an enduring movement championing independence, housing, and lifelong human connection.</p>
+    <h2 id="our-story-title" data-cms-key="story_heading" style="display: block !important; width: 100% !important; text-align: center !important; font-size: 2.5rem !important; margin: 0 auto 1.5rem auto !important; color: #ffffff !important;">Our Story &amp; Community Milestones</h2>
+    <p data-cms-key="story_lead" class="ncs-lead" style="display: block !important; width: 100% !important; font-size: 1.35rem !important; line-height: 1.6 !important; color: #ffffff !important; text-align: center !important; max-width: 900px !important; margin: 0 auto 4rem auto !important;">What started on a softball field in Poway grew into an enduring movement championing independence, housing, and lifelong human connection.</p>
     
     <!-- Dynamic Timeline Container -->
     <div class="ncs-timeline-blocks" id="milestones-container" style="display: flex !important; flex-direction: column !important; gap: 4rem !important;">
@@ -172,7 +172,35 @@ show_reading_time: false
 
 </div>
 
+<!-- Floating Inline Admin Toolbar (Hidden until Admin Role is verified) -->
+<div id="inline-admin-bar" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: #3d2827; border: 2px solid #f4e6ce; border-radius: 12px; padding: 0.75rem 1.25rem; box-shadow: 0 8px 24px rgba(0,0,0,0.45); align-items: center; gap: 0.75rem; color: #fff;">
+  <span id="inline-edit-status" style="font-size: 0.9rem; font-weight: 600; color: #f4e6ce;"></span>
+  <button type="button" id="inline-edit-toggle" style="background: #f4e6ce; color: #3d2827; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    ✏️ Edit Page Inline
+  </button>
+  <button type="button" id="inline-save-btn" style="display: none; background: #4caf50; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    💾 Save All
+  </button>
+  <button type="button" id="inline-cancel-btn" style="display: none; background: transparent; color: #fff; border: 1px solid #fff; padding: 0.5rem 0.9rem; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    Cancel
+  </button>
+</div>
+
 <style>
+  /* Inline Editing Visual Cue */
+  [data-cms-key][contenteditable="true"] {
+    outline: 2px dashed #f4e6ce !important;
+    outline-offset: 6px !important;
+    border-radius: 4px !important;
+    background-color: rgba(244, 230, 206, 0.12) !important;
+    cursor: text !important;
+    transition: background-color 0.2s ease !important;
+  }
+  [data-cms-key][contenteditable="true"]:focus {
+    outline: 2px solid #4caf50 !important;
+    background-color: rgba(244, 230, 206, 0.2) !important;
+  }
+
   .ncsncf-footer {
     background-color: #5f413f !important;
     color: #ffffff !important;
@@ -254,149 +282,5 @@ show_reading_time: false
   </div>
 </footer>
 
-<script type="module">
-import { pythonURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
-
-async function loadMilestones() {
-  const container = document.getElementById('milestones-container');
-  const adminList = document.getElementById('admin-milestones-list');
-  if (!container) return;
-
-  try {
-    const res = await fetch(`${pythonURI}/api/milestones`, fetchOptions);
-    if (!res.ok) throw new Error("Failed to load milestones");
-    const milestones = await res.json();
-
-    container.innerHTML = "";
-    if (adminList) adminList.innerHTML = "";
-
-    if (milestones.length === 0) {
-      container.innerHTML = `<div style="color: #fff; text-align: center;">No milestones found. Use the admin manager below to add some!</div>`;
-      return;
-    }
-
-    milestones.forEach((m, index) => {
-      const isReverse = index % 2 === 1;
-      const flexDir = isReverse ? 'row-reverse' : 'row';
-
-      // If an image URL exists, show the image. Otherwise, show a styled placeholder box with the title.
-      const mediaHTML = m.image_url 
-        ? `<div style="flex: 1 !important;">
-             <img src="${m.image_url}" alt="${m.title}" style="width: 100% !important; height: auto !important; border-radius: 12px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important; object-fit: cover;">
-           </div>` 
-        : `<div style="flex: 1 !important; background-color: #5b4241; border: 2px dashed #7c6161; border-radius: 12px; padding: 3rem 2rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; min-height: 200px;">
-             <span style="color: #f7eedf; font-size: 1.5rem; font-weight: bold;">${m.title}</span>
-           </div>`;
-
-      const block = document.createElement('div');
-      block.style.cssText = `display: flex !important; flex-direction: ${flexDir} !important; align-items: center !important; gap: 4rem !important;`;
-      block.innerHTML = `
-        ${mediaHTML}
-        <div style="flex: 1 !important;">
-          <h3 style="font-size: 1.85rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 1rem !important;">${m.year} — ${m.title}</h3>
-          <p style="font-size: 1.35rem !important; line-height: 1.7 !important; color: #ffffff !important; margin: 0 !important;">${m.description}</p>
-        </div>
-      `;
-      container.appendChild(block);
-
-      if (adminList) {
-        const item = document.createElement('div');
-        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: #5b4241; padding: 1rem; border-radius: 8px;";
-        item.innerHTML = `
-          <div>
-            <strong style="color: #f7eedf;">${m.year}:</strong> <span style="color: #fff;">${m.title}</span>
-          </div>
-          <div style="display: flex; gap: 0.5rem;">
-            <button onclick="editMilestone(${m.id}, '${encodeURIComponent(m.year)}', '${encodeURIComponent(m.title)}', '${encodeURIComponent(m.description)}', '${encodeURIComponent(m.image_url || '')}')" style="background: #604140; color: #fff; border: 1px solid #fff; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer;">Edit</button>
-            <button onclick="deleteMilestone(${m.id})" style="background: #991b1b; color: #fff; border: none; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer;">Delete</button>
-          </div>
-        `;
-        adminList.appendChild(item);
-      }
-    });
-  } catch (err) {
-    console.error("Error loading milestones:", err);
-    container.innerHTML = `<div style="color: #fca5a5; text-align: center;">Error loading milestones from server.</div>`;
-  }
-}
-
-window.toggleMilestoneManager = function() {
-  const panel = document.getElementById('milestone-admin-panel');
-  if (!panel) return;
-  panel.style.display = (panel.style.display === 'none' || !panel.style.display) ? 'block' : 'none';
-  if (panel.style.display === 'block') {
-    panel.scrollIntoView({ behavior: 'smooth' });
-  }
-};
-
-window.resetMilestoneForm = function() {
-  document.getElementById('milestone-form').reset();
-  document.getElementById('milestone-id').value = "";
-  document.getElementById('form-title').textContent = "Add New Milestone";
-  document.getElementById('milestone-status').textContent = "";
-};
-
-window.editMilestone = function(id, year, title, desc, img) {
-  document.getElementById('milestone-id').value = id;
-  document.getElementById('milestone-year').value = decodeURIComponent(year);
-  document.getElementById('milestone-title').value = decodeURIComponent(title);
-  document.getElementById('milestone-desc').value = decodeURIComponent(desc);
-  document.getElementById('milestone-image').value = img !== 'null' && img !== '' ? decodeURIComponent(img) : '';
-  document.getElementById('form-title').textContent = `Edit Milestone #${id}`;
-  document.getElementById('milestone-form').scrollIntoView({ behavior: 'smooth' });
-};
-
-window.handleMilestoneSubmit = async function(event) {
-  event.preventDefault();
-  const id = document.getElementById('milestone-id').value;
-  const statusEl = document.getElementById('milestone-status');
-  statusEl.style.color = "#f4e6ce";
-  statusEl.textContent = "Saving...";
-
-  const payload = {
-    year: document.getElementById('milestone-year').value,
-    title: document.getElementById('milestone-title').value,
-    description: document.getElementById('milestone-desc').value,
-    image_url: document.getElementById('milestone-image').value
-  };
-
-  const url = id ? `${pythonURI}/api/milestones/${id}` : `${pythonURI}/api/milestones`;
-  const method = id ? 'PUT' : 'POST';
-
-  try {
-    const res = await fetch(url, {
-      ...fetchOptions,
-      method: method,
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error("Failed to save milestone");
-
-    statusEl.style.color = "#86efac";
-    statusEl.textContent = "Saved successfully!";
-    resetMilestoneForm();
-    loadMilestones();
-    setTimeout(() => { statusEl.textContent = ""; }, 3000);
-  } catch (err) {
-    console.error(err);
-    statusEl.style.color = "#fca5a5";
-    statusEl.textContent = "Error saving milestone.";
-  }
-};
-
-window.deleteMilestone = async function(id) {
-  if (!confirm("Are you sure you want to delete this milestone?")) return;
-  try {
-    const res = await fetch(`${pythonURI}/api/milestones/${id}`, {
-      ...fetchOptions,
-      method: 'DELETE'
-    });
-    if (!res.ok) throw new Error("Failed to delete");
-    loadMilestones();
-  } catch (err) {
-    console.error(err);
-    alert("Error deleting milestone.");
-  }
-};
-
-document.addEventListener("DOMContentLoaded", loadMilestones);
-</script>
+<!-- Load Dedicated About Page Module Script -->
+<script type="module" src="{{ site.baseurl }}/assets/js/api/about.js"></script>
