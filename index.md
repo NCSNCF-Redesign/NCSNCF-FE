@@ -17,9 +17,9 @@ show_reading_time: false
       Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
     </p>
     <div class="ocs_links" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-      <a class="ocs_btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.65rem 1.5rem; border-radius: 8px;" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
-      <a class="ocs_btn" style="color: #FFFFFF; background-color: transparent; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.65rem 1.5rem; border-radius: 8px;" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
-      <a class="ocs_btn" style="color: #604140; background-color: #fdf3e7; border: 2px solid #fdf3e7; text-decoration: none; font-weight: bold; padding: 0.65rem 1.5rem; border-radius: 8px;" href="{{ site.baseurl }}/survey">Community Survey</a>
+      <a data-cms-key="hero_btn1" data-cms-link="true" class="ocs_btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.65rem 1.5rem; border-radius: 8px;" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
+      <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn" style="color: #FFFFFF; background-color: transparent; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.65rem 1.5rem; border-radius: 8px;" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
+      <a data-cms-key="hero_btn3" data-cms-link="true" class="ocs_btn" style="color: #604140; background-color: #fdf3e7; border: 2px solid #fdf3e7; text-decoration: none; font-weight: bold; padding: 0.65rem 1.5rem; border-radius: 8px;" href="{{ site.baseurl }}/survey">Community Survey</a>
     </div>
   </div>
 </div>
@@ -40,7 +40,7 @@ show_reading_time: false
           Creating opportunities to bring families together and build lasting friendships through sports with the Poway Padres, community parades, picnics, and annual celebrations.
         </p>
         <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
-          <a class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 1rem;" href="{{ site.baseurl }}/about/#community-programs">Explore Activities &rarr;</a>
+          <a data-cms-key="pillar1_btn" data-cms-link="true" class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 1rem;" href="{{ site.baseurl }}/about/#community-programs">Explore Activities &rarr;</a>
         </div>
       </div>
 
@@ -52,7 +52,7 @@ show_reading_time: false
           Spearheading independent living models, including our milestone 53-unit community and the upcoming 60-unit Monte Vista affordable housing development in Poway.
         </p>
         <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
-          <a class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 1rem;" href="{{ site.baseurl }}/about/#our-mission">Housing Advocacy &rarr;</a>
+          <a data-cms-key="pillar2_btn" data-cms-link="true" class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 1rem;" href="{{ site.baseurl }}/about/#our-mission">Housing Advocacy &rarr;</a>
         </div>
       </div>
 
@@ -64,15 +64,15 @@ show_reading_time: false
           Collaborating with educators and civic leaders to create post-secondary practical learning, vocational training, and supportive pathways toward independence.
         </p>
         <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
-          <a class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 1rem;" href="{{ site.baseurl }}/about/">Learn More &rarr;</a>
+          <a data-cms-key="pillar3_btn" data-cms-link="true" class="ocs_btn pillar-btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 1rem;" href="{{ site.baseurl }}/about/">Learn More &rarr;</a>
         </div>
       </div>
     </div>
 
     <!-- Dynamic Community Milestones (Handled by your existing home.js) -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-      <h2 style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Community Milestones</h2>
-      <a href="{{ site.baseurl }}/about/#milestones-container" style="color: #f7eedf; text-decoration: underline; font-size: 1.1rem;">View &amp; Manage All &rarr;</a>
+      <h2 data-cms-key="milestones_heading" style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Community Milestones</h2>
+      <a data-cms-key="milestones_link" data-cms-link="true" href="{{ site.baseurl }}/about/#milestones-container" style="color: #f7eedf; text-decoration: underline; font-size: 1.1rem;">View &amp; Manage All &rarr;</a>
     </div>
 
     <div id="home-milestones-container" style="display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: 4.5rem;">
@@ -83,8 +83,8 @@ show_reading_time: false
 
     <!-- Dynamic Events Section (Handled by your existing home.js) -->
     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.5rem;">
-      <h2 style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Upcoming Events &amp; Gatherings</h2>
-      <a href="{{ site.baseurl }}/calendar/" style="color: #FFFFFF; text-decoration: underline; font-weight: bold; font-size: 1.15rem;">View Full Calendar &rarr;</a>
+      <h2 data-cms-key="events_heading" style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Upcoming Events &amp; Gatherings</h2>
+      <a data-cms-key="events_link" data-cms-link="true" href="{{ site.baseurl }}/calendar/" style="color: #FFFFFF; text-decoration: underline; font-weight: bold; font-size: 1.15rem;">View Full Calendar &rarr;</a>
     </div>
 
     <div class="ocs_grid" id="recent-events-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-bottom: 4.5rem;">
@@ -99,7 +99,7 @@ show_reading_time: false
           We value the voice of our athletes, parents, caregivers, and supporters. Help shape our upcoming events, recreational programs, and community services.
         </p>
         <div>
-          <a class="ocs_btn pillar-btn" style="color: #5b4241; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.8rem 2rem; font-size: 1.15rem; border-radius: 8px;" href="{{ site.baseurl }}/survey">Take the Survey &rarr;</a>
+          <a data-cms-key="callout1_btn" data-cms-link="true" class="ocs_btn pillar-btn" style="color: #5b4241; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.8rem 2rem; font-size: 1.15rem; border-radius: 8px;" href="{{ site.baseurl }}/survey">Take the Survey &rarr;</a>
         </div>
       </div>
 

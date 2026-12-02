@@ -21,9 +21,9 @@ show_reading_time: false
         Founded on genuine empathy and human connection, NCSNCF is dedicated to enriching the lives of adults with developmental disabilities and their families throughout Poway and North County San Diego. We foster lifelong friendships through athletics, advocate for permanent independent living communities, and provide educational and support resources so every individual can thrive.
       </p>
       <div class="ncs-actions" style="display: flex !important; flex-direction: row !important; gap: 1rem !important; margin-top: 2rem !important; flex-wrap: wrap !important;">
-        <a class="ncs-button" href="{{ site.baseurl }}/calendar/" style="background: #ffffff !important; color: #333333 !important; padding: 0.75rem 1.5rem !important; text-decoration: none !important; border-radius: 4px !important; font-weight: bold !important; white-space: nowrap !important; box-shadow: none !important;">View Upcoming Events</a>
-        <a class="ncs-button ncs-button-secondary" href="{{ site.baseurl }}/survey" style="border: 2px solid #ffffff !important; color: #ffffff !important; padding: 0.75rem 1.5rem !important; text-decoration: none !important; border-radius: 4px !important; font-weight: bold !important; white-space: nowrap !important; box-shadow: none !important; background: transparent !important;">Take Community Survey</a>
-        <a class="ncs-button ncs-button-secondary" href="https://www.ncspecialneedsfoundation.com/donate" target="_blank" rel="noopener noreferrer" style="border: 2px solid #ffffff !important; color: #ffffff !important; padding: 0.75rem 1.5rem !important; text-decoration: none !important; border-radius: 4px !important; font-weight: bold !important; white-space: nowrap !important; box-shadow: none !important; background: transparent !important;">Support Our Mission</a>
+        <a data-cms-key="about_hero_btn1" data-cms-link="true" class="ncs-button" href="{{ site.baseurl }}/calendar/" style="background: #ffffff !important; color: #333333 !important; padding: 0.75rem 1.5rem !important; text-decoration: none !important; border-radius: 4px !important; font-weight: bold !important; white-space: nowrap !important; box-shadow: none !important;">View Upcoming Events</a>
+        <a data-cms-key="about_hero_btn2" data-cms-link="true" class="ncs-button ncs-button-secondary" href="{{ site.baseurl }}/survey" style="border: 2px solid #ffffff !important; color: #ffffff !important; padding: 0.75rem 1.5rem !important; text-decoration: none !important; border-radius: 4px !important; font-weight: bold !important; white-space: nowrap !important; box-shadow: none !important; background: transparent !important;">Take Community Survey</a>
+        <a data-cms-key="about_hero_btn3" data-cms-link="true" class="ncs-button ncs-button-secondary" href="https://www.ncspecialneedsfoundation.com/donate" target="_blank" rel="noopener noreferrer" style="border: 2px solid #ffffff !important; color: #ffffff !important; padding: 0.75rem 1.5rem !important; text-decoration: none !important; border-radius: 4px !important; font-weight: bold !important; white-space: nowrap !important; box-shadow: none !important; background: transparent !important;">Support Our Mission</a>
       </div>
     </div>
     <div style="flex: 1 1 45% !important; display: flex !important; justify-content: center !important;">
@@ -48,7 +48,7 @@ show_reading_time: false
           Though he has passed on, his vibrant spirit, perseverance, and genuine warmth continue to shape every program we champion. Our mission is not just about programs or buildings-it is about honoring each person's individuality, celebrating their contributions, and ensuring every member of our special needs family feels valued, respected, and truly loved.
         </p>
         <div class="ocs__links">
-          <a class="ocs__btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.75rem 1.75rem; font-size: 1.1rem; border-radius: 6px; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; line-height: 1.2 !important; box-sizing: border-box !important;" href="{{ site.baseurl }}/about/#our-story">Read Our Story &rarr;</a>
+          <a data-cms-key="tribute_btn" data-cms-link="true" class="ocs__btn" style="color: #604140; background-color: #FFFFFF; border: 2px solid #FFFFFF; text-decoration: none; font-weight: bold; padding: 0.75rem 1.75rem; font-size: 1.1rem; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; box-sizing: border-box;" href="{{ site.baseurl }}/about/#our-story">Read Our Story &rarr;</a>
         </div>
       </div>
     </div>
@@ -63,7 +63,7 @@ show_reading_time: false
         <div style="flex: 1 !important;">
           <h3 data-cms-key="service1_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Poway Padres Softball</h3>
           <p data-cms-key="service1_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Over 25 years of Special Olympics athletics, team camaraderie, and weekly physical recreation for players of all ability levels and their families.</p>
-          <a class="ncs-card-link" href="{{ site.baseurl }}/calendar/" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Check Practice Schedule &rarr;</a>
+          <a data-cms-key="service1_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/calendar/" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Check Practice Schedule &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
           <img src="https://placehold.co/600x450/6a5656/ffffff?text=Poway+Padres+Softball" alt="Poway Padres Softball Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
@@ -74,7 +74,7 @@ show_reading_time: false
         <div style="flex: 1 !important;">
           <h3 data-cms-key="service2_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Independent Living Housing</h3>
           <p data-cms-key="service2_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Spearheading affordable, supportive residential models-including our 53-unit community and the new 60-unit Monte Vista project opening in Poway in 2025.</p>
-          <a class="ncs-card-link" href="#our-story" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Learn About Housing Milestones &rarr;</a>
+          <a data-cms-key="service2_link" data-cms-link="true" class="ncs-card-link" href="#our-story" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Learn About Housing Milestones &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
           <img src="https://placehold.co/600x450/6a5656/ffffff?text=Independent+Housing" alt="Housing Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
@@ -85,7 +85,7 @@ show_reading_time: false
         <div style="flex: 1 !important;">
           <h3 data-cms-key="service3_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">2-Night Caregiver Retreats</h3>
           <p data-cms-key="service3_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Dedicated weekend getaways in Julian, CA, offering vital rest, rejuvenation, and peer support for dedicated family caregivers who give so much every day.</p>
-          <a class="ncs-card-link" href="mailto:info@ncspecialneedsfoundation.com" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Inquire About Retreats &rarr;</a>
+          <a data-cms-key="service3_link" data-cms-link="true" class="ncs-card-link" href="mailto:info@ncspecialneedsfoundation.com" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Inquire About Retreats &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
           <img src="https://placehold.co/600x450/6a5656/ffffff?text=Caregiver+Retreats" alt="Retreats Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
@@ -96,7 +96,7 @@ show_reading_time: false
         <div style="flex: 1 !important;">
           <h3 data-cms-key="service4_title" style="font-size: 1.5rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 0.5rem !important;">Post-Secondary Life Skills</h3>
           <p data-cms-key="service4_desc" style="font-size: 1.05rem !important; line-height: 1.5 !important; color: #ffffff !important; margin-bottom: 1rem !important;">Vocational readiness workshops and supportive guidance to help young adults transition smoothly beyond high school into fulfilling community participation.</p>
-          <a class="ncs-card-link" href="{{ site.baseurl }}/survey" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Give Feedback on Needs &rarr;</a>
+          <a data-cms-key="service4_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/survey" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Give Feedback on Needs &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
           <img src="https://placehold.co/600x450/6a5656/ffffff?text=Life+Skills" alt="Life Skills Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">

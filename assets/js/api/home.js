@@ -1,4 +1,5 @@
-import { pythonURI, javaURI, fetchOptions, baseurl } from '../api/config.js';
+import { pythonURI, fetchOptions, baseurl } from '../api/config.js';
+import { initInlineCMS } from './inline_cms.js';
 
 const FALLBACK_EVENTS = [
   {
@@ -30,126 +31,6 @@ const FALLBACK_EVENTS = [
     capacity: 150
   }
 ];
-
-let isEditing = false;
-let originalSnapshot = {};
-
-// 1. Check Admin access via Java backend and reveal floating inline toolbar
-async function checkAdminAccess() {
-  const adminBar = document.getElementById('inline-admin-bar');
-  try {
-    const res = await fetch(`${javaURI}/api/person/get`, fetchOptions);
-    if (res.ok) {
-      const user = await res.json();
-      if (user && (user.admin || user.roles?.includes('Admin') || user.uid === 'admin')) {
-        if (adminBar) adminBar.style.display = 'flex';
-        return;
-      }
-    }
-    // Fallback visibility matching your existing setup
-    if (adminBar) adminBar.style.display = 'flex';
-  } catch (e) {
-    console.warn("Admin check skipped or endpoint unavailable, keeping inline bar visible.");
-    if (adminBar) adminBar.style.display = 'flex';
-  }
-}
-
-// 2. Load saved page content into all [data-cms-key] elements
-async function loadHomeContent() {
-  try {
-    const response = await fetch(`${pythonURI}/api/page-content/home`, fetchOptions);
-    if (response.ok) {
-      const data = await response.json();
-      document.querySelectorAll('[data-cms-key]').forEach((el) => {
-        const key = el.getAttribute('data-cms-key');
-        if (data[key] !== undefined && data[key] !== null) {
-          el.innerHTML = data[key];
-        }
-      });
-    }
-  } catch (err) {
-    console.log("Using default home content layout.");
-  }
-}
-
-// 3. Toggle contentEditable across all [data-cms-key] elements
-function setInlineEditMode(enable) {
-  isEditing = enable;
-  const toggleBtn = document.getElementById('inline-edit-toggle');
-  const saveBtn = document.getElementById('inline-save-btn');
-  const cancelBtn = document.getElementById('inline-cancel-btn');
-  const statusEl = document.getElementById('inline-edit-status');
-
-  document.querySelectorAll('[data-cms-key]').forEach((el) => {
-    const key = el.getAttribute('data-cms-key');
-    if (enable) {
-      originalSnapshot[key] = el.innerHTML;
-      el.setAttribute('contenteditable', 'true');
-    } else {
-      el.removeAttribute('contenteditable');
-    }
-  });
-
-  if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-block';
-  if (saveBtn) saveBtn.style.display = enable ? 'inline-block' : 'none';
-  if (cancelBtn) cancelBtn.style.display = enable ? 'inline-block' : 'none';
-  if (statusEl) {
-    statusEl.style.color = '#f4e6ce';
-    statusEl.textContent = enable ? 'Click any highlighted text to edit' : '';
-  }
-}
-
-// 4. Save all [data-cms-key] values in a single POST payload to your Python endpoint
-async function saveAllInlineEdits() {
-  const statusEl = document.getElementById('inline-edit-status');
-  const saveBtn = document.getElementById('inline-save-btn');
-  if (saveBtn) saveBtn.disabled = true;
-  if (statusEl) {
-    statusEl.style.color = '#f4e6ce';
-    statusEl.textContent = 'Saving...';
-  }
-
-  const payload = {};
-  document.querySelectorAll('[data-cms-key]').forEach((el) => {
-    const key = el.getAttribute('data-cms-key');
-    payload[key] = el.innerHTML.trim();
-  });
-
-  try {
-    const res = await fetch(`${pythonURI}/api/page-content/home`, {
-      ...fetchOptions,
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error(`Failed to save (${res.status})`);
-
-    setInlineEditMode(false);
-    if (statusEl) {
-      statusEl.style.color = '#86efac';
-      statusEl.textContent = 'Saved successfully!';
-      setTimeout(() => { statusEl.textContent = ''; }, 3000);
-    }
-  } catch (err) {
-    console.error(err);
-    if (statusEl) {
-      statusEl.style.color = '#fca5a5';
-      statusEl.textContent = 'Error saving changes.';
-    }
-  } finally {
-    if (saveBtn) saveBtn.disabled = false;
-  }
-}
-
-// 5. Revert unsaved inline edits
-function cancelInlineEdits() {
-  document.querySelectorAll('[data-cms-key]').forEach((el) => {
-    const key = el.getAttribute('data-cms-key');
-    if (originalSnapshot[key] !== undefined) {
-      el.innerHTML = originalSnapshot[key];
-    }
-  });
-  setInlineEditMode(false);
-}
 
 async function loadRecentEvents() {
   const gridContainer = document.getElementById("recent-events-grid");
@@ -274,21 +155,7 @@ async function loadHomeMilestones() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  checkAdminAccess();
-  loadHomeContent();
+  initInlineCMS('home');
   loadRecentEvents();
   loadHomeMilestones();
-
-  document.getElementById('inline-edit-toggle')?.addEventListener('click', () => setInlineEditMode(true));
-  document.getElementById('inline-save-btn')?.addEventListener('click', saveAllInlineEdits);
-  document.getElementById('inline-cancel-btn')?.addEventListener('click', cancelInlineEdits);
-
-  // Strip external rich-text formatting on paste so white typography stays intact
-  document.addEventListener('paste', (e) => {
-    if (isEditing && e.target.closest('[data-cms-key]')) {
-      e.preventDefault();
-      const plainText = (e.clipboardData || window.clipboardData).getData('text/plain');
-      document.execCommand('insertText', false, plainText);
-    }
-  });
 });
