@@ -32,7 +32,6 @@ export function initInlineCMS(pageKey) {
       if (!response.ok) return;
       const data = await response.json();
 
-      // Hydrate text & link elements
       document.querySelectorAll('[data-cms-key]').forEach((el) => {
         const key = el.getAttribute('data-cms-key');
         const saved = data[key];
@@ -52,7 +51,6 @@ export function initInlineCMS(pageKey) {
         }
       });
 
-      // Hydrate image elements
       document.querySelectorAll('[data-cms-img]').forEach((img) => {
         const key = img.getAttribute('data-cms-img');
         const saved = data[key];
@@ -70,20 +68,21 @@ export function initInlineCMS(pageKey) {
     }
   }
 
-  // 3. Floating Link Popover
+  // 3. Floating Link Popover (Uses .ocs_card & .ocs_btn)
   function getOrCreateLinkPopover() {
     let pop = document.getElementById('cms-link-popover');
     if (pop) return pop;
 
     pop = document.createElement('div');
     pop.id = 'cms-link-popover';
-    pop.style.cssText = 'display:none; position:fixed; z-index:10000; background:#3d2827; border:2px solid #f4e6ce; border-radius:8px; padding:0.85rem; box-shadow:0 8px 24px rgba(0,0,0,0.5); color:#fff; width:290px; font-size:0.9rem; font-family:sans-serif;';
+    pop.className = 'ocs_card';
+    pop.style.cssText = 'display:none; position:fixed; z-index:10000; width:280px; padding:12px;';
     pop.innerHTML = `
-      <label style="display:block; font-weight:bold; color:#f4e6ce; margin-bottom:0.35rem;">Link Destination URL</label>
-      <input type="text" id="cms-link-url-input" placeholder="/calendar/ or https://..." style="width:100%; box-sizing:border-box; padding:0.5rem; border-radius:4px; border:1px solid #7c6161; background:#604140; color:#fff; margin-bottom:0.75rem; font-size:0.9rem;">
-      <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-        <button type="button" id="cms-link-hide-btn" style="background:#991b1b; color:#fff; border:none; padding:0.45rem 0.75rem; border-radius:4px; font-weight:bold; cursor:pointer;">Remove Link</button>
-        <button type="button" id="cms-link-done-btn" style="background:#f4e6ce; color:#3d2827; border:none; padding:0.45rem 0.9rem; border-radius:4px; font-weight:bold; cursor:pointer;">Done</button>
+      <label class="ocs_description" for="cms-link-url-input" style="display:block; margin-bottom:4px;">Link Destination URL</label>
+      <input type="text" id="cms-link-url-input" placeholder="/calendar/ or https://..." style="width:100%; box-sizing:border-box; margin-bottom:10px; padding:6px;">
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button type="button" id="cms-link-hide-btn" class="ocs_btn">Remove Link</button>
+        <button type="button" id="cms-link-done-btn" class="ocs_btn" data-hook="save">Done</button>
       </div>
     `;
     document.body.appendChild(pop);
@@ -120,7 +119,7 @@ export function initInlineCMS(pageKey) {
     const topPos = rect.bottom + 140 > window.innerHeight
       ? Math.max(12, rect.top - 135)
       : rect.bottom + 10;
-    const leftPos = Math.max(12, Math.min(rect.left, window.innerWidth - 310));
+    const leftPos = Math.max(12, Math.min(rect.left, window.innerWidth - 300));
 
     pop.style.top = `${topPos}px`;
     pop.style.left = `${leftPos}px`;
@@ -131,40 +130,38 @@ export function initInlineCMS(pageKey) {
     document.getElementById('cms-link-hide-btn').textContent = isHidden ? 'Restore Link' : 'Remove Link';
   }
 
-  // 4. Image Swap Modal + /api/media Gallery Picker
+  // 4. Image Swap Modal + /api/media Gallery Picker (Uses .ocs_card, .ocs_grid, .ocs_btn)
   function getOrCreateImageModal() {
     let modal = document.getElementById('cms-image-modal');
     if (modal) return modal;
 
     modal = document.createElement('div');
     modal.id = 'cms-image-modal';
-    modal.style.cssText = 'display:none; position:fixed; inset:0; z-index:10001; background:rgba(0,0,0,0.65); align-items:center; justify-content:center; padding:1rem; font-family:sans-serif;';
+    modal.style.cssText = 'display:none; position:fixed; inset:0; z-index:10001; background:rgba(0,0,0,0.65); align-items:center; justify-content:center; padding:1rem;';
     modal.innerHTML = `
-      <div style="background:#3d2827; border:2px solid #f4e6ce; border-radius:12px; padding:1.5rem; width:100%; max-width:560px; max-height:85vh; overflow-y:auto; color:#fff; box-shadow:0 12px 32px rgba(0,0,0,0.6);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-          <h3 style="margin:0; color:#f4e6ce; font-size:1.35rem;">Replace Image</h3>
-          <button type="button" id="cms-img-close-btn" style="background:transparent; color:#fff; border:1px solid #fff; padding:0.25rem 0.65rem; border-radius:4px; cursor:pointer;">✕</button>
+      <div class="ocs_card" style="width:100%; max-width:540px; max-height:85vh; overflow-y:auto; padding:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0;">Replace Image</h3>
+          <button type="button" id="cms-img-close-btn" class="ocs_btn">✕</button>
         </div>
 
-        <label style="display:block; font-weight:bold; color:#f4e6ce; margin-bottom:0.35rem;">Image URL</label>
-        <input type="text" id="cms-img-url-input" placeholder="https://... or /images/..." style="width:100%; box-sizing:border-box; padding:0.55rem; border-radius:6px; border:1px solid #7c6161; background:#604140; color:#fff; margin-bottom:0.85rem;">
+        <label class="ocs_description" for="cms-img-url-input" style="display:block; margin-bottom:4px;">Image URL</label>
+        <input type="text" id="cms-img-url-input" placeholder="https://... or /images/..." style="width:100%; box-sizing:border-box; margin-bottom:10px; padding:6px;">
 
-        <label style="display:block; font-weight:bold; color:#f4e6ce; margin-bottom:0.35rem;">Image Description (Alt Text)</label>
-        <input type="text" id="cms-img-alt-input" placeholder="Brief description of the photo" style="width:100%; box-sizing:border-box; padding:0.55rem; border-radius:6px; border:1px solid #7c6161; background:#604140; color:#fff; margin-bottom:1rem;">
+        <label class="ocs_description" for="cms-img-alt-input" style="display:block; margin-bottom:4px;">Image Description (Alt Text)</label>
+        <input type="text" id="cms-img-alt-input" placeholder="Brief description of the photo" style="width:100%; box-sizing:border-box; margin-bottom:12px; padding:6px;">
 
-        <div style="margin-bottom:1rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-            <span style="font-weight:bold; color:#f4e6ce;">Or Pick From Uploaded Media</span>
-            <button type="button" id="cms-img-refresh-media" style="background:#604140; color:#f4e6ce; border:1px solid #f4e6ce; padding:0.25rem 0.6rem; border-radius:4px; font-size:0.8rem; cursor:pointer;">Refresh Gallery</button>
-          </div>
-          <div id="cms-media-gallery" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:0.65rem; max-height:220px; overflow-y:auto; background:#2e1e1d; padding:0.65rem; border-radius:8px; border:1px solid #7c6161;">
-            <div style="grid-column:1/-1; color:#f7eedf; font-size:0.85rem; text-align:center;">Loading uploaded media...</div>
-          </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="ocs_description">Or Pick From Uploaded Media</span>
+          <button type="button" id="cms-img-refresh-media" class="ocs_btn">Refresh</button>
+        </div>
+        <div id="cms-media-gallery" class="ocs_grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:8px; max-height:210px; overflow-y:auto; margin-bottom:12px;">
+          <div class="ocs_description" style="grid-column:1/-1; text-align:center;">Loading uploaded media...</div>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
-          <button type="button" id="cms-img-cancel-btn" style="background:transparent; color:#fff; border:1px solid #fff; padding:0.5rem 1rem; border-radius:6px; font-weight:bold; cursor:pointer;">Cancel</button>
-          <button type="button" id="cms-img-apply-btn" style="background:#4caf50; color:#fff; border:none; padding:0.5rem 1.25rem; border-radius:6px; font-weight:bold; cursor:pointer;">Apply Image</button>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" id="cms-img-cancel-btn" class="ocs_btn">Cancel</button>
+          <button type="button" id="cms-img-apply-btn" class="ocs_btn" data-hook="save">Apply Image</button>
         </div>
       </div>
     `;
@@ -194,7 +191,7 @@ export function initInlineCMS(pageKey) {
   async function loadMediaGallery() {
     const gallery = document.getElementById('cms-media-gallery');
     if (!gallery) return;
-    gallery.innerHTML = `<div style="grid-column:1/-1; color:#f7eedf; font-size:0.85rem; text-align:center;">Loading uploaded media...</div>`;
+    gallery.innerHTML = `<div class="ocs_description" style="grid-column:1/-1; text-align:center;">Loading uploaded media...</div>`;
 
     try {
       const res = await fetch(`${pythonURI}/api/media`, fetchOptions);
@@ -203,7 +200,7 @@ export function initInlineCMS(pageKey) {
       const list = Array.isArray(items) ? items : (items.media || []);
 
       if (list.length === 0) {
-        gallery.innerHTML = `<div style="grid-column:1/-1; color:#f7eedf; font-size:0.85rem; text-align:center;">No uploaded images in /api/media yet. Paste an image URL above.</div>`;
+        gallery.innerHTML = `<div class="ocs_description" style="grid-column:1/-1; text-align:center;">No uploaded images in /api/media yet. Paste an image URL above.</div>`;
         return;
       }
 
@@ -216,23 +213,24 @@ export function initInlineCMS(pageKey) {
 
         const thumb = document.createElement('button');
         thumb.type = 'button';
-        thumb.style.cssText = 'background:#4b3231; border:2px solid transparent; border-radius:6px; padding:4px; cursor:pointer; display:flex; flex-direction:column; align-items:center; color:#fff;';
+        thumb.className = 'ocs_btn';
+        thumb.style.cssText = 'height:auto; flex-direction:column; padding:4px;';
         thumb.innerHTML = `
-          <img src="${fullUrl}" alt="${label}" style="width:100%; height:72px; object-fit:cover; border-radius:4px; margin-bottom:4px;">
-          <span style="font-size:0.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">${label}</span>
+          <img src="${fullUrl}" alt="${label}" style="width:100%; height:70px; object-fit:cover; margin-bottom:4px;">
+          <span style="font-size:0.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">${label}</span>
         `;
         thumb.addEventListener('click', () => {
           document.getElementById('cms-img-url-input').value = fullUrl;
           if (!document.getElementById('cms-img-alt-input').value.trim()) {
             document.getElementById('cms-img-alt-input').value = label;
           }
-          gallery.querySelectorAll('button').forEach((b) => { b.style.borderColor = 'transparent'; });
-          thumb.style.borderColor = '#4caf50';
+          gallery.querySelectorAll('button').forEach((b) => { b.style.outline = ''; });
+          thumb.style.outline = '2px solid #8B3A3A';
         });
         gallery.appendChild(thumb);
       });
     } catch (err) {
-      gallery.innerHTML = `<div style="grid-column:1/-1; color:#fca5a5; font-size:0.85rem; text-align:center;">Could not load /api/media gallery. Paste an image URL above.</div>`;
+      gallery.innerHTML = `<div class="ocs_description" style="grid-column:1/-1; text-align:center;">Could not load /api/media gallery. Paste an image URL above.</div>`;
     }
   }
 
@@ -255,7 +253,6 @@ export function initInlineCMS(pageKey) {
   // 5. Toggle Inline Edit Mode
   function setInlineEditMode(enable) {
     isEditing = enable;
-    document.body.classList.toggle('cms-editing-active', enable);
 
     const toggleBtn = document.getElementById('inline-edit-toggle');
     const saveBtn = document.getElementById('inline-save-btn');
@@ -281,8 +278,12 @@ export function initInlineCMS(pageKey) {
           originalSnapshot[key] = el.innerHTML;
         }
         el.setAttribute('contenteditable', 'true');
+        el.style.outline = '2px dashed #D7C4B7';
+        el.style.outlineOffset = '4px';
       } else {
         el.removeAttribute('contenteditable');
+        el.style.outline = '';
+        el.style.outlineOffset = '';
         if (el.dataset.cmsLink === 'true') {
           const isHidden = el.dataset.cmsHidden === 'true';
           el.style.opacity = '';
@@ -296,38 +297,42 @@ export function initInlineCMS(pageKey) {
       }
     });
 
-    // Snapshot images on enable
-    if (enable) {
-      document.querySelectorAll('[data-cms-img]').forEach((img) => {
-        const key = img.getAttribute('data-cms-img');
+    document.querySelectorAll('[data-cms-img]').forEach((img) => {
+      const key = img.getAttribute('data-cms-img');
+      if (enable) {
         originalSnapshot[key] = {
           src: img.getAttribute('src') || '',
           alt: img.getAttribute('alt') || ''
         };
-      });
-    } else {
+        img.style.outline = '2px dashed #D7C4B7';
+        img.style.outlineOffset = '4px';
+        img.style.cursor = 'pointer';
+      } else {
+        img.style.outline = '';
+        img.style.outlineOffset = '';
+        img.style.cursor = '';
+      }
+    });
+
+    if (!enable) {
       closeLinkPopover();
       closeImageModal();
     }
 
     if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-flex';
     if (saveBtn) saveBtn.style.display = enable ? 'inline-flex' : 'none';
-    if (cancelBtn) cancelBtn.style.display = enable ? 'inline-block' : 'none';
+    if (cancelBtn) cancelBtn.style.display = enable ? 'inline-flex' : 'none';
     if (statusEl) {
-      statusEl.style.color = '#f4e6ce';
       statusEl.textContent = enable ? 'Click text, links, or images to edit' : '';
     }
   }
 
-  // 6. Save All Edits (Text, Links, and Images)
+  // 6. Save All Edits
   async function saveAllInlineEdits() {
     const statusEl = document.getElementById('inline-edit-status');
     const saveBtn = document.getElementById('inline-save-btn');
     if (saveBtn) saveBtn.disabled = true;
-    if (statusEl) {
-      statusEl.style.color = '#f4e6ce';
-      statusEl.textContent = 'Saving...';
-    }
+    if (statusEl) statusEl.textContent = 'Saving...';
 
     const payload = {};
     document.querySelectorAll('[data-cms-key]').forEach((el) => {
@@ -369,16 +374,12 @@ export function initInlineCMS(pageKey) {
 
       setInlineEditMode(false);
       if (statusEl) {
-        statusEl.style.color = '#86efac';
         statusEl.textContent = 'Saved successfully!';
         setTimeout(() => { statusEl.textContent = ''; }, 3000);
       }
     } catch (err) {
       console.error("Save error details:", err);
-      if (statusEl) {
-        statusEl.style.color = '#fca5a5';
-        statusEl.textContent = `Save failed (${err.message})`;
-      }
+      if (statusEl) statusEl.textContent = `Save failed (${err.message})`;
     } finally {
       if (saveBtn) saveBtn.disabled = false;
     }
@@ -412,12 +413,10 @@ export function initInlineCMS(pageKey) {
     setInlineEditMode(false);
   }
 
-  // Event Listeners
   document.getElementById('inline-edit-toggle')?.addEventListener('click', () => setInlineEditMode(true));
   document.getElementById('inline-save-btn')?.addEventListener('click', saveAllInlineEdits);
   document.getElementById('inline-cancel-btn')?.addEventListener('click', cancelInlineEdits);
 
-  // Capture-phase click handler for links & images in Edit Mode
   document.addEventListener('click', (e) => {
     if (!isEditing) return;
 

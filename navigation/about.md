@@ -173,17 +173,17 @@ show_reading_time: false
 </div>
 
 <!-- Floating Inline Admin Toolbar (Hidden until Admin Role is verified) -->
-<div id="inline-admin-bar" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: rgba(46, 30, 29, 0.94); backdrop-filter: blur(8px); border: 1px solid rgba(244, 230, 206, 0.35); border-radius: 999px; padding: 0.45rem 0.65rem; box-shadow: 0 10px 28px rgba(0,0,0,0.4); align-items: center; gap: 0.5rem; color: #f7eedf; font-family: inherit;">
-  <span id="inline-edit-status" style="font-size: 0.85rem; font-weight: 500; color: #f4e6ce; padding: 0 0.4rem; empty-cells: hide;"></span>
-  <button type="button" id="inline-edit-toggle" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #f4e6ce; color: #3d2827; border: none; padding: 0.5rem 1.05rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.2px; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+<div id="inline-admin-bar" class="ocs_card" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 9999; align-items: center; gap: 8px; padding: 8px 12px;">
+  <span id="inline-edit-status" class="ocs_description"></span>
+  <button type="button" id="inline-edit-toggle" class="ocs_btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     Edit Page
   </button>
-  <button type="button" id="inline-save-btn" style="display: none; align-items: center; gap: 0.4rem; background: #2e7d32; color: #ffffff; border: none; padding: 0.5rem 1.05rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <button type="button" id="inline-save-btn" class="ocs_btn" data-hook="save" style="display: none;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     Save Changes
   </button>
-  <button type="button" id="inline-cancel-btn" style="display: none; background: transparent; color: #f7eedf; border: 1px solid rgba(244, 230, 206, 0.4); padding: 0.48rem 0.9rem; border-radius: 999px; font-weight: 500; font-size: 0.88rem; cursor: pointer;">
+  <button type="button" id="inline-cancel-btn" class="ocs_btn" data-hook="discard" style="display: none;">
     Discard
   </button>
 </div>
