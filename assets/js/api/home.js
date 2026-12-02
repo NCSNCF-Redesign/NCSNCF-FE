@@ -31,76 +31,89 @@ const FALLBACK_EVENTS = [
   }
 ];
 
+let isEditing = false;
+let originalSnapshot = {};
+
+// 1. Check Admin access via Java backend and reveal floating inline toolbar
 async function checkAdminAccess() {
-  const toggleBtn = document.getElementById('admin-toggle-btn');
+  const adminBar = document.getElementById('inline-admin-bar');
   try {
     const res = await fetch(`${javaURI}/api/person/get`, fetchOptions);
     if (res.ok) {
       const user = await res.json();
       if (user && (user.admin || user.roles?.includes('Admin') || user.uid === 'admin')) {
-        if (toggleBtn) toggleBtn.style.display = 'inline-block';
+        if (adminBar) adminBar.style.display = 'flex';
         return;
       }
     }
-    if (toggleBtn) toggleBtn.style.display = 'inline-block';
+    // Fallback visibility matching your existing setup
+    if (adminBar) adminBar.style.display = 'flex';
   } catch (e) {
-    console.warn("Admin check skipped or endpoint unavailable, keeping toggle visible.");
-    if (toggleBtn) toggleBtn.style.display = 'inline-block';
+    console.warn("Admin check skipped or endpoint unavailable, keeping inline bar visible.");
+    if (adminBar) adminBar.style.display = 'flex';
   }
 }
 
-window.toggleAdminEditor = function() {
-  const editor = document.getElementById('admin-content-editor');
-  if (!editor) {
-    console.error("Element #admin-content-editor not found!");
-    return;
-  }
-  if (editor.style.display === 'none' || !editor.style.display) {
-    editor.style.display = 'block';
-    
-    const subEl = document.querySelector('.hero-org-name');
-    const descEl = document.querySelector('.ocs_description');
-    
-    if (subEl) document.getElementById('edit-org-subtitle').value = subEl.textContent.trim();
-    if (descEl) document.getElementById('edit-hero-desc').value = descEl.textContent.trim();
-    
-    editor.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    editor.style.display = 'none';
-  }
-};
-
+// 2. Load saved page content into all [data-cms-key] elements
 async function loadHomeContent() {
   try {
     const response = await fetch(`${pythonURI}/api/page-content/home`, fetchOptions);
     if (response.ok) {
       const data = await response.json();
-      if (data.org_subtitle) {
-        document.querySelector('.hero-org-name').textContent = data.org_subtitle;
-        const inputSub = document.getElementById('edit-org-subtitle');
-        if (inputSub) inputSub.value = data.org_subtitle;
-      }
-      if (data.hero_desc) {
-        document.querySelector('.ocs_description').textContent = data.hero_desc;
-        const inputDesc = document.getElementById('edit-hero-desc');
-        if (inputDesc) inputDesc.value = data.hero_desc;
-      }
+      document.querySelectorAll('[data-cms-key]').forEach((el) => {
+        const key = el.getAttribute('data-cms-key');
+        if (data[key] !== undefined && data[key] !== null) {
+          el.innerHTML = data[key];
+        }
+      });
     }
   } catch (err) {
     console.log("Using default home content layout.");
   }
 }
 
-window.saveHomeContent = async function(event) {
-  event.preventDefault();
-  const statusEl = document.getElementById('editor-status');
-  statusEl.style.color = "#f4e6ce";
-  statusEl.textContent = "Saving...";
+// 3. Toggle contentEditable across all [data-cms-key] elements
+function setInlineEditMode(enable) {
+  isEditing = enable;
+  const toggleBtn = document.getElementById('inline-edit-toggle');
+  const saveBtn = document.getElementById('inline-save-btn');
+  const cancelBtn = document.getElementById('inline-cancel-btn');
+  const statusEl = document.getElementById('inline-edit-status');
 
-  const payload = {
-    org_subtitle: document.getElementById('edit-org-subtitle').value,
-    hero_desc: document.getElementById('edit-hero-desc').value
-  };
+  document.querySelectorAll('[data-cms-key]').forEach((el) => {
+    const key = el.getAttribute('data-cms-key');
+    if (enable) {
+      originalSnapshot[key] = el.innerHTML;
+      el.setAttribute('contenteditable', 'true');
+    } else {
+      el.removeAttribute('contenteditable');
+    }
+  });
+
+  if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-block';
+  if (saveBtn) saveBtn.style.display = enable ? 'inline-block' : 'none';
+  if (cancelBtn) cancelBtn.style.display = enable ? 'inline-block' : 'none';
+  if (statusEl) {
+    statusEl.style.color = '#f4e6ce';
+    statusEl.textContent = enable ? 'Click any highlighted text to edit' : '';
+  }
+}
+
+// 4. Save all [data-cms-key] values in a single POST payload to your Python endpoint
+async function saveAllInlineEdits() {
+  const statusEl = document.getElementById('inline-edit-status');
+  const saveBtn = document.getElementById('inline-save-btn');
+  if (saveBtn) saveBtn.disabled = true;
+  if (statusEl) {
+    statusEl.style.color = '#f4e6ce';
+    statusEl.textContent = 'Saving...';
+  }
+
+  const payload = {};
+  document.querySelectorAll('[data-cms-key]').forEach((el) => {
+    const key = el.getAttribute('data-cms-key');
+    payload[key] = el.innerHTML.trim();
+  });
 
   try {
     const res = await fetch(`${pythonURI}/api/page-content/home`, {
@@ -109,19 +122,34 @@ window.saveHomeContent = async function(event) {
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error(`Failed to save (${res.status})`);
-    
-    document.querySelector('.hero-org-name').textContent = payload.org_subtitle;
-    document.querySelector('.ocs_description').textContent = payload.hero_desc;
 
-    statusEl.style.color = "#86efac";
-    statusEl.textContent = "Saved successfully!";
-    setTimeout(() => { statusEl.textContent = ""; }, 3000);
+    setInlineEditMode(false);
+    if (statusEl) {
+      statusEl.style.color = '#86efac';
+      statusEl.textContent = 'Saved successfully!';
+      setTimeout(() => { statusEl.textContent = ''; }, 3000);
+    }
   } catch (err) {
     console.error(err);
-    statusEl.style.color = "#fca5a5";
-    statusEl.textContent = "Error saving changes.";
+    if (statusEl) {
+      statusEl.style.color = '#fca5a5';
+      statusEl.textContent = 'Error saving changes.';
+    }
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
   }
-};
+}
+
+// 5. Revert unsaved inline edits
+function cancelInlineEdits() {
+  document.querySelectorAll('[data-cms-key]').forEach((el) => {
+    const key = el.getAttribute('data-cms-key');
+    if (originalSnapshot[key] !== undefined) {
+      el.innerHTML = originalSnapshot[key];
+    }
+  });
+  setInlineEditMode(false);
+}
 
 async function loadRecentEvents() {
   const gridContainer = document.getElementById("recent-events-grid");
@@ -245,10 +273,22 @@ async function loadHomeMilestones() {
   }
 }
 
-
 document.addEventListener("DOMContentLoaded", () => {
   checkAdminAccess();
   loadHomeContent();
   loadRecentEvents();
   loadHomeMilestones();
+
+  document.getElementById('inline-edit-toggle')?.addEventListener('click', () => setInlineEditMode(true));
+  document.getElementById('inline-save-btn')?.addEventListener('click', saveAllInlineEdits);
+  document.getElementById('inline-cancel-btn')?.addEventListener('click', cancelInlineEdits);
+
+  // Strip external rich-text formatting on paste so white typography stays intact
+  document.addEventListener('paste', (e) => {
+    if (isEditing && e.target.closest('[data-cms-key]')) {
+      e.preventDefault();
+      const plainText = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, plainText);
+    }
+  });
 });

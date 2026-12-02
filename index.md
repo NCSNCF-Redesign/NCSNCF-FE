@@ -9,11 +9,11 @@ show_reading_time: false
 <div style="width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; margin-top: -2rem; background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('{{ site.baseurl }}/images/NCSNCF%20header.jpg') no-repeat center 15%; background-size: cover; padding: 7rem 2rem; text-align: center; margin-bottom: 3rem;">
   <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; box-sizing: border-box;">
     <div style="display: flex; justify-content: center; width: 100%;">
-      <h2 class="hero-org-name" style="color: #f7eedf; margin-bottom: 1.25rem; font-size: clamp(1.2rem, 2.5vw, 1.75rem); font-weight: 500; text-align: center;">
+      <h2 data-cms-key="org_subtitle" class="hero-org-name" style="color: #f7eedf; margin-bottom: 1.25rem; font-size: clamp(1.2rem, 2.5vw, 1.75rem); font-weight: 500; text-align: center;">
         North County Special Needs Community Foundation
       </h2>
     </div>
-    <p class="ocs_description" style="color: #FFFFFF; margin-bottom: 2rem; font-size: 1.15rem; line-height: 1.6; max-width: 750px; margin-left: auto; margin-right: auto;">
+    <p data-cms-key="hero_desc" class="ocs_description" style="color: #FFFFFF; margin-bottom: 2rem; font-size: 1.15rem; line-height: 1.6; max-width: 750px; margin-left: auto; margin-right: auto;">
       Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
     </p>
     <div class="ocs_links" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
@@ -29,14 +29,14 @@ show_reading_time: false
   <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; box-sizing: border-box;">
 
     <!-- What We Do: Central Hub Cards Linking to Detailed Pages -->
-    <h2 style="color: #FFFFFF; font-size: 2.25rem; margin-bottom: 2.5rem;">What We Do</h2>
+    <h2 data-cms-key="what_we_do_heading" style="color: #FFFFFF; font-size: 2.25rem; margin-bottom: 2.5rem;">What We Do</h2>
     <div class="ocs_grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 4.5rem;">
 
       <!-- Pillar 1 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent" style="padding: 1.75rem; border-radius: 12px; display: flex; flex-direction: column; background-color: #604140; box-shadow: 0 6px 15px rgba(0,0,0,0.2);">
-        <h3 style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Community &amp; Social</h3>
+        <h3 data-cms-key="pillar1_title" style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Community &amp; Social</h3>
         <img src="https://placehold.co/600x450/fdf3e7/604140?text=Community+Social" alt="Placeholder showing a community social gathering" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
-        <p style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
+        <p data-cms-key="pillar1_desc" style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
           Creating opportunities to bring families together and build lasting friendships through sports with the Poway Padres, community parades, picnics, and annual celebrations.
         </p>
         <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
@@ -46,9 +46,9 @@ show_reading_time: false
 
       <!-- Pillar 2 -->
       <div class="ocs_grid-cell" style="padding: 1.75rem; border-radius: 12px; display: flex; flex-direction: column; background-color: #5b4241; box-shadow: 0 6px 15px rgba(0,0,0,0.2);">
-        <h3 style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Housing Initiatives</h3>
+        <h3 data-cms-key="pillar2_title" style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Housing Initiatives</h3>
         <img src="https://placehold.co/600x450/fdf3e7/604140?text=Housing+Initiatives" alt="Placeholder showing an independent living housing model" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
-        <p style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
+        <p data-cms-key="pillar2_desc" style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
           Spearheading independent living models, including our milestone 53-unit community and the upcoming 60-unit Monte Vista affordable housing development in Poway.
         </p>
         <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
@@ -58,9 +58,9 @@ show_reading_time: false
 
       <!-- Pillar 3 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent" style="padding: 1.75rem; border-radius: 12px; display: flex; flex-direction: column; background-color: #604140; box-shadow: 0 6px 15px rgba(0,0,0,0.2);">
-        <h3 style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Education &amp; Training</h3>
+        <h3 data-cms-key="pillar3_title" style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Education &amp; Training</h3>
         <img src="https://placehold.co/600x450/fdf3e7/604140?text=Education+Training" alt="Placeholder showing vocational training and education" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
-        <p style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
+        <p data-cms-key="pillar3_desc" style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
           Collaborating with educators and civic leaders to create post-secondary practical learning, vocational training, and supportive pathways toward independence.
         </p>
         <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
@@ -69,7 +69,7 @@ show_reading_time: false
       </div>
     </div>
 
-        <!-- Dynamic Community Milestones -->
+    <!-- Dynamic Community Milestones (Handled by your existing home.js) -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
       <h2 style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Community Milestones</h2>
       <a href="{{ site.baseurl }}/about/#milestones-container" style="color: #f7eedf; text-decoration: underline; font-size: 1.1rem;">View &amp; Manage All &rarr;</a>
@@ -81,7 +81,7 @@ show_reading_time: false
       </div>
     </div>
 
-    <!-- Dynamic Events Section -->
+    <!-- Dynamic Events Section (Handled by your existing home.js) -->
     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.5rem;">
       <h2 style="color: #FFFFFF; font-size: 2.25rem; margin: 0;">Upcoming Events &amp; Gatherings</h2>
       <a href="{{ site.baseurl }}/calendar/" style="color: #FFFFFF; text-decoration: underline; font-weight: bold; font-size: 1.15rem;">View Full Calendar &rarr;</a>
@@ -94,8 +94,8 @@ show_reading_time: false
     <!-- Side-by-Side Callouts -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2.5rem; margin-bottom: 2rem;">
       <div class="ocs_card" style="text-align: center; padding: 4rem 2rem; border-radius: 12px; background-color: #5b4241; box-shadow: 0 6px 20px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: center;">
-        <h2 style="color: #FFFFFF; margin-top: 0; font-size: 2.25rem;">Community Feedback &amp; Survey</h2>
-        <p style="color: #FFFFFF; margin: 0 auto 2rem; font-size: 1.2rem; line-height: 1.7;">
+        <h2 data-cms-key="callout1_title" style="color: #FFFFFF; margin-top: 0; font-size: 2.25rem;">Community Feedback &amp; Survey</h2>
+        <p data-cms-key="callout1_desc" style="color: #FFFFFF; margin: 0 auto 2rem; font-size: 1.2rem; line-height: 1.7;">
           We value the voice of our athletes, parents, caregivers, and supporters. Help shape our upcoming events, recreational programs, and community services.
         </p>
         <div>
@@ -104,53 +104,48 @@ show_reading_time: false
       </div>
 
       <div class="ocs_card" style="text-align: center; padding: 4rem 2rem; border-radius: 12px; background-color: #604140; box-shadow: 0 6px 20px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: center;">
-        <h2 style="color: #FFFFFF; margin-top: 0; font-size: 2.25rem;">Moments of Joy &amp; Community</h2>
-        <p style="color: #FFFFFF; margin: 0 auto 2rem; font-size: 1.2rem; line-height: 1.7;">
+        <h2 data-cms-key="callout2_title" style="color: #FFFFFF; margin-top: 0; font-size: 2.25rem;">Moments of Joy &amp; Community</h2>
+        <p data-cms-key="callout2_desc" style="color: #FFFFFF; margin: 0 auto 2rem; font-size: 1.2rem; line-height: 1.7;">
           From softball tournament victories and bowling parties to community fundraisers, see our athletes, families, and volunteers in action.
         </p>
-        <div>
-</div>
+        <div></div>
       </div>
-    </div>
-
-    <!-- Admin Content Editor Panel -->
-    <div id="admin-content-editor" style="display: none; background: #4b3231; padding: 2rem; border-radius: 12px; margin-bottom: 3.5rem; border: 2px dashed #f4e6ce; color: #FFFFFF;">
-      <h3 style="margin-top: 0; color: #f4e6ce; font-size: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
-        <span>Admin Home Page Content Editor</span>
-        <button type="button" onclick="toggleAdminEditor()" style="background: transparent; color: #FFFFFF; border: 1px solid #FFFFFF; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">Close</button>
-      </h3>
-      <p style="font-size: 0.95rem; color: #f5eded; margin-bottom: 1.5rem;">Edit the organization subtitle and hero description below. Changes save instantly to your backend.</p>
-      
-      <form id="homeEditorForm" onsubmit="saveHomeContent(event)" style="display: flex; flex-direction: column; gap: 1rem;">
-        <!-- Hidden input for backward compatibility with JS if needed -->
-        <input type="hidden" id="edit-hero-title" value="">
-        <div>
-          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.95rem;">Organization Subtitle</label>
-          <input type="text" id="edit-org-subtitle" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #7c6161; background: #604140; color: #fff; font-size: 1rem;" required>
-        </div>
-        <div>
-          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.95rem;">Hero Description Paragraph</label>
-          <textarea id="edit-hero-desc" rows="3" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #7c6161; background: #604140; color: #fff; font-size: 1rem;" required></textarea>
-        </div>
-        <div style="display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem;">
-          <button type="submit" class="ocs_btn" style="background: #f4e6ce; color: #3d2827; border: none; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: bold; cursor: pointer;">Save Changes</button>
-          <span id="editor-status" style="font-size: 0.95rem; font-weight: 600;"></span>
-        </div>
-      </form>
-    </div>
-
-    <!-- Floating Admin Edit Toggle Button -->
-    <div style="text-align: right; margin-bottom: 2rem;">
-      <button type="button" id="admin-toggle-btn" onclick="toggleAdminEditor()" class="ocs_btn" style="background-color: #f4e6ce; color: #3d2827; border: 2px solid #f4e6ce; padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); cursor: pointer;">
-        ⚙️ Edit Page Content (Admin)
-      </button>
     </div>
 
     <hr style="margin: 3.5rem 0; border: none; border-top: 1px solid rgba(255,255,255,0.2);">
   </div>
 </div>
 
+<!-- Floating Inline Admin Toolbar (Hidden until Admin Role is verified) -->
+<div id="inline-admin-bar" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: #3d2827; border: 2px solid #f4e6ce; border-radius: 12px; padding: 0.75rem 1.25rem; box-shadow: 0 8px 24px rgba(0,0,0,0.45); align-items: center; gap: 0.75rem; color: #fff;">
+  <span id="inline-edit-status" style="font-size: 0.9rem; font-weight: 600; color: #f4e6ce;"></span>
+  <button type="button" id="inline-edit-toggle" style="background: #f4e6ce; color: #3d2827; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    ✏️ Edit Page Inline
+  </button>
+  <button type="button" id="inline-save-btn" style="display: none; background: #4caf50; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    💾 Save All
+  </button>
+  <button type="button" id="inline-cancel-btn" style="display: none; background: transparent; color: #fff; border: 1px solid #fff; padding: 0.5rem 0.9rem; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    Cancel
+  </button>
+</div>
+
 <style>
+/* Inline Editing Visual Cue */
+[data-cms-key][contenteditable="true"] {
+  outline: 2px dashed #f4e6ce !important;
+  outline-offset: 6px !important;
+  border-radius: 4px !important;
+  background-color: rgba(244, 230, 206, 0.12) !important;
+  cursor: text !important;
+  transition: background-color 0.2s ease !important;
+}
+[data-cms-key][contenteditable="true"]:focus {
+  outline: 2px solid #4caf50 !important;
+  background-color: rgba(244, 230, 206, 0.2) !important;
+}
+
+/* Existing Styles Preserved */
 h2.hero-org-name {
   display: block !important;
   width: 100% !important;
