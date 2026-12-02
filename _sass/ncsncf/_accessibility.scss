@@ -187,8 +187,8 @@ body.ncsncf[data-reduce-motion="true"] *::after {
     max-height: 90vh;
     padding: 1.25rem;
     gap: 1rem;
-    background: $a11y-bg;
-    color: $a11y-ink;
+    background: $a11y-bg !important;
+    color: $a11y-ink !important;
   }
 
   .a11y-head,
@@ -238,9 +238,9 @@ body.ncsncf[data-reduce-motion="true"] *::after {
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem;
-    background: $a11y-panel;
-    border: 1px solid $a11y-border;
-    border-radius: 14px;
+    background: $a11y-panel !important;
+    border: 1px solid $a11y-border !important;
+    border-radius: 14px !important;
 
     button {
       width: 100%;
@@ -248,8 +248,8 @@ body.ncsncf[data-reduce-motion="true"] *::after {
       padding: 0.7rem 0.95rem;
       border-radius: 10px;
       border: 1px solid transparent;
-      background: transparent;
-      color: $a11y-cream;
+      background: transparent !important;
+      color: $a11y-cream !important;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
@@ -259,10 +259,11 @@ body.ncsncf[data-reduce-motion="true"] *::after {
       }
 
       &[aria-selected="true"],
+      &[aria-pressed="true"],
       &.is-active {
-        background: $a11y-accent;
-        color: $a11y-accent-ink;
-        font-weight: 700;
+        background: $a11y-accent !important;
+        color: $a11y-accent-ink !important;
+        font-weight: 700 !important;
       }
     }
   }
@@ -289,7 +290,7 @@ body.ncsncf[data-reduce-motion="true"] *::after {
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 0.9rem;
 
-    > div,
+    > *,
     .ocs__card,
     .a11y-item {
       background: $a11y-card !important;

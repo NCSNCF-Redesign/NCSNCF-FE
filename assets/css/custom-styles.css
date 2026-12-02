@@ -41104,8 +41104,8 @@ body.ncsncf[data-reduce-motion=true] *::after {
   max-height: 90vh;
   padding: 1.25rem;
   gap: 1rem;
-  background: #6e5555;
-  color: #ffffff;
+  background: #6e5555 !important;
+  color: #ffffff !important;
 }
 #accessibilityDialog.a11y-hub .a11y-head,
 #accessibilityDialog.a11y-hub .a11y-foot,
@@ -41150,9 +41150,9 @@ body.ncsncf[data-reduce-motion=true] *::after {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: #604140;
-  border: 1px solid rgba(247, 238, 223, 0.24);
-  border-radius: 14px;
+  background: #604140 !important;
+  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  border-radius: 14px !important;
 }
 #accessibilityDialog.a11y-hub .a11y-sidebar button {
   width: 100%;
@@ -41160,8 +41160,8 @@ body.ncsncf[data-reduce-motion=true] *::after {
   padding: 0.7rem 0.95rem;
   border-radius: 10px;
   border: 1px solid transparent;
-  background: transparent;
-  color: #f7eedf;
+  background: transparent !important;
+  color: #f7eedf !important;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -41169,10 +41169,10 @@ body.ncsncf[data-reduce-motion=true] *::after {
 #accessibilityDialog.a11y-hub .a11y-sidebar button:hover {
   background: rgba(255, 255, 255, 0.08);
 }
-#accessibilityDialog.a11y-hub .a11y-sidebar button[aria-selected=true], #accessibilityDialog.a11y-hub .a11y-sidebar button.is-active {
-  background: #f4e6ce;
-  color: #3d2827;
-  font-weight: 700;
+#accessibilityDialog.a11y-hub .a11y-sidebar button[aria-selected=true], #accessibilityDialog.a11y-hub .a11y-sidebar button[aria-pressed=true], #accessibilityDialog.a11y-hub .a11y-sidebar button.is-active {
+  background: #f4e6ce !important;
+  color: #3d2827 !important;
+  font-weight: 700 !important;
 }
 #accessibilityDialog.a11y-hub .a11y-main {
   padding: 1.25rem 1.4rem;
@@ -41193,7 +41193,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.9rem;
 }
-#accessibilityDialog.a11y-hub .a11y-grid > div,
+#accessibilityDialog.a11y-hub .a11y-grid > *,
 #accessibilityDialog.a11y-hub .a11y-grid .ocs__card,
 #accessibilityDialog.a11y-hub .a11y-grid .a11y-item {
   background: #5a3d3c !important;
