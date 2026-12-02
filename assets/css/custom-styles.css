@@ -20373,7 +20373,7 @@ h1, h2, h3, h4, h5, h6 {
   --pref-text-color: #e6eef8;
   --pref-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   --pref-font-size: 14px;
-  --pref-accent-color: #3b82f6;
+  --pref-accent-color: #5392f7;
   --pref-success-color: #22c55e;
   --text-muted: #a0a0a0;
   /* Derived UI variables */
@@ -20403,13 +20403,20 @@ h1, h2, h3, h4, h5, h6 {
 .user-theme-active .page-content,
 .user-theme-active .wrapper,
 .user-theme-active main,
-.user-theme-active article,
+.user-theme-active article:where(:not([class*=ocs__])),
 .user-theme-active .post,
 .user-theme-active .content,
 .user-theme-active .opencs_root {
   background-color: var(--pref-bg-color) !important;
   color: var(--pref-text-color) !important;
   border-color: var(--ui-border) !important;
+}
+.user-theme-active {
+  /* The site header is see-through glass; the rule above would paint its inner .wrapper and
+     show a darker block in the middle of the bar. */
+}
+.user-theme-active .site-header .wrapper {
+  background-color: transparent !important;
 }
 .user-theme-active {
   /* Full sidebar and topbar use the plain user color */
@@ -20488,7 +20495,7 @@ h1, h2, h3, h4, h5, h6 {
 .user-theme-active textarea.question-input {
   background-color: var(--pref-bg-color) !important;
   color: var(--pref-text-color) !important;
-  border: 1px solid rgba(0, 0, 0, 0.18) !important;
+  border: 1px solid var(--field-border) !important;
   padding: 0.5rem !important;
 }
 .user-theme-active {
@@ -20519,6 +20526,22 @@ h1, h2, h3, h4, h5, h6 {
   fill: currentColor !important;
 }
 .user-theme-active {
+  /* Grammar labels written as links keep their words in the text color, as the grammar draws
+     them: the accent is their ring, and accent text on the accent's own tint is under 4.5:1. */
+}
+.user-theme-active a.ocs__status-pill,
+.user-theme-active a.ocs__status,
+.user-theme-active a.ocs__badge {
+  color: var(--pref-text-color) !important;
+}
+.user-theme-active {
+  /* The post layouts give category chips a fixed light background, and the links rule above
+     colors their words with the accent, so the chips take the card color: the accent reads on it. */
+}
+.user-theme-active .category-tags-link {
+  background-color: var(--panel) !important;
+}
+.user-theme-active {
   /* Selected capstone navigation uses the page background for contrast. */
 }
 .user-theme-active .jv-nav-link.active,
@@ -20543,9 +20566,9 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted) !important;
 }
 .user-theme-active {
-  /* Inputs/buttons default */
+  /* Inputs/buttons default; ocs__btn keeps the grammar's own fill, whether it is a link or a button */
 }
-.user-theme-active input, .user-theme-active select, .user-theme-active textarea, .user-theme-active button {
+.user-theme-active input, .user-theme-active select, .user-theme-active textarea, .user-theme-active button:where(:not(.ocs__btn):not(.iridescent)) {
   background-color: var(--panel);
   border: 1px solid var(--pref-accent-color);
 }
@@ -20575,8 +20598,7 @@ h1, h2, h3, h4, h5, h6 {
 .user-theme-active .lesson-sidebar,
 .user-theme-active .sidebar-header,
 .user-theme-active .sprint-nav,
-.user-theme-active .sprint-section,
-.user-theme-active .lesson-item {
+.user-theme-active .sprint-section {
   background-color: var(--panel) !important;
   color: var(--pref-text-color) !important;
   border-color: var(--ui-border) !important;
