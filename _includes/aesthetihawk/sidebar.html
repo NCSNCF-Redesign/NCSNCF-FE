@@ -1,8 +1,48 @@
-<ul class="flex flex-col py-4 space-y-1">
+<style>
+  .aesthetihawk-menu .menu-heading {
+    color: var(--navbar-muted) !important;
+  }
+
+  .aesthetihawk-menu .nav-item,
+  .aesthetihawk-menu .nav-item span {
+    color: var(--pref-text-color) !important;
+  }
+
+  .aesthetihawk-menu .nav-item svg {
+    color: var(--pref-text-color) !important;
+    fill: none !important;
+    stroke: currentColor;
+  }
+
+  .aesthetihawk-menu .nav-item {
+    background-color: transparent !important;
+    border-left-color: transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .aesthetihawk-menu .nav-item:hover,
+  .aesthetihawk-menu .nav-item:focus-visible {
+    background-color: color-mix(
+      in srgb, var(--pref-text-color) 8%, transparent
+    ) !important;
+    border-left-color: var(--pref-accent-color);
+  }
+
+  .aesthetihawk-menu .nav-item.is-active {
+    background-color: color-mix(
+      in srgb, var(--pref-text-color) 12%, transparent
+    ) !important;
+    border-left-color: var(--pref-accent-color);
+  }
+</style>
+
+<ul class="aesthetihawk-menu flex flex-col py-4 space-y-1">
   {% for section in site.data.aesthetihawk_sidebar %}
     <li class="px-5">
       <div class="flex flex-row items-center h-8">
-        <div class="text-sm font-light tracking-wide text-neutral-500">{{ section.section }}</div>
+        <div class="menu-heading text-sm font-light tracking-wide">
+          {{ section.section }}
+        </div>
       </div>
     </li>
 
@@ -10,20 +50,25 @@
     {% for item in section.items %}
       {% assign item_id = item.id | strip %}
       <li>
-        <a id="sidebar-{{ item_id }}" href="{{ site.baseurl }}{{ item.url }}"
-           class="nav-item relative flex flex-row items-center h-11 focus:outline-none pr-6 border-l-4
-           {% if current == item_id %}
-             bg-neutral-700 text-neutral-50 border-indigo-500
-           {% else %}
-             text-neutral-600 border-transparent hover:text-neutral-50 hover:border-indigo-500
-           {% endif %}">
+        <a id="sidebar-{{ item_id }}"
+           href="{{ site.baseurl }}{{ item.url }}"
+           class="nav-item relative flex flex-row items-center h-11 pr-6 border-l-4
+           {% if current == item_id %}is-active{% endif %}"
+           {% if current == item_id %}aria-current="page"{% endif %}>
+
           <span class="inline-flex justify-center items-center ml-4">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            <svg class="w-5 h-5"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24"
                  xmlns="http://www.w3.org/2000/svg">
               {{ item.icon }}
             </svg>
           </span>
-          <span class="ml-2 text-sm tracking-wide truncate">{{ item.title }}</span>
+
+          <span class="ml-2 text-sm tracking-wide truncate">
+            {{ item.title }}
+          </span>
         </a>
       </li>
     {% endfor %}
