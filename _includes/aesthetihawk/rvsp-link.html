@@ -1,0 +1,27 @@
+<li id="rsvp-admin-menu" hidden style="display:none">
+<a href="{{ '/rsvp-management' | relative_url }}" class="nav-item relative flex flex-row items-center h-11 pr-6 border-l-4 {% if page.active_tab == 'rsvp-management' %}is-active{% endif %}"><span class="inline-flex ml-4"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h16M8 15v-4m5 4V7m5 8v-6"/></svg></span><span class="ml-2 text-sm">RSVP Management</span></a>
+</li>
+<script type="module">
+import {pythonURI,fetchOptions} from '{{ site.baseurl }}/assets/js/api/config.js';
+fetch(pythonURI+'/api/rsvp/dashboard',{...fetchOptions,cache:'no-store'}).then(async r=>{if(r.ok && Array.isArray((await r.json()).events)){const el=document.getElementById('rsvp-admin-menu');el.hidden=false;el.style.display='';}}).catch(()=>{});
+</script>
+---
+layout: aesthetihawk
+title: RSVP Management
+permalink: /rsvp-management/
+active_tab: rsvp-management
+---
+<style>
+#rsvp-app{color:var(--pref-text-color);display:grid;gap:20px} #rsvp-app [hidden]{display:none!important} #rsvp-app .panel,#rsvp-app .metric{border:1px solid var(--ui-border,#8885);border-radius:12px;padding:16px;background:color-mix(in srgb,currentColor 3%,transparent)} #rsvp-app .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px} #rsvp-app .metric strong{display:block;font-size:28px} #rsvp-app button,#rsvp-app select{border:1px solid var(--ui-border,#8888);border-radius:6px;padding:7px 12px;color:inherit;background:var(--pref-bg-color,transparent)} #rsvp-app button:disabled{opacity:.5} #rsvp-app table{width:100%;border-collapse:collapse} #rsvp-app th,#rsvp-app td{text-align:left;padding:10px;border-bottom:1px solid var(--ui-border,#8885)} #rsvp-app .track{display:flex;height:16px;background:#8882;border-radius:4px;overflow:hidden} #rsvp-app .confirmed{background:var(--pref-accent-color,#3684b5)} #rsvp-app .waiting{background:#d69b39} #rsvp-app .chartrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 80px;gap:10px;align-items:center;margin:12px 0} #rsvp-app .scroll{overflow:auto} #rsvp-app h2{font-size:1.2rem;font-weight:600;margin-bottom:12px}
+</style>
+<div id="rsvp-app">
+<p id="rsvp-status" role="status">Checking administrator access…</p>
+<div id="rsvp-content" hidden>
+<div class="flex flex-wrap items-center gap-3 mb-4"><button id="rsvp-refresh">Refresh</button><span id="rsvp-sync"></span></div>
+<div class="metrics mb-5" id="rsvp-metrics"></div>
+<section class="panel mb-5"><h2>Attendance by event</h2><p>Confirmed (accent) · Waitlisted (gold)</p><div id="rsvp-chart"></div></section>
+<section class="panel mb-5"><h2>Confirmed attendance breakdown</h2><div class="track" id="rsvp-breakdown"></div><p id="rsvp-breakdown-label"></p></section>
+<section class="panel mb-5"><h2>All events</h2><div class="flex flex-wrap gap-2 mb-3"><button id="rsvp-enable">Enable selected</button><button id="rsvp-disable">Disable selected</button><select id="rsvp-filter"><option value="all">All events</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div><div class="scroll"><table><thead><tr><th><input type="checkbox" id="rsvp-all" aria-label="Select all visible events"></th><th>Event</th><th>Date</th><th>RSVP</th><th>Confirmed</th><th>Waitlisted</th><th>Cancelled</th><th>Manage</th></tr></thead><tbody id="rsvp-events"></tbody></table></div></section>
+<section class="panel" id="rsvp-detail" hidden><h2 id="rsvp-detail-title"></h2><div class="flex gap-2 mb-3"><button id="rsvp-export">Export all CSV</button><button id="rsvp-close">Close</button></div><div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>People</th><th>Status</th><th>Action</th></tr></thead><tbody id="rsvp-attendees"></tbody></table></div></section>
+</div></div>
+<script type="module" src="{{ '/assets/js/api/rsvp-management.js' | relative_url }}"></script>
