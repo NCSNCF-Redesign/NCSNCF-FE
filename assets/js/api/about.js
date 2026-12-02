@@ -1,4 +1,5 @@
 import { pythonURI, fetchOptions } from '../api/config.js';
+import { initInlineCMS } from './inline_cms.js';
 
 async function loadMilestones() {
   const container = document.getElementById('milestones-container');
@@ -22,7 +23,6 @@ async function loadMilestones() {
       const isReverse = index % 2 === 1;
       const flexDir = isReverse ? 'row-reverse' : 'row';
 
-      // If an image URL exists, show the image. Otherwise, show a styled placeholder box with the title.
       const mediaHTML = m.image_url 
         ? `<div style="flex: 1 !important;">
              <img src="${m.image_url}" alt="${m.title}" style="width: 100% !important; height: auto !important; border-radius: 12px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important; object-fit: cover;">
@@ -110,6 +110,10 @@ window.handleMilestoneSubmit = async function(event) {
     const res = await fetch(url, {
       ...fetchOptions,
       method: method,
+      headers: {
+        ...(fetchOptions?.headers || {}),
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error("Failed to save milestone");
@@ -141,4 +145,7 @@ window.deleteMilestone = async function(id) {
   }
 };
 
-document.addEventListener("DOMContentLoaded", loadMilestones);
+document.addEventListener("DOMContentLoaded", () => {
+  initInlineCMS('about');
+  loadMilestones();
+});

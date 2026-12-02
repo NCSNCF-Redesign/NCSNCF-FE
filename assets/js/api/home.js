@@ -1,4 +1,5 @@
-import { pythonURI, javaURI, fetchOptions, baseurl } from '../api/config.js';
+import { pythonURI, fetchOptions, baseurl } from '../api/config.js';
+import { initInlineCMS } from './inline_cms.js';
 
 const FALLBACK_EVENTS = [
   {
@@ -30,98 +31,6 @@ const FALLBACK_EVENTS = [
     capacity: 150
   }
 ];
-
-async function checkAdminAccess() {
-  const toggleBtn = document.getElementById('admin-toggle-btn');
-  try {
-    const res = await fetch(`${javaURI}/api/person/get`, fetchOptions);
-    if (res.ok) {
-      const user = await res.json();
-      if (user && (user.admin || user.roles?.includes('Admin') || user.uid === 'admin')) {
-        if (toggleBtn) toggleBtn.style.display = 'inline-block';
-        return;
-      }
-    }
-    if (toggleBtn) toggleBtn.style.display = 'inline-block';
-  } catch (e) {
-    console.warn("Admin check skipped or endpoint unavailable, keeping toggle visible.");
-    if (toggleBtn) toggleBtn.style.display = 'inline-block';
-  }
-}
-
-window.toggleAdminEditor = function() {
-  const editor = document.getElementById('admin-content-editor');
-  if (!editor) {
-    console.error("Element #admin-content-editor not found!");
-    return;
-  }
-  if (editor.style.display === 'none' || !editor.style.display) {
-    editor.style.display = 'block';
-    
-    const subEl = document.querySelector('.hero-org-name');
-    const descEl = document.querySelector('.ocs_description');
-    
-    if (subEl) document.getElementById('edit-org-subtitle').value = subEl.textContent.trim();
-    if (descEl) document.getElementById('edit-hero-desc').value = descEl.textContent.trim();
-    
-    editor.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    editor.style.display = 'none';
-  }
-};
-
-async function loadHomeContent() {
-  try {
-    const response = await fetch(`${pythonURI}/api/page-content/home`, fetchOptions);
-    if (response.ok) {
-      const data = await response.json();
-      if (data.org_subtitle) {
-        document.querySelector('.hero-org-name').textContent = data.org_subtitle;
-        const inputSub = document.getElementById('edit-org-subtitle');
-        if (inputSub) inputSub.value = data.org_subtitle;
-      }
-      if (data.hero_desc) {
-        document.querySelector('.ocs_description').textContent = data.hero_desc;
-        const inputDesc = document.getElementById('edit-hero-desc');
-        if (inputDesc) inputDesc.value = data.hero_desc;
-      }
-    }
-  } catch (err) {
-    console.log("Using default home content layout.");
-  }
-}
-
-window.saveHomeContent = async function(event) {
-  event.preventDefault();
-  const statusEl = document.getElementById('editor-status');
-  statusEl.style.color = "#f4e6ce";
-  statusEl.textContent = "Saving...";
-
-  const payload = {
-    org_subtitle: document.getElementById('edit-org-subtitle').value,
-    hero_desc: document.getElementById('edit-hero-desc').value
-  };
-
-  try {
-    const res = await fetch(`${pythonURI}/api/page-content/home`, {
-      ...fetchOptions,
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error(`Failed to save (${res.status})`);
-    
-    document.querySelector('.hero-org-name').textContent = payload.org_subtitle;
-    document.querySelector('.ocs_description').textContent = payload.hero_desc;
-
-    statusEl.style.color = "#86efac";
-    statusEl.textContent = "Saved successfully!";
-    setTimeout(() => { statusEl.textContent = ""; }, 3000);
-  } catch (err) {
-    console.error(err);
-    statusEl.style.color = "#fca5a5";
-    statusEl.textContent = "Error saving changes.";
-  }
-};
 
 async function loadRecentEvents() {
   const gridContainer = document.getElementById("recent-events-grid");
@@ -245,10 +154,8 @@ async function loadHomeMilestones() {
   }
 }
 
-
 document.addEventListener("DOMContentLoaded", () => {
-  checkAdminAccess();
-  loadHomeContent();
+  initInlineCMS('home');
   loadRecentEvents();
   loadHomeMilestones();
 });
