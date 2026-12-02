@@ -310,8 +310,8 @@ export function initInlineCMS(pageKey) {
       closeImageModal();
     }
 
-    if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-block';
-    if (saveBtn) saveBtn.style.display = enable ? 'inline-block' : 'none';
+    if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-flex';
+    if (saveBtn) saveBtn.style.display = enable ? 'inline-flex' : 'none';
     if (cancelBtn) cancelBtn.style.display = enable ? 'inline-block' : 'none';
     if (statusEl) {
       statusEl.style.color = '#f4e6ce';
