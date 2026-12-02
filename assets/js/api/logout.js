@@ -15,6 +15,9 @@ export async function handleLogout() {
         console.error('python logout failed:', e);
     }
 
+    // Clear client-side cookie fallback
+    document.cookie = 'jwt_python_flask=; Max-Age=0; path=/;';
+
     // logout from java backend, unless the site runs Flask only (spring: false in _config.yml)
     if (!springEnabled) return;
     try {

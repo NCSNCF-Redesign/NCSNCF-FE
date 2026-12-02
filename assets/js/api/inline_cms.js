@@ -6,22 +6,28 @@ export function initInlineCMS(pageKey) {
   let activeLinkEl = null;
   let activeImgEl = null;
 
-  // 1. Check Admin Access
+  // 1. Check Admin Access (strictly gated to Admin/Teacher)
   async function checkAdminAccess() {
     const adminBar = document.getElementById('inline-admin-bar');
+    if (adminBar) adminBar.style.display = 'none';
     try {
-      const res = await fetch(`${javaURI}/api/person/get`, fetchOptions);
+      const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
       if (res.ok) {
         const user = await res.json();
-        if (user && (user.admin || user.roles?.includes('Admin') || user.uid === 'admin')) {
-          if (adminBar) adminBar.style.display = 'flex';
-          return;
+        const isAdmin = Boolean(
+          user && (
+            user.role === 'Admin' ||
+            user.role === 'Teacher' ||
+            user.admin === true ||
+            (Array.isArray(user.roles) && user.roles.includes('Admin'))
+          )
+        );
+        if (isAdmin && adminBar) {
+          adminBar.style.display = 'flex';
         }
       }
-      if (adminBar) adminBar.style.display = 'flex';
     } catch (e) {
-      console.warn("Admin check skipped, keeping inline bar visible.");
-      if (adminBar) adminBar.style.display = 'flex';
+      if (adminBar) adminBar.style.display = 'none';
     }
   }
 

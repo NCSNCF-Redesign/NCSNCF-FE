@@ -4,8 +4,7 @@
 
   const categories = [
     ["Appearance & Themes", "Customize themes, colors, fonts, and visual appearance.", []],
-    ["Language & Voice", "Translation and text-to-speech settings.", []],
-    ["Head Tracking", "Optional camera-based head pointer accessibility.", []]
+    ["Language & Voice", "Translation and text-to-speech settings.", []]
   ];
 
   const aliases = {
@@ -24,10 +23,8 @@
   const themeDefaults = { themeMode: "system", palette: "original", background: "#ffffff", surface: "#f3f0ee", text: "#242124", accent: "#604140", links: "#604140" };
   const palettes = {
     original: null,
-    ocean: { background: "#f2f9ff", surface: "#dceeff", text: "#142c40", accent: "#146b99", links: "#075f96" },
-    forest: { background: "#f4faf3", surface: "#e0efdd", text: "#203524", accent: "#386c42", links: "#285b38" },
-    sunset: { background: "#fff7f1", surface: "#ffe9db", text: "#422820", accent: "#a34d37", links: "#93402b" },
-    lavender: { background: "#f8f5ff", surface: "#ebe3fa", text: "#302440", accent: "#7252a4", links: "#634294" }
+    warm: { background: "#f7eedf", surface: "#efe2cc", text: "#3d2827", accent: "#604140", links: "#5b4241" },
+    cozyDark: { background: "#2e2020", surface: "#3d2a29", text: "#f7eedf", accent: "#f4e6ce", links: "#fde047" }
   };
   const themeStorageKey = "ncsncfThemeHubV1";
   const storageKey = "ncsncfAccessibilityHubV1";
