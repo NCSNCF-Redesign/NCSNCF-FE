@@ -158,10 +158,10 @@ show_reading_time: false
       </p>
     </div>
     <div class="ncs-media__press-kit-actions">
-      <a href="{{ site.baseurl }}/images/NCSNCF.jpg" download class="ocs__btn ncs-btn-secondary">
+      <a href="{{ site.baseurl }}/images/NCSNCF logo.jpg" download class="ocs__btn ncs-btn-secondary">
         Download Logo Asset
       </a>
-      <a href="mailto:press@ncsncf.org?subject=Media%20Inquiry%20-%20NCSNCF" class="ocs__btn ncs-btn">
+      <a href="mailto:nfo@specialneedsfoundation.com?subject=Media%20Inquiry%20-%20NCSNCF" class="ocs__btn ncs-btn">
         Contact Press Team
       </a>
     </div>
@@ -281,24 +281,27 @@ show_reading_time: false
     display: none;
   }
 
-  /* Make the header & intro subtitle box larger */
-.ncs-media__header {
-  padding: 1rem 0 1.5rem;
-  margin-bottom: 1.5rem;
+/* Tighten the gap between the title, divider line, and 2-line subtitle */
+section.ncs-media .ncs-media__header {
+  padding: 0.5rem 0 0.75rem !important;
+  margin-bottom: 1.25rem !important;
+  border-bottom: none !important;
+  gap: 0 !important;
 }
 
-.ncs-media__title {
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.65rem;
+section.ncs-media h1.ncs-media__title {
+  margin-top: 0 !important;
+  margin-bottom: 0.45rem !important;
+  padding-bottom: 0.35rem !important;
 }
 
-.ncs-media__subtitle {
+section.ncs-media p.ncs-media__subtitle {
   width: 100%;
   max-width: 1120px;
-  margin: 0.5rem auto 0;
+  margin: 0 auto !important;
+  padding-top: 0 !important;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .ncs-media a.ocs__btn.ncs-btn,
@@ -398,17 +401,17 @@ show_reading_time: false
   }
 
   .ncs-media__press-kit {
-    margin-top: 2.5rem;
-    padding: 1.5rem;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(0, 0, 0, 0.16);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem 4rem; /* 2.5rem controls distance between the text and the buttons */
+}
 
   .ncs-media__press-kit h2 {
     margin: 0 0 0.35rem;
@@ -421,11 +424,33 @@ show_reading_time: false
     opacity: 0.92;
   }
 
+.ncs-media__press-kit-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4rem; /* controls space between the two buttons */
+}
+
+.ncs-media__press-kit-actions a.ocs__btn {
+  padding: 0.85rem 1.5rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ncs-media__card-footer .ocs__btn {
+  padding: 0.75rem 1.25rem !important;
+  font-size: 1rem !important;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
   .ncs-media__press-kit-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
+    width: 100%;
   }
+}
 
   .ncs-media__toast {
     position: fixed;
