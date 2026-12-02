@@ -35,7 +35,7 @@ show_reading_time: false
       <!-- Pillar 1 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent" style="padding: 1.75rem; border-radius: 12px; display: flex; flex-direction: column; background-color: #604140; box-shadow: 0 6px 15px rgba(0,0,0,0.2);">
         <h3 data-cms-key="pillar1_title" style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Community &amp; Social</h3>
-        <img src="https://placehold.co/600x450/fdf3e7/604140?text=Community+Social" alt="Placeholder showing a community social gathering" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
+        <img data-cms-img="pillar1_img" src="https://placehold.co/600x450/fdf3e7/604140?text=Community+Social" alt="Placeholder showing a community social gathering" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
         <p data-cms-key="pillar1_desc" style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
           Creating opportunities to bring families together and build lasting friendships through sports with the Poway Padres, community parades, picnics, and annual celebrations.
         </p>
@@ -47,7 +47,7 @@ show_reading_time: false
       <!-- Pillar 2 -->
       <div class="ocs_grid-cell" style="padding: 1.75rem; border-radius: 12px; display: flex; flex-direction: column; background-color: #5b4241; box-shadow: 0 6px 15px rgba(0,0,0,0.2);">
         <h3 data-cms-key="pillar2_title" style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Housing Initiatives</h3>
-        <img src="https://placehold.co/600x450/fdf3e7/604140?text=Housing+Initiatives" alt="Placeholder showing an independent living housing model" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
+        <img data-cms-img="pillar2_img" src="https://placehold.co/600x450/fdf3e7/604140?text=Housing+Initiatives" alt="Placeholder showing an independent living housing model" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
         <p data-cms-key="pillar2_desc" style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
           Spearheading independent living models, including our milestone 53-unit community and the upcoming 60-unit Monte Vista affordable housing development in Poway.
         </p>
@@ -59,7 +59,7 @@ show_reading_time: false
       <!-- Pillar 3 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent" style="padding: 1.75rem; border-radius: 12px; display: flex; flex-direction: column; background-color: #604140; box-shadow: 0 6px 15px rgba(0,0,0,0.2);">
         <h3 data-cms-key="pillar3_title" style="margin-top: 0; color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1.25rem;">Education &amp; Training</h3>
-        <img src="https://placehold.co/600x450/fdf3e7/604140?text=Education+Training" alt="Placeholder showing vocational training and education" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
+        <img data-cms-img="pillar3_img" src="https://placehold.co/600x450/fdf3e7/604140?text=Education+Training" alt="Placeholder showing vocational training and education" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 1.5rem;">
         <p data-cms-key="pillar3_desc" style="flex-grow: 1; font-size: 1.2rem; line-height: 1.7; color: #FFFFFF; margin-bottom: 1.5rem;">
           Collaborating with educators and civic leaders to create post-secondary practical learning, vocational training, and supportive pathways toward independence.
         </p>
@@ -143,6 +143,18 @@ show_reading_time: false
 [data-cms-key][contenteditable="true"]:focus {
   outline: 2px solid #4caf50 !important;
   background-color: rgba(244, 230, 206, 0.2) !important;
+}
+
+/* Editable Images in Edit Mode */
+body.cms-editing-active img[data-cms-img] {
+  outline: 3px dashed #f4e6ce !important;
+  outline-offset: 4px !important;
+  cursor: pointer !important;
+  transition: transform 0.2s ease, filter 0.2s ease !important;
+}
+body.cms-editing-active img[data-cms-img]:hover {
+  filter: brightness(0.85) !important;
+  outline-color: #4caf50 !important;
 }
 
 /* Existing Styles Preserved */

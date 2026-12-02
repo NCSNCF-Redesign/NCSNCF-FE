@@ -27,7 +27,7 @@ show_reading_time: false
       </div>
     </div>
     <div style="flex: 1 1 45% !important; display: flex !important; justify-content: center !important;">
-      <img src="https://placehold.co/600x450/5b4241/ffffff?text=Community+Social" alt="Hero Image Placeholder" style="max-width: 100% !important; height: auto !important; border-radius: 8px !important; box-shadow: none !important;">
+      <img data-cms-img="about_hero_img" src="https://placehold.co/600x450/5b4241/ffffff?text=Community+Social" alt="Hero Image Placeholder" style="max-width: 100% !important; height: auto !important; border-radius: 8px !important; box-shadow: none !important;">
     </div>
   </header>
 
@@ -36,7 +36,7 @@ show_reading_time: false
     <div style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4rem; align-items: center;">
       <!-- Image Left -->
       <div style="flex: 0 0 40%; text-align: center;">
-        <img src="{{ site.baseurl }}/images/tony-rubio-friend.png" alt="Mr. Tony Rubio with his beloved friend" style="width: 100%; border-radius: 12px; box-shadow: none !important; object-fit: cover;">
+        <img data-cms-img="tribute_img" src="{{ site.baseurl }}/images/tony-rubio-friend.png" alt="Mr. Tony Rubio with his beloved friend" style="width: 100%; border-radius: 12px; box-shadow: none !important; object-fit: cover;">
       </div>
       <!-- Text Right -->
       <div style="flex: 0 0 55%;">
@@ -66,7 +66,7 @@ show_reading_time: false
           <a data-cms-key="service1_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/calendar/" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Check Practice Schedule &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
-          <img src="https://placehold.co/600x450/6a5656/ffffff?text=Poway+Padres+Softball" alt="Poway Padres Softball Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
+          <img data-cms-img="service1_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Poway+Padres+Softball" alt="Poway Padres Softball Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
         </div>
       </article>
 
@@ -77,7 +77,7 @@ show_reading_time: false
           <a data-cms-key="service2_link" data-cms-link="true" class="ncs-card-link" href="#our-story" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Learn About Housing Milestones &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
-          <img src="https://placehold.co/600x450/6a5656/ffffff?text=Independent+Housing" alt="Housing Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
+          <img data-cms-img="service2_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Independent+Housing" alt="Housing Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
         </div>
       </article>
 
@@ -88,7 +88,7 @@ show_reading_time: false
           <a data-cms-key="service3_link" data-cms-link="true" class="ncs-card-link" href="mailto:info@ncspecialneedsfoundation.com" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Inquire About Retreats &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
-          <img src="https://placehold.co/600x450/6a5656/ffffff?text=Caregiver+Retreats" alt="Retreats Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
+          <img data-cms-img="service3_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Caregiver+Retreats" alt="Retreats Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
         </div>
       </article>
 
@@ -99,7 +99,7 @@ show_reading_time: false
           <a data-cms-key="service4_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/survey" style="color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; font-size: 1.05rem !important;">Give Feedback on Needs &rarr;</a>
         </div>
         <div style="flex: 0 0 200px !important;">
-          <img src="https://placehold.co/600x450/6a5656/ffffff?text=Life+Skills" alt="Life Skills Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
+          <img data-cms-img="service4_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Life+Skills" alt="Life Skills Placeholder" style="width: 100% !important; height: auto !important; border-radius: 8px !important;">
         </div>
       </article>
     </div>
@@ -199,6 +199,18 @@ show_reading_time: false
   [data-cms-key][contenteditable="true"]:focus {
     outline: 2px solid #4caf50 !important;
     background-color: rgba(244, 230, 206, 0.2) !important;
+  }
+
+  /* Editable Images in Edit Mode */
+  body.cms-editing-active img[data-cms-img] {
+    outline: 3px dashed #f4e6ce !important;
+    outline-offset: 4px !important;
+    cursor: pointer !important;
+    transition: transform 0.2s ease, filter 0.2s ease !important;
+  }
+  body.cms-editing-active img[data-cms-img]:hover {
+    filter: brightness(0.85) !important;
+    outline-color: #4caf50 !important;
   }
 
   .ncsncf-footer {
