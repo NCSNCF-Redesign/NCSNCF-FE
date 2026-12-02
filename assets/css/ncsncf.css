@@ -4132,6 +4132,168 @@ body.ncsncf[data-reduce-motion=true] *::after {
     width: 100%;
   }
 }
+#accessibilityDialog.a11y-hub {
+  width: min(980px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid rgba(247, 238, 223, 0.24);
+  border-radius: 18px;
+  background: #6e5555;
+  color: #ffffff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+#accessibilityDialog.a11y-hub::backdrop {
+  background: rgba(30, 18, 18, 0.72);
+  backdrop-filter: blur(4px);
+}
+#accessibilityDialog.a11y-hub .a11y-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  padding: 1.25rem;
+  gap: 1rem;
+  background: #6e5555;
+  color: #ffffff;
+}
+#accessibilityDialog.a11y-hub .a11y-head,
+#accessibilityDialog.a11y-hub .a11y-foot,
+#accessibilityDialog.a11y-hub .a11y-main {
+  background: #604140 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+#accessibilityDialog.a11y-hub .a11y-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+}
+#accessibilityDialog.a11y-hub .a11y-head h2 {
+  margin: 0 0 0.25rem;
+  color: #ffffff !important;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+#accessibilityDialog.a11y-hub .a11y-head p {
+  margin: 0;
+  color: #e8ded4 !important;
+}
+#accessibilityDialog.a11y-hub .a11y-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
+  flex: 1;
+}
+@media (max-width: 720px) {
+  #accessibilityDialog.a11y-hub .a11y-body {
+    grid-template-columns: 1fr;
+  }
+}
+#accessibilityDialog.a11y-hub .a11y-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: #604140;
+  border: 1px solid rgba(247, 238, 223, 0.24);
+  border-radius: 14px;
+}
+#accessibilityDialog.a11y-hub .a11y-sidebar button {
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f7eedf;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#accessibilityDialog.a11y-hub .a11y-sidebar button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+#accessibilityDialog.a11y-hub .a11y-sidebar button[aria-selected=true], #accessibilityDialog.a11y-hub .a11y-sidebar button.is-active {
+  background: #f4e6ce;
+  color: #3d2827;
+  font-weight: 700;
+}
+#accessibilityDialog.a11y-hub .a11y-main {
+  padding: 1.25rem 1.4rem;
+  overflow-y: auto;
+}
+#accessibilityDialog.a11y-hub .a11y-main h3 {
+  margin: 0 0 0.35rem;
+  color: #ffffff !important;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+#accessibilityDialog.a11y-hub .a11y-main > p {
+  color: #e8ded4 !important;
+  margin-bottom: 1.1rem;
+}
+#accessibilityDialog.a11y-hub .a11y-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+#accessibilityDialog.a11y-hub .a11y-grid > div,
+#accessibilityDialog.a11y-hub .a11y-grid .ocs__card,
+#accessibilityDialog.a11y-hub .a11y-grid .a11y-item {
+  background: #5a3d3c !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  border-radius: 12px !important;
+  padding: 0.9rem 1rem !important;
+}
+#accessibilityDialog.a11y-hub .a11y-grid label {
+  color: #f7eedf !important;
+  font-weight: 600;
+}
+#accessibilityDialog.a11y-hub .a11y-grid select,
+#accessibilityDialog.a11y-hub .a11y-grid input[type=text],
+#accessibilityDialog.a11y-hub .a11y-grid input[type=number] {
+  width: 100%;
+  background: #604140 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  border-radius: 8px !important;
+  padding: 0.45rem 0.6rem !important;
+}
+#accessibilityDialog.a11y-hub .a11y-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem 1.4rem;
+}
+#accessibilityDialog.a11y-hub .a11y-foot #a11yCount {
+  color: #e8ded4;
+  font-size: 0.9rem;
+}
+#accessibilityDialog.a11y-hub .a11y-primary {
+  background: #f4e6ce !important;
+  color: #3d2827 !important;
+  border: 1px solid #f4e6ce !important;
+  font-weight: 700 !important;
+}
+#accessibilityDialog.a11y-hub .a11y-secondary,
+#accessibilityDialog.a11y-hub .a11y-close {
+  background: transparent !important;
+  color: #f7eedf !important;
+  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+}
+#accessibilityDialog.a11y-hub .a11y-secondary:hover,
+#accessibilityDialog.a11y-hub .a11y-close:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
 .ncs-auth {
   display: flex;
   min-height: calc(100vh - 56px);

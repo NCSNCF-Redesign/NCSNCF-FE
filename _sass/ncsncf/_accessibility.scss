@@ -151,3 +151,200 @@ body.ncsncf[data-reduce-motion="true"] *::after {
     }
   }
 }
+
+// ==========================================
+// NCSNCF Accessibility Hub Dialog (.a11y-hub)
+// ==========================================
+#accessibilityDialog.a11y-hub {
+  $a11y-bg: #6e5555;
+  $a11y-panel: #604140;
+  $a11y-card: #5a3d3c;
+  $a11y-ink: #ffffff;
+  $a11y-cream: #f7eedf;
+  $a11y-muted: #e8ded4;
+  $a11y-accent: #f4e6ce;
+  $a11y-accent-ink: #3d2827;
+  $a11y-border: rgba(247, 238, 223, 0.24);
+
+  width: min(980px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid $a11y-border;
+  border-radius: 18px;
+  background: $a11y-bg;
+  color: $a11y-ink;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgba(30, 18, 18, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .a11y-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    padding: 1.25rem;
+    gap: 1rem;
+    background: $a11y-bg;
+    color: $a11y-ink;
+  }
+
+  .a11y-head,
+  .a11y-foot,
+  .a11y-main {
+    background: $a11y-panel !important;
+    color: $a11y-ink !important;
+    border: 1px solid $a11y-border !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+
+  .a11y-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+
+    h2 {
+      margin: 0 0 0.25rem;
+      color: $a11y-ink !important;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 0;
+      color: $a11y-muted !important;
+    }
+  }
+
+  .a11y-body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1rem;
+    min-height: 0;
+    flex: 1;
+
+    @media (max-width: 720px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .a11y-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: $a11y-panel;
+    border: 1px solid $a11y-border;
+    border-radius: 14px;
+
+    button {
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: $a11y-cream;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      &[aria-selected="true"],
+      &.is-active {
+        background: $a11y-accent;
+        color: $a11y-accent-ink;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .a11y-main {
+    padding: 1.25rem 1.4rem;
+    overflow-y: auto;
+
+    h3 {
+      margin: 0 0 0.35rem;
+      color: $a11y-ink !important;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    > p {
+      color: $a11y-muted !important;
+      margin-bottom: 1.1rem;
+    }
+  }
+
+  .a11y-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+
+    > div,
+    .ocs__card,
+    .a11y-item {
+      background: $a11y-card !important;
+      color: $a11y-ink !important;
+      border: 1px solid $a11y-border !important;
+      border-radius: 12px !important;
+      padding: 0.9rem 1rem !important;
+    }
+
+    label {
+      color: $a11y-cream !important;
+      font-weight: 600;
+    }
+
+    select,
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: $a11y-panel !important;
+      color: $a11y-ink !important;
+      border: 1px solid $a11y-border !important;
+      border-radius: 8px !important;
+      padding: 0.45rem 0.6rem !important;
+    }
+  }
+
+  .a11y-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.9rem 1.4rem;
+
+    #a11yCount {
+      color: $a11y-muted;
+      font-size: 0.9rem;
+    }
+  }
+
+  .a11y-primary {
+    background: $a11y-accent !important;
+    color: $a11y-accent-ink !important;
+    border: 1px solid $a11y-accent !important;
+    font-weight: 700 !important;
+  }
+
+  .a11y-secondary,
+  .a11y-close {
+    background: transparent !important;
+    color: $a11y-cream !important;
+    border: 1px solid $a11y-border !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+}
