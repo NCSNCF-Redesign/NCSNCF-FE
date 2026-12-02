@@ -41084,13 +41084,15 @@ body.ncsncf[data-reduce-motion=true] *::after {
   }
 }
 #accessibilityDialog.a11y-hub {
+  font-family: var(--pref-font-family, inherit);
+  font-size: var(--pref-font-size, 1rem);
   width: min(980px, 94vw);
   max-height: 90vh;
   padding: 0;
-  border: 1px solid rgba(247, 238, 223, 0.24);
+  border: 1px solid var(--pref-border-color, rgba(247, 238, 223, 0.24));
   border-radius: 18px;
-  background: #6e5555;
-  color: #ffffff;
+  background: var(--pref-bg-color, #6e5555);
+  color: var(--pref-text-color, #ffffff);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
@@ -41104,15 +41106,15 @@ body.ncsncf[data-reduce-motion=true] *::after {
   max-height: 90vh;
   padding: 1.25rem;
   gap: 1rem;
-  background: #6e5555 !important;
-  color: #ffffff !important;
+  background: var(--pref-bg-color, #6e5555) !important;
+  color: var(--pref-text-color, #ffffff) !important;
 }
 #accessibilityDialog.a11y-hub .a11y-head,
 #accessibilityDialog.a11y-hub .a11y-foot,
 #accessibilityDialog.a11y-hub .a11y-main {
-  background: #604140 !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  background: var(--pref-surface-color, #604140) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid var(--pref-border-color, rgba(247, 238, 223, 0.24)) !important;
   border-radius: 14px !important;
   box-shadow: none !important;
 }
@@ -41125,13 +41127,13 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 #accessibilityDialog.a11y-hub .a11y-head h2 {
   margin: 0 0 0.25rem;
-  color: #ffffff !important;
+  color: var(--pref-text-color, #ffffff) !important;
   font-size: 1.5rem;
   font-weight: 800;
 }
 #accessibilityDialog.a11y-hub .a11y-head p {
   margin: 0;
-  color: #e8ded4 !important;
+  color: var(--pref-muted-color, #e8ded4) !important;
 }
 #accessibilityDialog.a11y-hub .a11y-body {
   display: grid;
@@ -41150,8 +41152,8 @@ body.ncsncf[data-reduce-motion=true] *::after {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: #604140 !important;
-  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  background: var(--pref-surface-color, #604140) !important;
+  border: 1px solid var(--pref-border-color, rgba(247, 238, 223, 0.24)) !important;
   border-radius: 14px !important;
 }
 #accessibilityDialog.a11y-hub .a11y-sidebar button {
@@ -41161,7 +41163,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
   border-radius: 10px;
   border: 1px solid transparent;
   background: transparent !important;
-  color: #f7eedf !important;
+  color: var(--pref-text-color, #f7eedf) !important;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -41170,8 +41172,8 @@ body.ncsncf[data-reduce-motion=true] *::after {
   background: rgba(255, 255, 255, 0.08);
 }
 #accessibilityDialog.a11y-hub .a11y-sidebar button[aria-selected=true], #accessibilityDialog.a11y-hub .a11y-sidebar button[aria-pressed=true], #accessibilityDialog.a11y-hub .a11y-sidebar button.is-active {
-  background: #f4e6ce !important;
-  color: #3d2827 !important;
+  background: var(--pref-accent-color, #f4e6ce) !important;
+  color: var(--pref-bg-color, #3d2827) !important;
   font-weight: 700 !important;
 }
 #accessibilityDialog.a11y-hub .a11y-main {
@@ -41180,12 +41182,12 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 #accessibilityDialog.a11y-hub .a11y-main h3 {
   margin: 0 0 0.35rem;
-  color: #ffffff !important;
+  color: var(--pref-text-color, #ffffff) !important;
   font-size: 1.2rem;
   font-weight: 700;
 }
 #accessibilityDialog.a11y-hub .a11y-main > p {
-  color: #e8ded4 !important;
+  color: var(--pref-muted-color, #e8ded4) !important;
   margin-bottom: 1.1rem;
 }
 #accessibilityDialog.a11y-hub .a11y-grid {
@@ -41196,23 +41198,23 @@ body.ncsncf[data-reduce-motion=true] *::after {
 #accessibilityDialog.a11y-hub .a11y-grid > *,
 #accessibilityDialog.a11y-hub .a11y-grid .ocs__card,
 #accessibilityDialog.a11y-hub .a11y-grid .a11y-item {
-  background: #5a3d3c !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  background: var(--pref-card-color, #5a3d3c) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid var(--pref-border-color, rgba(247, 238, 223, 0.24)) !important;
   border-radius: 12px !important;
   padding: 0.9rem 1rem !important;
 }
 #accessibilityDialog.a11y-hub .a11y-grid label {
-  color: #f7eedf !important;
+  color: var(--pref-text-color, #f7eedf) !important;
   font-weight: 600;
 }
 #accessibilityDialog.a11y-hub .a11y-grid select,
 #accessibilityDialog.a11y-hub .a11y-grid input[type=text],
 #accessibilityDialog.a11y-hub .a11y-grid input[type=number] {
   width: 100%;
-  background: #604140 !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  background: var(--pref-surface-color, #604140) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid var(--pref-border-color, rgba(247, 238, 223, 0.24)) !important;
   border-radius: 8px !important;
   padding: 0.45rem 0.6rem !important;
 }
@@ -41225,20 +41227,20 @@ body.ncsncf[data-reduce-motion=true] *::after {
   padding: 0.9rem 1.4rem;
 }
 #accessibilityDialog.a11y-hub .a11y-foot #a11yCount {
-  color: #e8ded4;
+  color: var(--pref-muted-color, #e8ded4);
   font-size: 0.9rem;
 }
 #accessibilityDialog.a11y-hub .a11y-primary {
-  background: #f4e6ce !important;
-  color: #3d2827 !important;
-  border: 1px solid #f4e6ce !important;
+  background: var(--pref-accent-color, #f4e6ce) !important;
+  color: var(--pref-bg-color, #3d2827) !important;
+  border: 1px solid var(--pref-accent-color, #f4e6ce) !important;
   font-weight: 700 !important;
 }
 #accessibilityDialog.a11y-hub .a11y-secondary,
 #accessibilityDialog.a11y-hub .a11y-close {
   background: transparent !important;
-  color: #f7eedf !important;
-  border: 1px solid rgba(247, 238, 223, 0.24) !important;
+  color: var(--pref-text-color, #f7eedf) !important;
+  border: 1px solid var(--pref-border-color, rgba(247, 238, 223, 0.24)) !important;
 }
 #accessibilityDialog.a11y-hub .a11y-secondary:hover,
 #accessibilityDialog.a11y-hub .a11y-close:hover {
