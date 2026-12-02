@@ -31,6 +31,7 @@
 @import "search";
 @import "stack-clicker";
 @import "theme/user-preferences";
+@import "theme/seasonal";
 // aesthetihawk stuff
 @import "materials/main.scss";
 @import "elements/main.scss";
@@ -54,6 +55,7 @@ select {
 }
 @import "profile-gist-connection";
 @import "dashboard-v2";
+@import "preferences";
 @import "analytics-dashboard-v2";
 @import "calendar-v2";
 

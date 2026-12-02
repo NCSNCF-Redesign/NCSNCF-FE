@@ -27,18 +27,22 @@
 // ============================================
 export class PreferencesConfig {
     static SITE_DEFAULT = {
-        bg: '#121212',
-        text: '#F0F0F0',
+        bg: '#6e5555',
+        text: '#ffffff',
         font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-        size: 14,
-        accent: '#4CAFEF'
+        size: 16,
+        accent: '#f4e6ce'
     };
 
-    static PRESETS = {
-        'default': { name: 'Cozy Foundation (Default)', bg: '#6e5555', text: '#ffffff', accent: '#f4e6ce' },
-        'warm-cream': { name: 'Warm Cream', bg: '#f7eedf', text: '#3d2827', accent: '#604140' },
-        'cozy-evening': { name: 'Cozy Evening', bg: '#2e2020', text: '#f7eedf', accent: '#fde047' },
-        'sage-hearth': { name: 'Sage Hearth', bg: '#263529', text: '#f2f7f2', accent: '#d4e8c4' },
+    static PRESETS = window.SitePreferences?.PRESETS || {
+        'Site Default': PreferencesConfig.SITE_DEFAULT,
+        'Midnight': { bg: '#0b1220', text: '#e6eef8', font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial", size: 14, accent: '#3b82f6' },
+        'Light': { bg: '#ffffff', text: '#0f172a', font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial", size: 14, accent: '#2563eb' },
+        'Green': { bg: '#154734', text: '#e6f6ef', font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial", size: 14, accent: '#10b981' },
+        'Sepia': { bg: '#f4ecd8', text: '#3b2f2f', font: "Georgia, 'Times New Roman', Times, serif", size: 14, accent: '#b45309' },
+        'Cyberpunk': { bg: '#0a0a0f', text: '#f0f0f0', font: "'Source Code Pro', monospace", size: 14, accent: '#f72585' },
+        'Ocean': { bg: '#0c1929', text: '#e0f2fe', font: "'Open Sans', Arial, sans-serif", size: 15, accent: '#06b6d4' },
+        'Sunset': { bg: '#2a1433', text: '#fbe7d4', font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial", size: 14, accent: '#ff7f6b' }
     };
 
     static MAX_CUSTOM = 10;
@@ -118,7 +122,7 @@ export class PreferencesAPI {
     /** Check login by hitting the person endpoint */
     static async checkLogin() {
         try {
-            const res = await fetch(`${PreferencesAPI.javaURI}/api/person/get`, PreferencesAPI.fetchOptions);
+            const res = await fetch(`${PreferencesAPI.javaURI}/api/id`, PreferencesAPI.fetchOptions);
             PreferencesAPI.isLoggedIn = res.ok;
             return res.ok;
         } catch (_) {
@@ -140,9 +144,10 @@ export class PreferencesAPI {
             if (res.ok) {
                 PreferencesAPI.isLoggedIn = true;
                 const data = await res.json();
-                if (data && data.id) {
+                const raw = (data && data.preferences) ? data.preferences : data;
+                if (raw && (raw.id || raw.backgroundColor || raw.bg)) {
                     PreferencesAPI.backendPrefsExist = true;
-                    return FormatConverter.toFrontend(data);
+                    return raw.bg ? raw : FormatConverter.toFrontend(raw);
                 }
                 PreferencesAPI.backendPrefsExist = false;
                 return null;
@@ -158,11 +163,11 @@ export class PreferencesAPI {
     /** Save (POST or PUT) preferences to backend */
     static async set(prefs) {
         try {
-            const method = PreferencesAPI.backendPrefsExist ? 'PUT' : 'POST';
             const res = await fetch(`${PreferencesAPI.javaURI}/api/user/preferences`, {
                 ...PreferencesAPI.fetchOptions,
-                method,
-                body: JSON.stringify(FormatConverter.toBackend(prefs))
+                method: 'PUT',
+                headers: { ...(PreferencesAPI.fetchOptions?.headers || {}), 'Content-Type': 'application/json' },
+                body: JSON.stringify({ preferences: FormatConverter.toBackend(prefs) })
             });
             if (res.ok) { PreferencesAPI.backendPrefsExist = true; return true; }
             return false;
@@ -770,7 +775,7 @@ export class NodCursorCalibrationManager {
 
     static async _getCurrentUserId() {
         if (!PreferencesAPI.javaURI || !PreferencesAPI.fetchOptions) return null;
-        const res = await fetch(`${PreferencesAPI.javaURI}/api/person/get`, PreferencesAPI.fetchOptions);
+        const res = await fetch(`${PreferencesAPI.javaURI}/api/id`, PreferencesAPI.fetchOptions);
         if (!res.ok) return null;
         const person = await res.json();
         return NodCursorCalibrationManager._normalizeUserId(

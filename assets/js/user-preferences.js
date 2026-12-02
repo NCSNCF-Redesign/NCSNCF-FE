@@ -75,51 +75,51 @@
   };
 
   const SITE_DEFAULT = {
-    bg: '#121212',
-    text: '#F0F0F0',
+    bg: '#6e5555',
+    text: '#ffffff',
     font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-    size: 14,
-    accent: '#4CAFEF',
+    size: 16,
+    accent: '#f4e6ce',
   };
 
   // Every preset keeps 4.5:1 (WCAG AA) for its text and its accent on the page and on --panel,
   // and for page-colored text on an accent fill. tests/theme_contrast.test.mjs checks it.
   const PRESETS = {
     'Site Default': SITE_DEFAULT,
-    Midnight: {
-      bg: '#0b1220', text: '#e6eef8',
-      font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-      size: 14, accent: '#5392f7',
-    },
-    Light: {
-      bg: '#ffffff', text: '#9d174d',
-      font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-      size: 14, accent: '#1759ea',
-    },
-    Green: {
-      bg: '#154734', text: '#e6f6ef',
-      font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-      size: 14, accent: '#16eba4',
-    },
-    Sepia: {
-      bg: '#f4ecd8', text: '#8b1e1e',
+    'Warm Cream': {
+      bg: '#f7eedf', text: '#3d2827',
       font: "Georgia, 'Times New Roman', Times, serif",
-      size: 14, accent: '#924307',
+      size: 16, accent: '#604140',
     },
-    Cyberpunk: {
-      bg: '#0a0a0f', text: '#f0f0f0',
-      font: "'Source Code Pro', monospace",
-      size: 14, accent: '#f84396',
-    },
-    Ocean: {
-      bg: '#0c1929', text: '#e0f2fe',
-      font: "'Open Sans', Arial, sans-serif",
-      size: 15, accent: '#06b6d4',
-    },
-    Sunset: {
-      bg: '#2a1433', text: '#fbe7d4',
+    'Cozy Evening': {
+      bg: '#2e2020', text: '#f7eedf',
       font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-      size: 14, accent: '#ff7f6b',
+      size: 16, accent: '#fde047',
+    },
+    'Sage Hearth': {
+      bg: '#263529', text: '#f2f7f2',
+      font: "'Open Sans', Arial, sans-serif",
+      size: 16, accent: '#86efac',
+    },
+    'Warm Sepia': {
+      bg: '#f4ecd8', text: '#3b2f2f',
+      font: "Georgia, 'Times New Roman', Times, serif",
+      size: 16, accent: '#9a3412',
+    },
+    'Espresso': {
+      bg: '#3b2a29', text: '#faf3eb',
+      font: "Lato, Arial, sans-serif",
+      size: 16, accent: '#f59e0b',
+    },
+    'Midnight Cocoa': {
+      bg: '#1c1414', text: '#f5ebe0',
+      font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+      size: 16, accent: '#e09f3e',
+    },
+    'Clean Light': {
+      bg: '#ffffff', text: '#1e1b18',
+      font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+      size: 16, accent: '#604140',
     },
   };
 
@@ -134,16 +134,7 @@
 
   // The colors these themes had before they were raised to 4.5:1. A student's saved preferences
   // keep the colors they picked, so a theme saved with old colors is drawn with its new ones.
-  const RETIRED_THEME_COLORS = [
-    { was: { bg: '#0b1220', text: '#e6eef8', accent: '#3b82f6' }, now: PRESETS.Midnight },
-    { was: { bg: '#ffffff', text: '#FF80AA', accent: '#2563eb' }, now: PRESETS.Light },
-    { was: { bg: '#154734', text: '#e6f6ef', accent: '#10b981' }, now: PRESETS.Green },
-    { was: { bg: '#f4ecd8', text: '#A52A2A', accent: '#b45309' }, now: PRESETS.Sepia },
-    { was: { bg: '#0a0a0f', text: '#f0f0f0', accent: '#f72585' }, now: PRESETS.Cyberpunk },
-    { was: { bg: '#2b1d0e', text: '#f3e3c3', accent: '#e07a2e' }, now: SEASONAL_THEMES.thanksgiving },
-    { was: { bg: '#0f2a1d', text: '#f8f8f8', accent: '#ff4d5e' }, now: SEASONAL_THEMES.christmas },
-    { was: { bg: '#fff0f5', text: '#5a1030', accent: '#c2185b' }, now: SEASONAL_THEMES.valentines },
-  ];
+  const RETIRED_THEME_COLORS = [];
 
   // ============================================
   // RESPONSIBILITY: Pure color math utilities

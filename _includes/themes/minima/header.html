@@ -1,6 +1,4 @@
-<link rel="stylesheet" href="{{ '/assets/css/ncsncf-accessibility-hub.css?v=7' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/ncsncf-ocs-preferences.css?v=1' | relative_url }}">
-    <header class="site-header">
+<header class="site-header">
         <div class="wrapper">
             {%- assign default_paths = site.pages | map: "path" -%}
             {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
@@ -57,6 +55,3 @@
     <script type="module" src="{{ site.baseurl }}/assets/js/api/dm-notifications.js"></script>
 
 <!-- Shared accessibility hub: available on every page using this header. -->
-{% include ncsncf/accessibility.html %}
-<script src="{{ '/assets/js/ncsncf-ocs-preferences.js?v=2' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/ncsncf-accessibility.js?v=7' | relative_url }}" defer></script>

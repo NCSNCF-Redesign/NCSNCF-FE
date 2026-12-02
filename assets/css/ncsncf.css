@@ -1690,6 +1690,10 @@ button:active, .primary:active {
   font-family: var(--pref-font-family);
   color: var(--pref-text-color);
 }
+.ocs__container--fill {
+  max-width: none;
+  padding: 0;
+}
 
 .ocs__container,
 .ocs__container * {
