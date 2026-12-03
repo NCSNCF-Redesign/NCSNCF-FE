@@ -1,21 +1,56 @@
 // Auth split-screen styles (connected strictly to OCS theme variables)
+
+// Make login/signup pages edge-to-edge directly beneath the header
+.page-content:has(.split-screen-container) {
+  padding: 0 !important;
+  margin: 0 !important;
+
+  > .wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  .opencs_root,
+  .post,
+  .post-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .post > .post-title {
+    display: none !important;
+  }
+}
+
 .split-screen-container {
   display: flex;
-  min-height: 100vh;
+  align-items: stretch;
+  min-height: calc(100vh - 56px);
   width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .showcase-side {
-  flex: 1;
+  flex: 1 1 50%;
   background-color: var(--pref-bg-color, #6b5857);
   background-size: cover;
   background-position: center;
   overflow: hidden;
+  margin: 0;
+  padding: 0;
   border-radius: 0 !important;
 
   img {
     width: 100%;
     height: 100%;
+    min-height: calc(100vh - 56px);
     object-fit: cover;
     object-position: center;
     display: block;
@@ -28,72 +63,105 @@
 }
 
 .form-side {
-  flex: 1;
+  flex: 1 1 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--panel, #5b4241);
+  background-color: var(--pref-bg-color, #6b5857) !important;
   color: var(--pref-text-color, #ffffff);
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 2rem;
+  box-sizing: border-box;
 }
 
 .form-wrapper {
   width: 100%;
-  max-width: 400px;
-  padding: 40px;
+  max-width: 480px;
+  padding: 2.25rem 2rem;
+  margin: 0 auto;
+  text-align: center;
   color: var(--pref-text-color, #ffffff);
+  box-sizing: border-box;
 
   h1 {
     display: block !important;
-    margin-bottom: 20px;
-    color: var(--pref-accent-color, #ffffff) !important;
+    margin: 0 0 1.75rem 0;
+    font-size: 2.45rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--pref-text-color, #ffffff) !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  .form-group {
+    margin-bottom: 0;
+    width: 100%;
   }
 
   input {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid var(--field-border, rgba(255, 255, 255, 0.25)) !important;
-    outline: none;
-    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 0;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    border-radius: 10px;
     font-family: inherit;
+    font-size: 1.08rem;
+    line-height: 1.4;
     box-sizing: border-box;
     color: var(--pref-text-color, #ffffff) !important;
-    background-color: var(--panel-mid, #5b4241) !important;
+    background-color: var(--panel, #5b4241) !important;
 
     &::placeholder {
-      color: var(--text-muted, rgba(255, 255, 255, 0.72)) !important;
+      color: var(--text-muted, rgba(255, 255, 255, 0.78)) !important;
     }
 
-    &:focus {
-      border-color: var(--pref-accent-color, #ffffff) !important;
-      outline: 2px solid var(--pref-accent-color, #ffffff);
-      outline-offset: 2px;
+    &:hover,
+    &:focus,
+    &:focus-visible {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 30px var(--panel, #5b4241) inset !important;
+      -webkit-text-fill-color: var(--pref-text-color, #ffffff) !important;
+      filter: none !important;
     }
   }
 }
 
 .submit-button {
   width: 100%;
-  padding: 12px;
+  padding: 15px 18px;
   background-color: var(--pref-accent-color, #ffffff) !important;
-  color: var(--pref-bg-color, #5b4241) !important;
-  border: 2px solid var(--pref-accent-color, #ffffff) !important;
-  border-radius: 8px;
+  color: var(--pref-bg-color, #6b5857) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-radius: 10px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.12rem;
   font-weight: 700;
   transition: opacity 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    opacity: 0.9;
+    opacity: 0.92;
   }
 }
 
 .auth-toggle {
-  margin-top: 20px;
+  margin-top: 1.5rem;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--pref-text-color, #ffffff) !important;
 
   a {
@@ -103,9 +171,24 @@
   }
 }
 
+html.user-theme-active .split-screen-container .form-side {
+  background-color: var(--pref-bg-color, #6b5857) !important;
+}
+
+html.user-theme-active .split-screen-container .form-wrapper input,
+html.user-theme-active .split-screen-container .form-wrapper input:hover,
+html.user-theme-active .split-screen-container .form-wrapper input:focus,
+html.user-theme-active .split-screen-container .form-wrapper input:focus-visible {
+  background-color: var(--panel, #5b4241) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
 html.user-theme-active .form-wrapper button.submit-button,
 html.user-theme-active button.submit-button {
   background-color: var(--pref-accent-color, #ffffff) !important;
-  color: var(--pref-bg-color, #5b4241) !important;
-  border-color: var(--pref-accent-color, #ffffff) !important;
+  color: var(--pref-bg-color, #6b5857) !important;
+  border: none !important;
 }

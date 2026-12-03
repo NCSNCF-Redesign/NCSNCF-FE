@@ -2,33 +2,34 @@
 layout: page
 title: Login
 permalink: /login
+hide_title: true
 search_exclude: true
 show_reading_time: false
 ---
 
-<section class="split-screen-container">
+<section class="ncs-auth split-screen-container">
   <!-- Left Side: The Login Form -->
-  <div class="form-side">
-    <div class="form-wrapper">
+  <div class="ncs-auth__form-side form-side">
+    <div class="ncs-auth__wrapper form-wrapper">
       <h1>Welcome Back</h1>
-      <form id="pythonForm" onsubmit="loginBoth(); return false;">
-        <div class="form-group">
+      <form id="pythonForm" class="ncs-auth__form" onsubmit="loginBoth(); return false;">
+        <div class="ncs-auth__group form-group">
           <input type="text" id="uid" placeholder="Username" required>
         </div>
-        <div class="form-group">
+        <div class="ncs-auth__group form-group">
           <input type="password" id="password" placeholder="Password" required>
         </div>
-        <button type="submit" class="submit-button">Sign In</button>
-        <p id="message" style="color: red; margin-top: 10px;"></p>
+        <button type="submit" class="ncs-auth__submit-btn submit-button">Sign In</button>
+        <p id="message" class="ncs-auth__message"></p>
       </form>
-      <p class="auth-toggle">
+      <p class="ncs-auth__toggle auth-toggle">
         Don't have an account? <a href="{{ '/signup' | relative_url }}">Sign up here!</a>
       </p>
     </div>
   </div>
 
   <!-- Right Side: The Image Showcase -->
-  <div class="showcase-side">
+  <div class="ncs-auth__showcase-side showcase-side">
     <img src="{{site.baseurl}}/images/NCSNCF.jpg" alt="NCSNCF Showcase">
   </div>
 </section>

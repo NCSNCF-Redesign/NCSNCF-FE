@@ -2,33 +2,44 @@
 layout: page
 title: Sign Up
 permalink: /signup
+hide_title: true
 search_exclude: true
 show_reading_time: false
 ---
 
-<section class="split-screen-container">
+<section class="ncs-auth split-screen-container">
   
-  <div class="form-side">
-    <div class="form-wrapper">
+  <div class="ncs-auth__form-side form-side">
+    <div class="ncs-auth__wrapper form-wrapper">
       <h1>Create an Account</h1>
       
-      <form id="signupForm" onsubmit="handleSignup(); return false;">
-        <input type="text" id="username" placeholder="Username" required>
-        <input type="text" id="fullname" placeholder="Full Name" required>
-        <input type="email" id="email" placeholder="Email Address" required>
-        <input type="password" id="password" placeholder="Password" required>
+      <form id="signupForm" class="ncs-auth__form" onsubmit="handleSignup(); return false;">
+        <div class="ncs-auth__group form-group">
+          <input type="text" id="username" placeholder="Username" required>
+        </div>
+        <div class="ncs-auth__group form-group">
+          <input type="text" id="fullname" placeholder="Full Name" required>
+        </div>
+        <div class="ncs-auth__group form-group">
+          <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+        <div class="ncs-auth__group form-group">
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
         
-        <button type="submit" id="submitBtn" class="submit-button">Sign Up</button>
-        <p id="signupMessage" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+        <button type="submit" id="submitBtn" class="ncs-auth__submit-btn submit-button">Sign Up</button>
+        <p id="signupMessage" class="ncs-auth__message"></p>
       </form>
 
-      <p class="auth-toggle">
+      <p class="ncs-auth__toggle auth-toggle">
         Already have an account? <a href="{{ '/login' | relative_url }}">Log in here</a>
       </p>
     </div>
   </div>
 
-  <div class="showcase-side"></div>
+  <div class="ncs-auth__showcase-side showcase-side">
+    <img src="{{site.baseurl}}/images/NCSNCF.jpg" alt="NCSNCF Showcase">
+  </div>
 
 </section>
 

@@ -2,42 +2,49 @@
 // Adheres strictly to OCS Grammar and SASS structure
 
 .ncs-auth {
-  $auth-bg-form: var(--panel, #5b4241);
+  $auth-bg-form: var(--pref-bg-color, #6b5857);
   $auth-bg-showcase: var(--pref-bg-color, #6b5857);
-  $auth-input-bg: var(--panel-mid, #5b4241);
+  $auth-input-bg: var(--panel, #5b4241);
   $auth-ink-bright: var(--pref-text-color, #ffffff);
   $auth-ink-muted: var(--text-muted, #e8ded4);
   $auth-btn-bg: var(--pref-accent-color, #ffffff);
-  $auth-btn-ink: var(--pref-bg-color, #5b4241);
+  $auth-btn-ink: var(--pref-bg-color, #6b5857);
   $auth-btn-hover: var(--pref-accent-color, #e6e6e6);
 
   display: flex;
+  align-items: stretch;
   min-height: calc(100vh - 56px);
   width: 100%;
   margin: 0;
   padding: 0;
 
   &__form-side {
-    flex: 1;
+    flex: 1 1 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: $auth-bg-form;
-    padding: 2rem 1.5rem;
+    background-color: $auth-bg-form !important;
+    padding: 2.5rem 2rem;
+    box-sizing: border-box;
   }
 
   &__showcase-side {
-    flex: 1;
+    flex: 1 1 50%;
     background-color: $auth-bg-showcase;
     overflow: hidden;
     position: relative;
+    margin: 0;
+    padding: 0;
+    border-radius: 0 !important;
 
     img {
       width: 100%;
       height: 100%;
+      min-height: calc(100vh - 56px);
       object-fit: cover;
       object-position: center;
       display: block;
+      border-radius: 0 !important;
     }
 
     @media (max-width: 768px) {
@@ -47,75 +54,99 @@
 
   &__wrapper {
     width: 100%;
-    max-width: 400px;
-    padding: 2rem;
+    max-width: 480px;
+    padding: 2.25rem 2rem;
+    margin: 0 auto;
+    text-align: center;
     color: $auth-ink-bright;
+    box-sizing: border-box;
 
     h1 {
       display: block !important;
-      margin-bottom: 1.5rem;
+      margin: 0 0 1.75rem 0;
       color: $auth-ink-bright !important;
-      text-shadow: 0 0 15px $auth-bg-showcase;
-      font-size: 2rem;
+      text-shadow: none !important;
+      filter: none !important;
+      font-size: 2.45rem;
       font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
     }
   }
 
   &__form {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1.25rem;
+    width: 100%;
   }
 
   &__group {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
+    margin: 0;
+    width: 100%;
 
     input {
       width: 100%;
-      padding: 12px 14px;
-      border: 0 solid #e0e0e0 !important;
+      padding: 16px 18px;
+      margin: 0;
+      border: none !important;
       outline: none !important;
       box-shadow: none !important;
-      border-radius: 8px;
+      filter: none !important;
+      border-radius: 10px;
       font-family: inherit;
       box-sizing: border-box;
-      font-size: 0.95rem;
+      font-size: 1.08rem;
+      line-height: 1.4;
       color: $auth-ink-bright !important;
       background-color: $auth-input-bg !important;
-      transition: box-shadow 0.2s ease;
+      transition: background-color 0.2s ease;
 
       &::placeholder {
         color: var(--text-muted, #e8dfdf) !important;
       }
 
-      &:focus {
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4) !important;
+      &:hover,
+      &:focus,
+      &:focus-visible {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        filter: none !important;
       }
 
-      &:-webkit-autofill {
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus {
         -webkit-box-shadow: 0 0 0 30px $auth-input-bg inset !important;
         -webkit-text-fill-color: $auth-ink-bright !important;
+        filter: none !important;
       }
     }
   }
 
   &__submit-btn {
     width: 100%;
-    padding: 12px;
+    padding: 15px 18px;
     background-color: $auth-btn-bg !important;
     color: $auth-btn-ink !important;
-    border: none;
-    border-radius: 8px;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    margin-top: 0.5rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    margin-top: 0.35rem;
 
     &:hover {
       background-color: $auth-btn-hover !important;
+      opacity: 0.92;
       transform: translateY(-1px);
     }
 
@@ -127,10 +158,11 @@
   }
 
   &__message {
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-size: 0.98rem;
     min-height: 1.25rem;
     word-break: break-word;
+    text-align: center;
 
     &--error {
       color: #ffb4ab !important;
@@ -148,16 +180,16 @@
   &__toggle {
     margin-top: 1.5rem;
     text-align: center;
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     color: $auth-ink-bright !important;
 
     a {
-      color: #fde047 !important;
+      color: var(--pref-accent-color, #e8dfdf) !important;
       font-weight: 700;
       text-decoration: underline;
 
       &:hover {
-        color: #ffffff !important;
+        color: $auth-ink-bright !important;
       }
     }
   }

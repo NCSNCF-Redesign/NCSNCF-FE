@@ -2,6 +2,7 @@
 layout: page
 title: Sign Up
 permalink: /signup
+hide_title: true
 search_exclude: true
 show_reading_time: false
 ---
