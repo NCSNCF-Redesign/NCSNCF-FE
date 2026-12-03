@@ -1,94 +1,300 @@
-// NCSNCF Admin RSVP Management App
+
+// NCSNCF Admin RSVP Management
 #rsvp-app {
+  --rsvp-border: var(--ui-border, currentColor);
+  --rsvp-surface: var(--pref-bg-color);
+  --rsvp-accent: var(--pref-accent-color);
+  --rsvp-secondary: color-mix(
+    in srgb, var(--pref-accent-color) 40%, var(--pref-text-color)
+  );
+
   color: var(--pref-text-color);
   font-family: var(--pref-font-family, inherit);
-  display: grid;
-  gap: 20px;
+  width: 100%;
+  min-width: 0;
 
   [hidden] {
     display: none !important;
   }
 
-  .panel,
-  .metric {
-    border: 1px solid var(--ui-border, #8885);
-    border-radius: 12px;
-    padding: 16px;
-    background: var(--panel, color-mix(in srgb, currentColor 3%, transparent));
-    color: var(--pref-text-color);
+  #rsvp-content {
+    display: grid;
+    gap: 20px;
   }
 
+  // OCS cards and panels
+  .panel,
+  .metric,
+  .ocs__card {
+    border: 1px solid var(--rsvp-border);
+    border-radius: 12px;
+    padding: 18px;
+    background: color-mix(
+      in srgb, var(--pref-text-color) 4%, var(--rsvp-surface)
+    );
+    color: var(--pref-text-color);
+    min-width: 0;
+  }
+
+  // Analytics metrics
   .metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 14px;
   }
 
-  .metric strong {
-    display: block;
-    font-size: 28px;
-    color: var(--pref-accent-color, inherit);
+  .metric {
+    span {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--rsvp-accent);
+    }
   }
 
+  // Buttons and controls
   button,
   select {
-    border: 1px solid var(--ui-border, #8888);
-    border-radius: 6px;
-    padding: 7px 12px;
-    color: var(--pref-text-color, inherit);
-    background: var(--pref-bg-color, transparent);
+    border: 1px solid var(--rsvp-border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: var(--pref-text-color) !important;
+    background: var(--rsvp-surface) !important;
     cursor: pointer;
+    font: inherit;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover:not(:disabled) {
+      border-color: var(--rsvp-accent);
+      background: color-mix(
+        in srgb, var(--rsvp-accent) 12%, var(--rsvp-surface)
+      ) !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--rsvp-accent);
+      outline-offset: 2px;
+    }
 
     &:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--rsvp-accent);
+    cursor: pointer;
+  }
+
+  // Theme-compatible tables
+  .scroll {
+    width: 100%;
+    overflow-x: auto;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
+    background: transparent !important;
+
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      color: var(--pref-text-color) !important;
+      background: transparent !important;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      border: none !important;
+      border-bottom: 1px solid var(--rsvp-border) !important;
+    }
+
+    thead th {
+      font-weight: 600;
+      background: color-mix(
+        in srgb, var(--pref-text-color) 10%, var(--rsvp-surface)
+      ) !important;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: color-mix(
+        in srgb, var(--pref-text-color) 4%, var(--rsvp-surface)
+      ) !important;
+    }
+
+    tbody tr:hover td {
+      background: color-mix(
+        in srgb, var(--rsvp-accent) 8%, var(--rsvp-surface)
+      ) !important;
+    }
+
+    button {
+      white-space: nowrap;
+    }
   }
 
-  th,
-  td {
-    text-align: left;
-    padding: 10px;
-    border-bottom: 1px solid var(--ui-border, #8885);
-  }
-
+  // Attendance bar graphs
   .track {
     display: flex;
-    height: 16px;
-    background: var(--ui-bg, #8882);
-    border-radius: 4px;
+    width: 100%;
+    height: 20px;
+    background: color-mix(
+      in srgb, var(--pref-text-color) 12%, transparent
+    );
+    border-radius: 6px;
     overflow: hidden;
+
+    > div {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
   }
 
   .confirmed {
-    background: var(--pref-accent-color, #3684b5);
+    background: var(--rsvp-accent);
   }
 
   .waiting {
-    background: #d69b39;
+    background: var(--rsvp-secondary);
+  }
+
+  .cancelled {
+    background: color-mix(
+      in srgb, var(--pref-text-color) 55%, transparent
+    );
   }
 
   .chartrow {
     display: grid;
-    grid-template-columns: minmax(120px, 1fr) 2fr 80px;
-    gap: 10px;
+    grid-template-columns: minmax(160px, 1fr) 2fr 80px;
+    gap: 14px;
     align-items: center;
-    margin: 12px 0;
+    margin: 14px 0;
+
+    > span:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
   }
 
-  .scroll {
-    overflow: auto;
+  // Additional analytics layout
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
   }
 
-  h2 {
+  // Donut chart container
+  .donut-chart {
+    width: 180px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 20px auto;
+    position: relative;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  // Event registration details
+  #rsvp-detail {
+    scroll-margin-top: 100px;
+  }
+
+  #rsvp-detail-title {
+    overflow-wrap: anywhere;
+  }
+
+  // Live synchronization status
+  #rsvp-sync,
+  #rsvp-status {
+    font-size: 0.85rem;
+    color: var(--pref-text-color);
+  }
+
+  // OCS typography
+  h2,
+  .ocs__section-title {
     font-size: 1.2rem;
     font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--pref-text-color);
+  }
+
+  .ocs__card-description {
+    opacity: 0.8;
     margin-bottom: 12px;
-    color: var(--pref-accent-color, inherit);
+  }
+
+  // Responsive dashboard
+  @media (max-width: 768px) {
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .chartrow {
+      grid-template-columns: 1fr;
+      gap: 6px;
+
+      > span:last-child {
+        text-align: left;
+      }
+    }
+
+    .panel,
+    .metric {
+      padding: 12px;
+    }
+
+    .metric strong {
+      font-size: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
   }
 }

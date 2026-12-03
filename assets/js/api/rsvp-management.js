@@ -10,11 +10,15 @@ let detail = null;
 let busy = false;
 let timer;
 let loaded = false;
+let refreshing = null;
+let detailVersion = 0;
+let tableSignature = '';
+let attendeeSignature = '';
 
 const n = v => Number(v) || 0;
 
 const today = () =>
-    new Intl.DateTimeFormat('en-CA', {
+    new Intl.DateTimeFormat('sv-SE', {
         timeZone: 'America/Los_Angeles',
         year: 'numeric',
         month: '2-digit',
@@ -97,7 +101,24 @@ function visible() {
 function renderTable() {
     const rows = visible();
 
+    const signature = JSON.stringify([rows, [...selected]]);
+
+    if (signature === tableSignature) {
+        selection();
+        return;
+    }
+
+    tableSignature = signature;
+
     $('events').replaceChildren();
+
+    if (!rows.length) {
+        emptyRow(
+            $('events'),
+            8,
+            'No events match this filter.'
+        );
+    }
 
     for (const e of rows) {
         const tr = node('tr');
@@ -258,7 +279,11 @@ function render(data) {
 
     $('metrics').replaceChildren(
         ...metrics.map(([label, value]) => {
-            const d = node('div', undefined, 'metric');
+            const d = node(
+                'div',
+                undefined,
+                'metric ocs__grid-cell ocs__card'
+            );
 
             d.append(
                 node('span', label),
@@ -322,6 +347,14 @@ function render(data) {
 
     const breakdown = $('breakdown');
 
+    renderDonut(adults, children);
+
+    renderStatusChart(
+        confirmed,
+        sum('waitlisted'),
+        cancelled
+    );
+
     breakdown.replaceChildren();
 
     for (const [v, cls] of [
@@ -338,6 +371,12 @@ function render(data) {
 
     $('breakdown-label').textContent =
         `${adults} adults · ${children} children`;
+
+    if (!events.length) {
+        $('chart').append(
+            node('p', 'No events available.')
+        );
+    }
 
     $('sync').textContent =
         'Updated ' + new Date().toLocaleTimeString();
@@ -363,6 +402,15 @@ function fail(e) {
 
         loaded = false;
 
+        detail = null;
+        detailVersion++;
+
+        attendeeSignature = '';
+        tableSignature = '';
+
+        $('detail').hidden = true;
+        $('events').replaceChildren();
+
         clearInterval(timer);
     }
 }
@@ -372,41 +420,55 @@ function fail(e) {
 // LIVE DASHBOARD REFRESH
 // ==========================================
 
-async function refresh() {
+function refresh() {
+    if (refreshing) {
+        return refreshing;
+    }
+
     if (busy) {
-        return;
+        return Promise.resolve();
     }
 
-    busy = true;
+    refreshing = (async () => {
+        try {
+            const data = await (
+                await request()
+            ).json();
 
-    try {
-        const data = await (await request()).json();
+            if (!Array.isArray(data.events)) {
+                throw new Error(
+                    'Unexpected dashboard response'
+                );
+            }
 
-        if (!Array.isArray(data.events)) {
-            throw new Error('Unexpected dashboard response');
+            render(data);
+
+            $('content').hidden = false;
+
+            loaded = true;
+
+            $('status').textContent = data.summary
+                ? 'Live RSVP analytics · refreshes every 15 seconds'
+                : 'Live event data · some analytics may be unavailable';
+
+            if (detail !== null) {
+                if (events.some(e => e.id === detail)) {
+                    await loadDetail(detail);
+                } else {
+                    $('close').click();
+                }
+            }
+
+        } catch (e) {
+            fail(e);
+
+        } finally {
+            refreshing = null;
+            selection();
         }
+    })();
 
-        render(data);
-
-        $('content').hidden = false;
-
-        loaded = true;
-
-        $('status').textContent = data.summary
-            ? 'Live RSVP analytics'
-            : 'Live event data (summary calculated from available event fields)';
-
-        if (detail !== null) {
-            await loadDetail(detail);
-        }
-
-    } catch (e) {
-        fail(e);
-
-    } finally {
-        busy = false;
-        selection();
-    }
+    return refreshing;
 }
 
 
@@ -415,17 +477,44 @@ async function refresh() {
 // ==========================================
 
 async function loadDetail(id) {
+    const version = ++detailVersion;
+
     const data = await (
         await request('/' + id)
     ).json();
 
-    if (detail !== id) {
+    if (detail !== id || version !== detailVersion) {
         return;
     }
 
+    if (!Array.isArray(data.registrations)) {
+        throw new Error(
+            'Unexpected registration response'
+        );
+    }
+
+    const signature = JSON.stringify([
+        id,
+        data.registrations
+    ]);
+
+    if (signature === attendeeSignature) {
+        return;
+    }
+
+    attendeeSignature = signature;
+
     $('attendees').replaceChildren();
 
-    for (const r of data.registrations || []) {
+    if (!data.registrations.length) {
+        emptyRow(
+            $('attendees'),
+            5,
+            'No registrations for this event.'
+        );
+    }
+
+    for (const r of data.registrations) {
         const tr = node('tr');
 
         const values = [
@@ -444,7 +533,9 @@ async function loadDetail(id) {
         if (r.status !== 'cancelled') {
             td.append(
                 button('Cancel RSVP', async () => {
-                    if (!confirm('Cancel this registration?')) {
+                    if (!confirm(
+                        'Cancel this registration?'
+                    )) {
                         return;
                     }
 
@@ -476,13 +567,36 @@ async function openDetail(id) {
 
     $('attendees').replaceChildren();
 
+    attendeeSignature = '';
+
     $('detail').hidden = false;
+
+    emptyRow(
+        $('attendees'),
+        5,
+        'Loading registrations…'
+    );
+
+    $('detail').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
 
     try {
         await loadDetail(id);
 
     } catch (e) {
-        fail(e);
+        if (detail === id) {
+            $('attendees').replaceChildren();
+
+            emptyRow(
+                $('attendees'),
+                5,
+                e.message
+            );
+
+            fail(e);
+        }
     }
 }
 
@@ -498,7 +612,13 @@ async function mutate(path, body) {
 
     busy = true;
 
+    selection();
+
     try {
+        if (refreshing) {
+            await refreshing;
+        }
+
         await request(path, body);
 
     } catch (e) {
@@ -507,6 +627,7 @@ async function mutate(path, body) {
 
     } finally {
         busy = false;
+        selection();
     }
 
     await refresh();
@@ -574,6 +695,10 @@ for (const [id, enabled] of [
 $('close').onclick = () => {
     detail = null;
 
+    detailVersion++;
+
+    attendeeSignature = '';
+
     $('detail').hidden = true;
 
     $('attendees').replaceChildren();
@@ -585,10 +710,16 @@ $('close').onclick = () => {
 // ==========================================
 
 $('export').onclick = async () => {
+    const id = detail;
+
+    if (id === null) {
+        return;
+    }
+
     try {
         const blob = await (
             await request(
-                '/' + detail + '/export?status=all'
+                '/' + id + '/export?status=all'
             )
         ).blob();
 
@@ -599,7 +730,7 @@ $('export').onclick = async () => {
         a.href = url;
 
         a.download =
-            'event-' + detail + '-registrations.csv';
+            'event-' + id + '-registrations.csv';
 
         a.click();
 
@@ -615,11 +746,289 @@ $('export').onclick = async () => {
 
 
 // ==========================================
+// EMPTY TABLE STATE
+// ==========================================
+
+function emptyRow(tbody, columns, message) {
+    const row = node('tr');
+
+    const cell = node('td', message);
+
+    cell.colSpan = columns;
+
+    row.append(cell);
+
+    tbody.append(row);
+}
+
+
+// ==========================================
+// ADULT / CHILD DONUT CHART
+// ==========================================
+
+function renderDonut(adults, children) {
+    const host = $('breakdown');
+
+    let donut = $('donut');
+
+    if (!donut) {
+        donut = node(
+            'div',
+            undefined,
+            'donut-chart'
+        );
+
+        donut.id = 'rsvp-donut';
+
+        host.before(donut);
+    }
+
+    const ns = 'http://www.w3.org/2000/svg';
+
+    const svg = document.createElementNS(ns, 'svg');
+
+    svg.setAttribute('viewBox', '0 0 120 120');
+
+    svg.setAttribute('role', 'img');
+
+    svg.setAttribute(
+        'aria-label',
+        `${adults} adults, ${children} children`
+    );
+
+    const total = adults + children;
+
+    const circumference = 2 * Math.PI * 44;
+
+    let offset = 0;
+
+    for (const [value, color] of [
+        [
+            total || 1,
+            'var(--ui-border, currentColor)'
+        ],
+        [
+            adults,
+            'var(--rsvp-accent)'
+        ],
+        [
+            children,
+            'var(--rsvp-secondary)'
+        ]
+    ]) {
+        const circle = document.createElementNS(
+            ns,
+            'circle'
+        );
+
+        const attributes = {
+            cx: 60,
+            cy: 60,
+            r: 44,
+            fill: 'none',
+            stroke: color,
+            'stroke-width': 16,
+            transform: 'rotate(-90 60 60)'
+        };
+
+        for (const [key, val] of Object.entries(attributes)) {
+            circle.setAttribute(key, val);
+        }
+
+        const length =
+            circumference * value / Math.max(1, total);
+
+        circle.setAttribute(
+            'stroke-dasharray',
+            `${length} ${circumference}`
+        );
+
+        circle.setAttribute(
+            'stroke-dashoffset',
+            -offset
+        );
+
+        svg.append(circle);
+
+        offset += length;
+    }
+
+    const label = document.createElementNS(
+        ns,
+        'text'
+    );
+
+    label.setAttribute('x', '60');
+    label.setAttribute('y', '65');
+
+    label.setAttribute(
+        'text-anchor',
+        'middle'
+    );
+
+    label.setAttribute(
+        'fill',
+        'currentColor'
+    );
+
+    label.textContent = total;
+
+    svg.append(label);
+
+    donut.replaceChildren(svg);
+}
+
+
+// ==========================================
+// RSVP ACTIVITY GRAPH
+// ==========================================
+
+function renderStatusChart(
+    confirmed,
+    waiting,
+    cancelled
+) {
+    let panel = $('status-chart');
+
+    if (!panel) {
+        panel = node(
+            'section',
+            undefined,
+            'panel ocs__card'
+        );
+
+        panel.id = 'rsvp-status-chart';
+
+        $('breakdown')
+            .closest('section')
+            .after(panel);
+    }
+
+    panel.replaceChildren(
+        node(
+            'h2',
+            'RSVP activity',
+            'ocs__section-title'
+        )
+    );
+
+    // Cancelled is a registration count,
+    // not a people count. Keep it separate.
+
+    const max = Math.max(
+        1,
+        confirmed,
+        waiting
+    );
+
+    for (const [label, value, cls] of [
+        [
+            'Confirmed people',
+            confirmed,
+            'confirmed'
+        ],
+        [
+            'Waitlisted people',
+            waiting,
+            'waiting'
+        ]
+    ]) {
+        const row = node(
+            'div',
+            undefined,
+            'chartrow'
+        );
+
+        const track = node(
+            'div',
+            undefined,
+            'track'
+        );
+
+        const bar = node(
+            'div',
+            undefined,
+            cls
+        );
+
+        bar.style.width =
+            `${100 * value / max}%`;
+
+        track.append(bar);
+
+        row.append(
+            node('span', label),
+            track,
+            node('span', value)
+        );
+
+        panel.append(row);
+    }
+
+    panel.append(
+        node(
+            'p',
+            `Cancelled registrations: ${cancelled} records`,
+            'ocs__card-description'
+        )
+    );
+}
+
+
+// ==========================================
+// OCS DESIGN SYSTEM INTEGRATION
+// ==========================================
+
+// Apply existing OCS layout classes
+// without changing element IDs.
+
+$('metrics').classList.add(
+    'ocs__grid',
+    'ocs__grid--standard'
+);
+
+document.querySelectorAll(
+    '#rsvp-app .panel'
+).forEach(panel => {
+    panel.classList.add('ocs__card');
+});
+
+document.querySelectorAll(
+    '#rsvp-app h2'
+).forEach(heading => {
+    heading.classList.add('ocs__section-title');
+});
+
+
+// ==========================================
 // INITIALIZATION AND AUTOMATIC REFRESH
 // ==========================================
 
-// Refresh the dashboard every 15 seconds.
-timer = setInterval(refresh, 15000);
+// Refresh when returning to the browser tab.
+
+document.addEventListener(
+    'visibilitychange',
+    () => {
+        if (!document.hidden) {
+            refresh();
+        }
+    }
+);
+
+// Refresh when the browser window gains focus.
+
+window.addEventListener(
+    'focus',
+    refresh
+);
+
+// Refresh dashboard every 15 seconds.
+
+timer = setInterval(
+    refresh,
+    15000
+);
 
 // Load dashboard immediately.
+
 refresh();

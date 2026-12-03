@@ -8,128 +8,321 @@ active_tab: rsvp-management
 <div id="rsvp-app">
 
   <!-- Administrator authorization status -->
-  <p id="rsvp-status" role="status">
+  <p id="rsvp-status" role="status" aria-live="polite">
     Checking administrator access…
   </p>
 
   <!-- Dashboard content -->
   <div id="rsvp-content" hidden>
 
-    <!-- Refresh controls -->
-    <div class="flex flex-wrap items-center gap-3 mb-4">
-      <button id="rsvp-refresh">Refresh</button>
-      <span id="rsvp-sync"></span>
-    </div>
+    <!-- Dashboard header -->
+    <section class="panel ocs__card">
+
+      <h1 class="ocs__section-title">
+        RSVP Management
+      </h1>
+
+      <p class="ocs__card-description">
+        Monitor event registrations, analyze participation,
+        and manage RSVPs across all community events.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3">
+
+        <button id="rsvp-refresh" type="button">
+          Refresh dashboard
+        </button>
+
+        <span id="rsvp-sync" role="status"></span>
+
+      </div>
+
+    </section>
 
     <!-- Analytics metric cards -->
-    <div class="metrics mb-5" id="rsvp-metrics"></div>
+    <section>
+
+      <h2 class="ocs__section-title">
+        Registration overview
+      </h2>
+
+      <p class="ocs__card-description">
+        Live registration statistics across all calendar events.
+      </p>
+
+      <div
+        class="metrics ocs__grid ocs__grid--standard"
+        id="rsvp-metrics">
+      </div>
+
+    </section>
 
     <!-- Event attendance graph -->
-    <section class="panel mb-5">
-      <h2>Attendance by event</h2>
+    <section class="panel ocs__card">
 
-      <p>Confirmed (accent) · Waitlisted (gold)</p>
+      <h2 class="ocs__section-title">
+        Attendance by event
+      </h2>
+
+      <p class="ocs__card-description">
+        Compare confirmed and waitlisted participants
+        across all events, including events with no registrations.
+      </p>
+
+      <div class="chart-legend">
+
+        <div class="legend-item">
+          <span class="legend-dot confirmed"></span>
+          <span>Confirmed people</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot waiting"></span>
+          <span>Waitlisted people</span>
+        </div>
+
+      </div>
 
       <div id="rsvp-chart"></div>
+
     </section>
 
-    <!-- Adult and child attendance breakdown -->
-    <section class="panel mb-5">
-      <h2>Confirmed attendance breakdown</h2>
+    <!-- Additional analytics -->
+    <div class="analytics-grid ocs__grid">
 
-      <div class="track" id="rsvp-breakdown"></div>
+      <!-- Adult and child attendance breakdown -->
+      <section class="panel ocs__card">
 
-      <p id="rsvp-breakdown-label"></p>
-    </section>
+        <h2 class="ocs__section-title">
+          Participant demographics
+        </h2>
+
+        <p class="ocs__card-description">
+          Distribution of confirmed adult and child participants.
+        </p>
+
+        <!-- Donut chart -->
+        <div
+          class="donut-chart"
+          id="rsvp-donut">
+        </div>
+
+        <!-- Proportional breakdown bar -->
+        <div
+          class="track"
+          id="rsvp-breakdown">
+        </div>
+
+        <div class="chart-legend">
+
+          <div class="legend-item">
+            <span class="legend-dot confirmed"></span>
+            <span>Adults</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot waiting"></span>
+            <span>Children</span>
+          </div>
+
+        </div>
+
+        <p
+          class="ocs__card-description"
+          id="rsvp-breakdown-label">
+        </p>
+
+      </section>
+
+      <!-- RSVP activity graph -->
+      <section
+        class="panel ocs__card"
+        id="rsvp-status-chart">
+
+        <h2 class="ocs__section-title">
+          RSVP activity
+        </h2>
+
+        <p class="ocs__card-description">
+          Loading registration statistics…
+        </p>
+
+      </section>
+
+    </div>
 
     <!-- Event management -->
-    <section class="panel mb-5">
-      <h2>All events</h2>
+    <section class="panel ocs__card">
+
+      <h2 class="ocs__section-title">
+        All events
+      </h2>
+
+      <p class="ocs__card-description">
+        View registration totals, enable or disable RSVPs,
+        and manage individual event registrations.
+      </p>
 
       <!-- Bulk management controls -->
-      <div class="flex flex-wrap gap-2 mb-3">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
 
-        <button id="rsvp-enable">
+        <button
+          id="rsvp-enable"
+          type="button"
+          disabled>
           Enable selected
         </button>
 
-        <button id="rsvp-disable">
+        <button
+          id="rsvp-disable"
+          type="button"
+          disabled>
           Disable selected
         </button>
 
+        <label for="rsvp-filter">
+          Filter events:
+        </label>
+
         <select id="rsvp-filter">
-          <option value="all">All events</option>
-          <option value="upcoming">Upcoming</option>
-          <option value="past">Past</option>
+
+          <option value="all" selected>
+            All events
+          </option>
+
+          <option value="upcoming">
+            Upcoming events
+          </option>
+
+          <option value="past">
+            Past events
+          </option>
+
         </select>
 
       </div>
 
       <!-- Event table -->
       <div class="scroll">
-        <table>
+
+        <table aria-label="Event registration statistics">
+
           <thead>
+
             <tr>
-              <th>
+
+              <th scope="col">
+
                 <input
                   type="checkbox"
                   id="rsvp-all"
                   aria-label="Select all visible events"
                 >
+
               </th>
 
-              <th>Event</th>
-              <th>Date</th>
-              <th>RSVP</th>
-              <th>Confirmed</th>
-              <th>Waitlisted</th>
-              <th>Cancelled</th>
-              <th>Manage</th>
+              <th scope="col">Event</th>
+
+              <th scope="col">Date</th>
+
+              <th scope="col">RSVP status</th>
+
+              <th scope="col">Confirmed people</th>
+
+              <th scope="col">Waitlisted people</th>
+
+              <th scope="col">Cancelled RSVPs</th>
+
+              <th scope="col">Manage</th>
+
             </tr>
+
           </thead>
 
-          <tbody id="rsvp-events"></tbody>
+          <tbody id="rsvp-events">
+
+            <tr>
+              <td colspan="8">
+                Loading events…
+              </td>
+            </tr>
+
+          </tbody>
+
         </table>
+
       </div>
+
     </section>
 
     <!-- Individual event registration management -->
-    <section class="panel" id="rsvp-detail" hidden>
+    <section
+      class="panel ocs__card"
+      id="rsvp-detail"
+      aria-labelledby="rsvp-detail-title"
+      hidden>
 
-      <h2 id="rsvp-detail-title"></h2>
+      <h2
+        class="ocs__section-title"
+        id="rsvp-detail-title">
+        Event registrations
+      </h2>
 
-      <div class="flex gap-2 mb-3">
+      <p class="ocs__card-description">
+        View registered participants, manage cancellations,
+        and export registration information.
+      </p>
 
-        <button id="rsvp-export">
-          Export all CSV
+      <!-- Registration controls -->
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+
+        <button
+          id="rsvp-export"
+          type="button">
+          Export registrations CSV
         </button>
 
-        <button id="rsvp-close">
-          Close
+        <button
+          id="rsvp-close"
+          type="button">
+          Close details
         </button>
 
       </div>
 
       <!-- Registration table -->
       <div class="scroll">
-        <table>
+
+        <table aria-label="Individual event registrations">
+
           <thead>
+
             <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>People</th>
-              <th>Status</th>
-              <th>Action</th>
+
+              <th scope="col">Name</th>
+
+              <th scope="col">Email</th>
+
+              <th scope="col">People</th>
+
+              <th scope="col">Status</th>
+
+              <th scope="col">Action</th>
+
             </tr>
+
           </thead>
 
           <tbody id="rsvp-attendees"></tbody>
+
         </table>
+
       </div>
 
     </section>
 
   </div>
+
 </div>
 
 <script
