@@ -4120,7 +4120,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
   transition: box-shadow 0.2s ease;
 }
 .ncs-auth__group input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted, #e8dfdf) !important;
 }
 .ncs-auth__group input:focus {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4) !important;
@@ -4282,12 +4282,17 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 .ncs-resources__admin-panel .ncs-form-group input, .ncs-resources__admin-panel .ncs-form-group select, .ncs-resources__admin-panel .ncs-form-group textarea {
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--field-border, var(--ui-border)) !important;
   border-radius: 8px;
   font-size: 0.95rem;
-  background: #ffffff;
-  color: #2b2626 !important;
+  background: var(--pref-bg-color, #653f3f) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  caret-color: var(--pref-text-color, #ffffff);
   font-family: inherit;
+}
+.ncs-resources__admin-panel .ncs-form-group input::placeholder, .ncs-resources__admin-panel .ncs-form-group select::placeholder, .ncs-resources__admin-panel .ncs-form-group textarea::placeholder {
+  color: var(--text-muted, #e8dfdf) !important;
+  opacity: 0.85;
 }
 .ncs-resources__admin-panel .ncs-form-group input:focus, .ncs-resources__admin-panel .ncs-form-group select:focus, .ncs-resources__admin-panel .ncs-form-group textarea:focus {
   outline: none;
@@ -4758,12 +4763,17 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 .ncs-media__admin-panel .ncs-media-group input, .ncs-media__admin-panel .ncs-media-group select, .ncs-media__admin-panel .ncs-media-group textarea {
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--field-border, var(--ui-border)) !important;
   border-radius: 8px;
   font-size: 0.95rem;
-  background: #ffffff;
-  color: #2b2626 !important;
+  background: var(--pref-bg-color, #653f3f) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  caret-color: var(--pref-text-color, #ffffff);
   font-family: inherit;
+}
+.ncs-media__admin-panel .ncs-media-group input::placeholder, .ncs-media__admin-panel .ncs-media-group select::placeholder, .ncs-media__admin-panel .ncs-media-group textarea::placeholder {
+  color: var(--text-muted, #e8dfdf) !important;
+  opacity: 0.85;
 }
 .ncs-media__admin-panel .ncs-media-group input:focus, .ncs-media__admin-panel .ncs-media-group select:focus, .ncs-media__admin-panel .ncs-media-group textarea:focus {
   outline: none;
@@ -4834,9 +4844,9 @@ body.ncsncf[data-reduce-motion=true] *::after {
   padding: 0.45rem 0.9rem;
   border-radius: 8px;
   font-size: 0.92rem;
-  background: #faf6f2;
-  color: var(--pref-bg-color, #3d2827);
-  border: 1px solid #d4c6bd;
+  background: var(--panel, #452222) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid var(--field-border, var(--ui-border)) !important;
   font-weight: 600;
   cursor: pointer;
 }
@@ -5330,11 +5340,16 @@ html.user-theme-active .ncs-media .ncs-media__empty {
 .ncs-event-detail__rsvp-card .form-group input, .ncs-event-detail__rsvp-card .form-group select, .ncs-event-detail__rsvp-card .form-group textarea {
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: #ffffff;
-  color: #2b2626 !important;
+  border: 1px solid var(--field-border, var(--ui-border)) !important;
+  background: var(--pref-bg-color, #653f3f) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  caret-color: var(--pref-text-color, #ffffff);
   font-family: inherit;
   font-size: 0.95rem;
+}
+.ncs-event-detail__rsvp-card .form-group input::placeholder, .ncs-event-detail__rsvp-card .form-group select::placeholder, .ncs-event-detail__rsvp-card .form-group textarea::placeholder {
+  color: var(--text-muted, #e8dfdf) !important;
+  opacity: 0.85;
 }
 .ncs-event-detail__rsvp-card .form-group input:focus, .ncs-event-detail__rsvp-card .form-group select:focus, .ncs-event-detail__rsvp-card .form-group textarea:focus {
   outline: none;

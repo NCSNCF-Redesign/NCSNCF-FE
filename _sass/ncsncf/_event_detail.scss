@@ -202,11 +202,17 @@
       input, select, textarea {
         padding: 0.75rem 1rem;
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background: #ffffff;
-        color: #2b2626 !important;
+        border: 1px solid var(--field-border, var(--ui-border)) !important;
+        background: var(--pref-bg-color, #653f3f) !important;
+        color: var(--pref-text-color, #ffffff) !important;
+        caret-color: var(--pref-text-color, #ffffff);
         font-family: inherit;
         font-size: 0.95rem;
+
+        &::placeholder {
+          color: var(--text-muted, #e8dfdf) !important;
+          opacity: 0.85;
+        }
 
         &:focus {
           outline: none;

@@ -60,6 +60,14 @@
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25rem;
+    color: var(--pref-text-color, #ffffff);
+    background-color: var(--panel, #5b4241);
+
+    &.active {
+      background-color: var(--pref-accent-color, #e8dfdf);
+      color: var(--pref-bg-color, #6b5857);
+      font-weight: 700;
+    }
   }
 
   .ocs__tabs-underline {
