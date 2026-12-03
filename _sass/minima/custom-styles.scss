@@ -47,15 +47,18 @@
 @import "ncsncf/home";
 @import "ncsncf/rsvp_management";
 @import "ncsncf/survey";
+@import "ncsncf/profile";
 
 .site-header {
   background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
+  font-weight: 400 !important;
 
   a,
   a:visited,
   .site-nav .page-link {
     color: var(--pref-text-color, #ffffff);
+    font-weight: 400 !important;
   }
 
   a:hover,
