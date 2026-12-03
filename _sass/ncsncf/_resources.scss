@@ -1,21 +1,21 @@
 // NCSNCF Community Resources Styling
 // Strict SASS Grammar / OCS Design System Tokens
-// Palette: Matches the dark foundation theme (#6e5555 / #604140) with clean high-contrast ivory & cream
+// Palette: Matches the dark foundation theme (#653f3f / #452222) with clean high-contrast ivory & cream
 
 .ncs-resources {
   // Color palette tokens aligned with NCSNCF warm dark theme
-  $res-bg-dark: var(--panel, #604140);
-  $res-card-bg: var(--panel-mid, #5a3d3c);
+  $res-bg-dark: var(--panel, #452222);
+  $res-card-bg: var(--panel-mid, #553030);
   $res-paper: var(--pref-bg-color, #fdfaf6);
   $res-ink-bright: var(--pref-text-color, #ffffff);
-  $res-ink-cream: var(--pref-accent-color, #f7eedf);
+  $res-ink-cream: var(--pref-accent-color, #e8dfdf);
   $res-ink-muted: var(--text-muted, #e8ded4);
   $res-border-subtle: var(--ui-border, rgba(247, 238, 223, 0.28));
   $res-border-strong: var(--field-border, rgba(247, 238, 223, 0.45));
   $res-link: var(--pref-accent-color, #fde047);
   $res-link-hover: var(--pref-text-color, #ffffff);
-  $res-btn-accent: var(--pref-accent-color, #f7eedf);
-  $res-btn-ink: var(--pref-bg-color, #604140);
+  $res-btn-accent: var(--pref-accent-color, #e8dfdf);
+  $res-btn-ink: var(--pref-bg-color, #452222);
 
   max-width: 1280px;
   margin: 1.5rem auto 4.5rem;
@@ -567,7 +567,7 @@
     border-radius: 8px;
     font-size: 0.95rem;
     color: var(--pref-text-color, #ffffff);
-    background-color: var(--pref-bg-color, #6e5555);
+    background-color: var(--pref-bg-color, #653f3f);
   }
 }
 

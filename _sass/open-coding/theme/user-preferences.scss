@@ -1,19 +1,19 @@
 /* ---------- User theme: plain color (no gradients) ---------- */
 
 :root {
-  --pref-bg-color: #6e5555;
+  --pref-bg-color: #653f3f;
   --pref-text-color: #ffffff;
   --pref-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   --pref-font-size: 16px;
-  --pref-accent-color: #f4e6ce;
+  --pref-accent-color: #e8dfdf;
   --pref-success-color: #22c55e;
-  --text-muted: #e8ded4;
+  --text-muted: #e8dfdf;
 
-  /* Derived UI variables (NCSNCF Cozy Defaults) */
-  --panel: #604140;
-  --panel-mid: #5a3d3c;
-  --ui-bg: rgba(0,0,0,0.14);
-  --ui-border: rgba(247,238,223,0.24);
+  /* Derived UI variables (matched to ncspecialneedsfoundation.com Wix palette) */
+  --panel: #452222;
+  --panel-mid: #553030;
+  --ui-bg: rgba(35,17,17,0.28);
+  --ui-border: rgba(232,223,223,0.28);
   --emoji-bg: rgba(255,255,255,0.9);
   --glass-tint: color-mix(in srgb, var(--panel) 68%, transparent);
   --navbar-surface: color-mix(in srgb, var(--panel) 96%, var(--pref-text-color) 4%);

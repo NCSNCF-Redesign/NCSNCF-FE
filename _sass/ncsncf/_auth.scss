@@ -2,13 +2,13 @@
 // Adheres strictly to OCS Grammar and SASS structure
 
 .ncs-auth {
-  $auth-bg-form: var(--panel, #6a5656);
-  $auth-bg-showcase: var(--pref-bg-color, #6e5555);
-  $auth-input-bg: var(--panel-mid, #653f3e);
+  $auth-bg-form: var(--panel, #452222);
+  $auth-bg-showcase: var(--pref-bg-color, #653f3f);
+  $auth-input-bg: var(--panel-mid, #553030);
   $auth-ink-bright: var(--pref-text-color, #ffffff);
   $auth-ink-muted: var(--text-muted, #e8ded4);
   $auth-btn-bg: var(--pref-accent-color, #ffffff);
-  $auth-btn-ink: var(--pref-bg-color, #5b4241);
+  $auth-btn-ink: var(--pref-bg-color, #553030);
   $auth-btn-hover: var(--pref-accent-color, #e6e6e6);
 
   display: flex;
@@ -141,7 +141,7 @@
     }
 
     &--info {
-      color: var(--pref-accent-color, #f7eedf) !important;
+      color: var(--pref-accent-color, #e8dfdf) !important;
     }
   }
 

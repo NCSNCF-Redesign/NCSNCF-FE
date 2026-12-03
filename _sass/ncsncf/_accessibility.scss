@@ -156,13 +156,13 @@ body.ncsncf[data-reduce-motion="true"] *::after {
 // NCSNCF Accessibility Hub Dialog (.a11y-hub)
 // ==========================================
 #accessibilityDialog.a11y-hub {
-  $a11y-bg: var(--pref-bg-color, #6e5555);
-  $a11y-panel: var(--pref-surface-color, #604140);
-  $a11y-card: var(--pref-card-color, #5a3d3c);
+  $a11y-bg: var(--pref-bg-color, #653f3f);
+  $a11y-panel: var(--pref-surface-color, #452222);
+  $a11y-card: var(--pref-card-color, #553030);
   $a11y-ink: var(--pref-text-color, #ffffff);
-  $a11y-cream: var(--pref-text-color, #f7eedf);
+  $a11y-cream: var(--pref-text-color, #e8dfdf);
   $a11y-muted: var(--pref-muted-color, #e8ded4);
-  $a11y-accent: var(--pref-accent-color, #f4e6ce);
+  $a11y-accent: var(--pref-accent-color, #e8dfdf);
   $a11y-accent-ink: var(--pref-bg-color, #3d2827);
   $a11y-border: var(--pref-border-color, rgba(247, 238, 223, 0.24));
 

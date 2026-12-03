@@ -75,11 +75,11 @@
   };
 
   const SITE_DEFAULT = {
-    bg: '#6e5555',
+    bg: '#653f3f',
     text: '#ffffff',
     font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
     size: 16,
-    accent: '#f4e6ce',
+    accent: '#e8dfdf',
   };
 
   // Every preset keeps 4.5:1 (WCAG AA) for its text and its accent on the page and on --panel,

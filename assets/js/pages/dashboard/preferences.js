@@ -27,11 +27,11 @@
 // ============================================
 export class PreferencesConfig {
     static SITE_DEFAULT = {
-        bg: '#6e5555',
+        bg: '#653f3f',
         text: '#ffffff',
         font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
         size: 16,
-        accent: '#f4e6ce'
+        accent: '#e8dfdf'
     };
 
     static PRESETS = window.SitePreferences?.PRESETS || {

@@ -48,7 +48,7 @@
 @import "ncsncf/rsvp_management";
 
 .site-header {
-  background-color: var(--panel, #604140);
+  background-color: var(--panel, #452222);
   color: var(--pref-text-color, #ffffff);
 
   a,
@@ -59,7 +59,7 @@
 
   a:hover,
   .site-nav .page-link:hover {
-    color: var(--pref-accent-color, #f4e6ce);
+    color: var(--pref-accent-color, #e8dfdf);
   }
 
   svg {

@@ -15,7 +15,7 @@
   background-size: cover;
   background-position: center 15%;
   background-repeat: no-repeat;
-  background-color: var(--panel, #604140);
+  background-color: var(--panel, #452222);
   background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)), url('/images/NCSNCF%20header.jpg');
 
   &__inner {
@@ -37,7 +37,7 @@
     width: 100% !important;
     text-align: center !important;
     margin: 0 auto 1.25rem auto !important;
-    color: #f7eedf !important;
+    color: #e8dfdf !important;
     font-size: clamp(1.2rem, 2.5vw, 1.75rem);
     font-weight: 500;
   }
@@ -97,7 +97,7 @@
   }
 
   a {
-    color: var(--pref-accent-color, #f7eedf);
+    color: var(--pref-accent-color, #e8dfdf);
     text-decoration: underline;
     font-weight: 600;
     font-size: 1.1rem;
@@ -134,13 +134,13 @@
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  background-color: var(--panel, #604140);
+  background-color: var(--panel, #452222);
   color: var(--pref-text-color, #ffffff);
   border: 1px solid var(--ui-border, rgba(247, 238, 223, 0.2));
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
 
   &--alt {
-    background-color: var(--panel-mid, #5b4241);
+    background-color: var(--panel-mid, #553030);
   }
 
   &--callout {
@@ -166,8 +166,8 @@
   &--status {
     padding: 2.5rem;
     text-align: center;
-    background-color: var(--panel-mid, #5b4241);
-    color: var(--text-muted, #f7eedf);
+    background-color: var(--panel-mid, #553030);
+    color: var(--text-muted, #e8dfdf);
   }
 
   h3 {
@@ -222,7 +222,7 @@ button.ocs__btn,
   text-decoration: none !important;
   cursor: pointer;
   background-color: var(--pref-accent-color, #ffffff);
-  color: var(--pref-bg-color, #604140) !important;
+  color: var(--pref-bg-color, #452222) !important;
   border: 2px solid var(--pref-accent-color, #ffffff);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 
@@ -280,7 +280,7 @@ button.ocs__btn,
   }
 
   &__placeholder {
-    background-color: var(--panel, #604140);
+    background-color: var(--panel, #452222);
     border: 2px dashed var(--ui-border, #7c6161);
     border-radius: 12px;
     padding: 3rem 2rem;
@@ -289,7 +289,7 @@ button.ocs__btn,
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--pref-accent-color, #f7eedf);
+    color: var(--pref-accent-color, #e8dfdf);
     font-size: 1.5rem;
     font-weight: 700;
   }
@@ -303,7 +303,7 @@ button.ocs__btn,
     span {
       font-size: 1.35rem;
       font-weight: 400;
-      color: var(--text-muted, #f7eedf);
+      color: var(--text-muted, #e8dfdf);
     }
   }
 
@@ -333,7 +333,7 @@ button.ocs__btn,
 
 .ncs-home-event-meta {
   margin: 0 0 0.5rem;
-  color: var(--text-muted, #f7eedf);
+  color: var(--text-muted, #e8dfdf);
   font-size: 1.05rem;
 }
 
@@ -357,7 +357,7 @@ button.ocs__btn,
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background-color: var(--panel, #604140);
+  background-color: var(--panel, #452222);
   color: var(--pref-text-color, #ffffff);
   border: 1px solid var(--ui-border, rgba(255, 255, 255, 0.25));
   border-radius: 10px;
@@ -365,21 +365,21 @@ button.ocs__btn,
 }
 
 [data-cms-key][contenteditable="true"] {
-  outline: 2px dashed var(--pref-accent-color, #f4e6ce) !important;
+  outline: 2px dashed var(--pref-accent-color, #e8dfdf) !important;
   outline-offset: 6px !important;
   border-radius: 4px !important;
-  background-color: color-mix(in srgb, var(--pref-accent-color, #f4e6ce) 12%, transparent) !important;
+  background-color: color-mix(in srgb, var(--pref-accent-color, #e8dfdf) 12%, transparent) !important;
   cursor: text !important;
   transition: background-color 0.2s ease !important;
 
   &:focus {
     outline: 2px solid #4caf50 !important;
-    background-color: color-mix(in srgb, var(--pref-accent-color, #f4e6ce) 20%, transparent) !important;
+    background-color: color-mix(in srgb, var(--pref-accent-color, #e8dfdf) 20%, transparent) !important;
   }
 }
 
 body.cms-editing-active img[data-cms-img] {
-  outline: 3px dashed var(--pref-accent-color, #f4e6ce) !important;
+  outline: 3px dashed var(--pref-accent-color, #e8dfdf) !important;
   outline-offset: 4px !important;
   cursor: pointer !important;
   transition: transform 0.2s ease, filter 0.2s ease !important;
@@ -392,7 +392,7 @@ body.cms-editing-active img[data-cms-img] {
 
 // Shared Full-Bleed Footer (.ncsncf-footer)
 .ncsncf-footer {
-  background-color: var(--panel, #5f413f) !important;
+  background-color: var(--panel, #452222) !important;
   color: var(--pref-text-color, #ffffff) !important;
   border-top: 1px solid var(--ui-border, rgba(255, 255, 255, 0.18));
   width: 100vw;
@@ -476,9 +476,9 @@ html.user-theme-active .ncsncf-hero,
 }
 
 html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline) {
-  background-color: var(--pref-accent-color, #f4e6ce) !important;
+  background-color: var(--pref-accent-color, #e8dfdf) !important;
   color: var(--pref-bg-color, #3d2827) !important;
-  border-color: var(--pref-accent-color, #f4e6ce) !important;
+  border-color: var(--pref-accent-color, #e8dfdf) !important;
 }
 
 .ncsncf-hero__desc {
