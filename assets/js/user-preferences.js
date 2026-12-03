@@ -75,7 +75,9 @@
   };
 
   const SITE_DEFAULT = {
-    bg: '#653f3f',
+    bg: '#6b5857',
+    panel: '#5b4241',
+    panelMid: '#5b4241',
     text: '#ffffff',
     font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
     size: 16,
@@ -452,8 +454,9 @@
       set('--theme', lightBg ? 'base' : 'dark');
 
       // Panel / UI surface tokens
-      const panel = ColorUtils.adjustColor(bg, 25 * dir);
-      const panelMid = ColorUtils.adjustColor(bg, 35 * dir);
+      const isSiteDefaultBg = String(bg).toLowerCase() === SITE_DEFAULT.bg.toLowerCase();
+      const panel = prefs?.panel || (isSiteDefaultBg ? SITE_DEFAULT.panel : ColorUtils.adjustColor(bg, 25 * dir));
+      const panelMid = prefs?.panelMid || (isSiteDefaultBg ? SITE_DEFAULT.panelMid : ColorUtils.adjustColor(bg, 35 * dir));
       const uiBg = ColorUtils.adjustColor(bg, 20 * dir);
       const uiBorder = ColorUtils.adjustColor(bg, 45 * dir);
 

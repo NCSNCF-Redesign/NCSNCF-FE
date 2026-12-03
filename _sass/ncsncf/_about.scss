@@ -2,9 +2,9 @@
 // Connected strictly to OCS Theme Variables (--pref-*, --panel, --panel-mid, --ui-border)
 
 .ncs-about {
-  --ncs-primary: var(--panel, #452222);
-  --ncs-secondary: var(--panel-mid, #553030);
-  --ncs-bg: var(--pref-bg-color, #653f3f);
+  --ncs-primary: var(--panel, #5b4241);
+  --ncs-secondary: var(--panel-mid, #5b4241);
+  --ncs-bg: var(--pref-bg-color, #6b5857);
   --ncs-ink: var(--pref-text-color, #ffffff);
   --ncs-muted: var(--text-muted, #e8dfdf);
   --ncs-accent: var(--pref-accent-color, #e8dfdf);
@@ -316,7 +316,7 @@
 }
 
 .ncs-btn-mini {
-  background: var(--panel, #452222);
+  background: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
   border: 1px solid var(--ui-border, rgba(255, 255, 255, 0.35));
   padding: 0.35rem 0.85rem;

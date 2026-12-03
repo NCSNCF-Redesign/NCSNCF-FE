@@ -2,7 +2,7 @@
 // NCSNCF Admin RSVP Management
 #rsvp-app {
   --rsvp-border: var(--ui-border, currentColor);
-  --rsvp-surface: var(--pref-bg-color);
+  --rsvp-surface: var(--panel, #5b4241);
   --rsvp-accent: var(--pref-accent-color);
   --rsvp-secondary: color-mix(
     in srgb, var(--pref-accent-color) 40%, var(--pref-text-color)
@@ -29,9 +29,7 @@
     border: 1px solid var(--rsvp-border);
     border-radius: 12px;
     padding: 18px;
-    background: color-mix(
-      in srgb, var(--pref-text-color) 4%, var(--rsvp-surface)
-    );
+    background: var(--rsvp-surface);
     color: var(--pref-text-color);
     min-width: 0;
   }

@@ -1,7 +1,7 @@
 /* ---------- User theme: plain color (no gradients) ---------- */
 
 :root {
-  --pref-bg-color: #653f3f;
+  --pref-bg-color: #6b5857;
   --pref-text-color: #ffffff;
   --pref-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   --pref-font-size: 16px;
@@ -9,10 +9,10 @@
   --pref-success-color: #22c55e;
   --text-muted: #e8dfdf;
 
-  /* Derived UI variables (matched to ncspecialneedsfoundation.com Wix palette) */
-  --panel: #452222;
-  --panel-mid: #553030;
-  --ui-bg: rgba(35,17,17,0.28);
+  /* Derived UI variables (NCSNCF default palette) */
+  --panel: #5b4241;
+  --panel-mid: #5b4241;
+  --ui-bg: rgba(91, 66, 65, 0.35);
   --ui-border: rgba(232,223,223,0.28);
   --emoji-bg: rgba(255,255,255,0.9);
   --glass-tint: color-mix(in srgb, var(--panel) 68%, transparent);

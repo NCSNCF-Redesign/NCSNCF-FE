@@ -61,7 +61,7 @@ function renderEvents(list) {
     cell.className = "ocs_grid-cell";
     cell.style.padding = "2rem";
     cell.style.borderRadius = "12px";
-    cell.style.backgroundColor = index % 2 === 0 ? "#604140" : "#5b4241";
+    cell.style.backgroundColor = "var(--panel, #5b4241)";
     cell.style.boxShadow = "0 6px 15px rgba(0,0,0,0.2)";
     cell.style.display = "flex";
     cell.style.flexDirection = "column";
@@ -130,7 +130,7 @@ async function loadHomeMilestones() {
 
       const card = document.createElement('div');
       card.className = 'ocs_card';
-      card.style.cssText = `padding: 3rem; border-radius: 12px; display: flex; flex-wrap: wrap; flex-direction: ${flexDir}; gap: 3rem; align-items: center; background-color: #5b4241; box-shadow: 0 6px 20px rgba(0,0,0,0.2);`;
+      card.style.cssText = `padding: 3rem; border-radius: 12px; display: flex; flex-wrap: wrap; flex-direction: ${flexDir}; gap: 3rem; align-items: center; background-color: var(--panel, #5b4241); box-shadow: 0 6px 20px rgba(0,0,0,0.2);`;
       card.innerHTML = `
         <div class="ncs-milestone-row__col">
           <h3 class="ncs-milestone-row__title">

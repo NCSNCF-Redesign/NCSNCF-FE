@@ -44,7 +44,7 @@ async function loadMilestones() {
 
       if (adminList) {
         const item = document.createElement('div');
-        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: #5b4241; padding: 1rem; border-radius: 8px;";
+        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: var(--panel, #5b4241); padding: 1rem; border-radius: 8px;";
         item.innerHTML = `
           <div>
             <strong>${m.year}:</strong> <span>${m.title}</span>

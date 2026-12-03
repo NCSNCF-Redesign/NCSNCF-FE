@@ -27,7 +27,9 @@
 // ============================================
 export class PreferencesConfig {
     static SITE_DEFAULT = {
-        bg: '#653f3f',
+        bg: '#6b5857',
+        panel: '#5b4241',
+        panelMid: '#5b4241',
         text: '#ffffff',
         font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
         size: 16,

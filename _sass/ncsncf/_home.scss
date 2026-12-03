@@ -15,7 +15,7 @@
   background-size: cover;
   background-position: center 15%;
   background-repeat: no-repeat;
-  background-color: var(--panel, #452222);
+  background-color: var(--panel, #5b4241);
   background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)), url('/images/NCSNCF%20header.jpg');
 
   &__inner {
@@ -134,13 +134,13 @@
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  background-color: var(--panel, #5b3b34);
+  background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
   border: 1px solid var(--ui-border, rgba(247, 238, 223, 0.2));
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
 
   &--alt {
-    background-color: var(--panel-mid, #553030);
+    background-color: var(--panel-mid, #5b4241);
   }
 
   &--callout {
@@ -166,7 +166,7 @@
   &--status {
     padding: 2.5rem;
     text-align: center;
-    background-color: var(--panel-mid, #553030);
+    background-color: var(--panel-mid, #5b4241);
     color: var(--text-muted, #e8dfdf);
   }
 
@@ -222,7 +222,7 @@ button.ocs__btn,
   text-decoration: none !important;
   cursor: pointer;
   background-color: var(--pref-accent-color, #ffffff);
-  color: var(--pref-bg-color, #452222) !important;
+  color: var(--pref-bg-color, #5b4241) !important;
   border: 2px solid var(--pref-accent-color, #ffffff);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 
@@ -280,7 +280,7 @@ button.ocs__btn,
   }
 
   &__placeholder {
-    background-color: var(--panel, #452222);
+    background-color: var(--panel, #5b4241);
     border: 2px dashed var(--ui-border, #7c6161);
     border-radius: 12px;
     padding: 3rem 2rem;
@@ -357,7 +357,7 @@ button.ocs__btn,
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background-color: var(--panel, #452222);
+  background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
   border: 1px solid var(--ui-border, rgba(255, 255, 255, 0.25));
   border-radius: 10px;
@@ -392,7 +392,7 @@ body.cms-editing-active img[data-cms-img] {
 
 // Shared Full-Bleed Footer (.ncsncf-footer)
 .ncsncf-footer {
-  background-color: var(--panel, #452222) !important;
+  background-color: var(--panel, #5b4241) !important;
   color: var(--pref-text-color, #ffffff) !important;
   border-top: 1px solid var(--ui-border, rgba(255, 255, 255, 0.18));
   width: 100vw;

@@ -1,16 +1,16 @@
 /* NCSNCF Community Event Calendar — Scoped SCSS with OCS utility hooks */
 
 .ncs-calendar {
-  --ncs-surface: var(--panel, #452222);
-  --ncs-surface-mid: var(--pref-bg-color, #653f3f);
-  --ncs-surface-hover: var(--panel-mid, #7c6161);
+  --ncs-surface: var(--panel, #5b4241);
+  --ncs-surface-mid: var(--pref-bg-color, #6b5857);
+  --ncs-surface-hover: var(--panel-mid, #5b4241);
   --ncs-surface-dark: var(--ui-bg, #4b3231);
   --ncs-border-soft: var(--ui-border, rgba(255, 255, 255, 0.22));
   --ncs-text-light: var(--pref-text-color, #ffffff);
   --ncs-text-muted: var(--text-muted, #f5eded);
   --ncs-btn-bg: var(--pref-accent-color, #ffffff);
   --ncs-btn-hover: color-mix(in srgb, var(--pref-accent-color, #ffffff) 85%, var(--pref-text-color, #ffffff) 15%);
-  --ncs-btn-text: var(--pref-bg-color, #553030);
+  --ncs-btn-text: var(--pref-bg-color, #5b4241);
   --ncs-active-bg: var(--pref-text-color, #e8dfdf);
   --ncs-active-text: var(--pref-bg-color, #3d2827);
   --ncs-focus-light: var(--pref-accent-color, #e8dfdf);
@@ -616,7 +616,7 @@
 
 /* Native Modal Dialog (rendered in top-layer outside .ncs-calendar) */
 #event-details-dialog {
-  background: var(--panel, #452222) !important;
+  background: var(--panel, #5b4241) !important;
   color: var(--pref-text-color, #ffffff) !important;
   width: min(92vw, 640px) !important;
   max-height: 88vh !important;
@@ -700,14 +700,14 @@
     font-weight: 600 !important;
     text-decoration: none !important;
     background: var(--pref-accent-color, #ffffff) !important;
-    color: var(--pref-bg-color, #553030) !important;
+    color: var(--pref-bg-color, #5b4241) !important;
     border: 2px solid transparent !important;
     border-radius: 6px !important;
     cursor: pointer !important;
 
     &:hover {
       background: var(--panel-mid, #f3ecec) !important;
-      color: var(--pref-bg-color, #553030) !important;
+      color: var(--pref-bg-color, #5b4241) !important;
     }
 
     &.ncs-btn-secondary {

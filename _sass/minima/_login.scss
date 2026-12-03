@@ -7,7 +7,7 @@
 
 .showcase-side {
   flex: 1;
-  background-color: var(--pref-bg-color, #653f3f);
+  background-color: var(--pref-bg-color, #6b5857);
   background-size: cover;
   background-position: center;
   overflow: hidden;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--panel, #452222);
+  background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
   padding: 2rem 1.5rem;
 }
@@ -59,7 +59,7 @@
     font-family: inherit;
     box-sizing: border-box;
     color: var(--pref-text-color, #ffffff) !important;
-    background-color: var(--panel-mid, #553030) !important;
+    background-color: var(--panel-mid, #5b4241) !important;
 
     &::placeholder {
       color: var(--text-muted, rgba(255, 255, 255, 0.72)) !important;
@@ -77,7 +77,7 @@
   width: 100%;
   padding: 12px;
   background-color: var(--pref-accent-color, #ffffff) !important;
-  color: var(--pref-bg-color, #553030) !important;
+  color: var(--pref-bg-color, #5b4241) !important;
   border: 2px solid var(--pref-accent-color, #ffffff) !important;
   border-radius: 8px;
   cursor: pointer;
@@ -106,6 +106,6 @@
 html.user-theme-active .form-wrapper button.submit-button,
 html.user-theme-active button.submit-button {
   background-color: var(--pref-accent-color, #ffffff) !important;
-  color: var(--pref-bg-color, #553030) !important;
+  color: var(--pref-bg-color, #5b4241) !important;
   border-color: var(--pref-accent-color, #ffffff) !important;
 }
