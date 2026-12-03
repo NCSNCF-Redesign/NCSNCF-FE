@@ -41008,6 +41008,8 @@ html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline
   margin: 0 0 0.35rem 0;
   font-size: 1.35rem;
   font-weight: 700;
+  text-transform: none !important;
+  letter-spacing: normal !important;
   color: var(--pref-text-color);
 }
 .ncs-profile__hint {
@@ -41035,10 +41037,13 @@ html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline
   color: var(--text-muted);
 }
 .ncs-profile input.ocs__input.ncs-profile__input,
-.ncs-profile textarea.ocs__input.ncs-profile__textarea {
+.ncs-profile textarea.ocs__input.ncs-profile__textarea,
+.ncs-profile #profileSettingsForm input.ncs-profile__input,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea {
   width: 100%;
   min-height: 3.35rem;
   padding: 0.85rem 1.1rem;
+  background: #6b5857 !important;
   background-color: #6b5857 !important;
   color: var(--pref-text-color, #ffffff) !important;
   border: 1.5px solid var(--field-border, var(--ui-border)) !important;
@@ -41051,19 +41056,45 @@ html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline
   transition: border-color 0.2s ease, outline-color 0.2s ease;
 }
 .ncs-profile input.ocs__input.ncs-profile__input::placeholder,
-.ncs-profile textarea.ocs__input.ncs-profile__textarea::placeholder {
+.ncs-profile textarea.ocs__input.ncs-profile__textarea::placeholder,
+.ncs-profile #profileSettingsForm input.ncs-profile__input::placeholder,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea::placeholder {
   color: var(--text-muted);
   opacity: 0.85;
 }
 .ncs-profile input.ocs__input.ncs-profile__input:hover,
-.ncs-profile textarea.ocs__input.ncs-profile__textarea:hover {
+.ncs-profile textarea.ocs__input.ncs-profile__textarea:hover,
+.ncs-profile #profileSettingsForm input.ncs-profile__input:hover,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea:hover {
   border-color: var(--pref-accent-color) !important;
 }
 .ncs-profile input.ocs__input.ncs-profile__input:focus-visible,
-.ncs-profile textarea.ocs__input.ncs-profile__textarea:focus-visible {
+.ncs-profile textarea.ocs__input.ncs-profile__textarea:focus-visible,
+.ncs-profile #profileSettingsForm input.ncs-profile__input:focus-visible,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea:focus-visible {
   border-color: var(--pref-accent-color) !important;
   outline: 3px solid color-mix(in srgb, var(--pref-accent-color) 55%, transparent);
   outline-offset: 2px;
+}
+.ncs-profile input.ocs__input.ncs-profile__input:-webkit-autofill, .ncs-profile input.ocs__input.ncs-profile__input:-webkit-autofill:hover, .ncs-profile input.ocs__input.ncs-profile__input:-webkit-autofill:focus, .ncs-profile input.ocs__input.ncs-profile__input:-webkit-autofill:active,
+.ncs-profile textarea.ocs__input.ncs-profile__textarea:-webkit-autofill,
+.ncs-profile textarea.ocs__input.ncs-profile__textarea:-webkit-autofill:hover,
+.ncs-profile textarea.ocs__input.ncs-profile__textarea:-webkit-autofill:focus,
+.ncs-profile textarea.ocs__input.ncs-profile__textarea:-webkit-autofill:active,
+.ncs-profile #profileSettingsForm input.ncs-profile__input:-webkit-autofill,
+.ncs-profile #profileSettingsForm input.ncs-profile__input:-webkit-autofill:hover,
+.ncs-profile #profileSettingsForm input.ncs-profile__input:-webkit-autofill:focus,
+.ncs-profile #profileSettingsForm input.ncs-profile__input:-webkit-autofill:active,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea:-webkit-autofill,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea:-webkit-autofill:hover,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea:-webkit-autofill:focus,
+.ncs-profile #profileSettingsForm textarea.ncs-profile__textarea:-webkit-autofill:active {
+  -webkit-background-clip: border-box !important;
+  -webkit-box-shadow: 0 0 0 1000px #6b5857 inset !important;
+  box-shadow: 0 0 0 1000px #6b5857 inset !important;
+  -webkit-text-fill-color: var(--pref-text-color, #ffffff) !important;
+  background-color: #6b5857 !important;
+  caret-color: var(--pref-text-color, #ffffff) !important;
 }
 .ncs-profile textarea.ocs__input.ncs-profile__textarea {
   min-height: 7.5rem;
@@ -41173,6 +41204,36 @@ html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline
   line-height: 1.35;
   color: var(--pref-text-color);
 }
+.ncs-profile__category-pill {
+  display: inline-block !important;
+  align-self: flex-start !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  padding: 0.22rem 0.72rem !important;
+  border-radius: 999px !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.35 !important;
+}
+.ncs-profile__category-pill--athletics {
+  background-color: #dceee5 !important;
+  color: #1b513b !important;
+}
+.ncs-profile__category-pill--housing {
+  background-color: #f4e6ce !important;
+  color: #6b4512 !important;
+}
+.ncs-profile__category-pill--social {
+  background-color: #e8e0f5 !important;
+  color: #4e3675 !important;
+}
+.ncs-profile__category-pill--education {
+  background-color: #dcebf8 !important;
+  color: #1d4c6e !important;
+}
+.ncs-profile__category-pill--other {
+  background-color: #eae6e3 !important;
+  color: #423e3b !important;
+}
 .ncs-profile__event-meta {
   margin: 0;
   font-size: 0.95rem;
@@ -41190,15 +41251,45 @@ html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline
   color: var(--text-muted);
 }
 
+html.user-theme-active .ncs-profile #profileSettingsForm input.ocs__input.ncs-profile__input,
+html.user-theme-active .ncs-profile #profileSettingsForm textarea.ocs__input.ncs-profile__textarea,
 html.user-theme-active .ncs-profile input.ocs__input.ncs-profile__input,
 html.user-theme-active .ncs-profile textarea.ocs__input.ncs-profile__textarea,
 html.user-theme-active .ncs-profile .ocs__grid-cell.ncs-profile__event-item {
+  background: #6b5857 !important;
+  background-color: #6b5857 !important;
+}
+html.user-theme-active .ncs-profile #profileSettingsForm input.ocs__input.ncs-profile__input:-webkit-autofill,
+html.user-theme-active .ncs-profile #profileSettingsForm input.ocs__input.ncs-profile__input:-webkit-autofill:hover,
+html.user-theme-active .ncs-profile #profileSettingsForm input.ocs__input.ncs-profile__input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #6b5857 inset !important;
+  box-shadow: 0 0 0 1000px #6b5857 inset !important;
   background-color: #6b5857 !important;
 }
 html.user-theme-active .ncs-profile :is(a, button).ocs__btn.ncs-profile__white-btn, html.user-theme-active .ncs-profile .iridescent:is(a, button).ncs-profile__white-btn {
   background-color: #ffffff !important;
   color: #5b4241 !important;
   border-color: #ffffff !important;
+}
+html.user-theme-active .ncs-profile span.ncs-profile__category-pill--athletics {
+  background-color: #dceee5 !important;
+  color: #1b513b !important;
+}
+html.user-theme-active .ncs-profile span.ncs-profile__category-pill--housing {
+  background-color: #f4e6ce !important;
+  color: #6b4512 !important;
+}
+html.user-theme-active .ncs-profile span.ncs-profile__category-pill--social {
+  background-color: #e8e0f5 !important;
+  color: #4e3675 !important;
+}
+html.user-theme-active .ncs-profile span.ncs-profile__category-pill--education {
+  background-color: #dcebf8 !important;
+  color: #1d4c6e !important;
+}
+html.user-theme-active .ncs-profile span.ncs-profile__category-pill--other {
+  background-color: #eae6e3 !important;
+  color: #423e3b !important;
 }
 
 @media (max-width: 768px) {

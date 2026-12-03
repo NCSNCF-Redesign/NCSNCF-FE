@@ -134,9 +134,15 @@
     valentines: { label: "Valentine's", bg: '#fff0f5', text: '#5a1030', accent: '#b41655', decor: ['💕', '💘', '🌹'] },
   };
 
-  // The colors these themes had before they were raised to 4.5:1. A student's saved preferences
-  // keep the colors they picked, so a theme saved with old colors is drawn with its new ones.
-  const RETIRED_THEME_COLORS = [];
+  // Previous site default palettes that have been superseded by the current SITE_DEFAULT.
+  // Any account/localStorage still storing an old default palette is seamlessly drawn with the new one.
+  const RETIRED_THEME_COLORS = [
+    { was: { bg: '#653f3f', text: '#ffffff', accent: '#e8dfdf' }, now: SITE_DEFAULT },
+    { was: { bg: '#653f3f', text: '#ffffff', accent: '#f4e6ce' }, now: SITE_DEFAULT },
+    { was: { bg: '#6e5555', text: '#ffffff', accent: '#f4e6ce' }, now: SITE_DEFAULT },
+    { was: { bg: '#6e5555', text: '#ffffff', accent: '#e8dfdf' }, now: SITE_DEFAULT },
+    { was: { bg: '#6f5757', text: '#ffffff', accent: '#e8dfdf' }, now: SITE_DEFAULT },
+  ];
 
   // ============================================
   // RESPONSIBILITY: Pure color math utilities
@@ -221,12 +227,20 @@
   // RESPONSIBILITY: Draw a theme saved with retired colors in its current ones
   // ============================================
   class RetiredThemeColors {
-    /** prefs, with text and accent replaced when bg, text and accent are a retired theme's */
+    /** prefs, with retired default colors upgraded to the current palette */
     static upgrade(prefs) {
       if (!prefs) return prefs;
-      const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+      const same = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase();
       const match = RETIRED_THEME_COLORS.find(({ was }) => ['bg', 'text', 'accent'].every(k => same(was[k], prefs[k])));
-      return match ? { ...prefs, text: match.now.text, accent: match.now.accent } : prefs;
+      if (!match) return prefs;
+      return {
+        ...prefs,
+        bg: match.now.bg,
+        panel: match.now.panel,
+        panelMid: match.now.panelMid,
+        text: match.now.text,
+        accent: match.now.accent,
+      };
     }
   }
 

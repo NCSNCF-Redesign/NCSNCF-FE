@@ -465,13 +465,23 @@ active_tab: profile
         return;
       }
 
+      function categorySlug(categoryName) {
+        const lower = String(categoryName || '').trim().toLowerCase();
+        if (lower.includes('athletic')) return 'athletics';
+        if (lower.includes('hous')) return 'housing';
+        if (lower.includes('social')) return 'social';
+        if (lower.includes('educat')) return 'education';
+        return 'other';
+      }
+
       upcoming.forEach(ev => {
         const item = document.createElement('article');
         item.className = 'ocs__grid-cell ncs-profile__event-item';
 
+        const categoryLabel = ev.category || 'Community';
         const badge = document.createElement('span');
-        badge.className = 'ocs__status-pill ocs__status-pill--neutral';
-        badge.textContent = ev.category || 'Community';
+        badge.className = `ncs-profile__category-pill ncs-profile__category-pill--${categorySlug(categoryLabel)}`;
+        badge.textContent = categoryLabel;
 
         const title = document.createElement('h3');
         title.className = 'ncs-profile__event-title';
