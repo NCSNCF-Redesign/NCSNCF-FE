@@ -4,8 +4,8 @@
 .ncs-media {
   $media-bg: var(--pref-bg-color, #6b5857);
   $media-panel-bg: var(--panel, #5b4241);
-  $media-card-bg: var(--panel-mid, #5b4241);
-  $media-card-hover-bg: var(--ui-bg, #644443);
+  $media-card-bg: var(--panel, #5b4241);
+  $media-card-hover-bg: color-mix(in srgb, var(--panel, #5b4241) 92%, var(--pref-text-color, #ffffff) 8%);
   $media-ink-bright: var(--pref-text-color, #ffffff);
   $media-ink-cream: var(--pref-accent-color, #e8dfdf);
   $media-ink-muted: var(--text-muted, #e8ded4);
@@ -229,19 +229,21 @@
 
   // Article Card
   &__card {
-    background-color: $media-card-bg;
+    background-color: $media-card-bg !important;
     border: 1px solid $media-border;
     border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    padding: 0;
+    margin: 0;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 
     &:hover {
       transform: translateY(-4px);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      background-color: $media-card-hover-bg;
+      background-color: $media-card-hover-bg !important;
     }
   }
 
@@ -569,7 +571,7 @@
     padding: 1.5rem;
     border-radius: 12px;
     border: 1px solid $media-border;
-    background: $media-panel-bg;
+    background-color: $media-panel-bg !important;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -577,4 +579,14 @@
     gap: 1.25rem;
   }
 
+}
+
+html.user-theme-active .ncs-media {
+  .ncs-media__card,
+  .ncs-media__card--featured,
+  .ncs-media__press-kit,
+  .ncs-media__toolbar,
+  .ncs-media__empty {
+    background-color: var(--panel, #5b4241) !important;
+  }
 }

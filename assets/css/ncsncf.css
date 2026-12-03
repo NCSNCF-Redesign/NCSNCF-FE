@@ -4727,7 +4727,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 .ncs-media__admin-panel {
   display: none;
-  background-color: var(--panel-mid, #5b4241);
+  background-color: var(--panel, #5b4241);
   border: 1px solid var(--field-border, rgba(247, 238, 223, 0.42));
   border-radius: 12px;
   padding: 2rem;
@@ -4856,19 +4856,21 @@ body.ncsncf[data-reduce-motion=true] *::after {
   }
 }
 .ncs-media__card {
-  background-color: var(--panel-mid, #5b4241);
+  background-color: var(--panel, #5b4241) !important;
   border: 1px solid var(--ui-border, rgba(247, 238, 223, 0.22));
   border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  padding: 0;
+  margin: 0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 .ncs-media__card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  background-color: var(--ui-bg, #644443);
+  background-color: color-mix(in srgb, var(--panel, #5b4241) 92%, var(--pref-text-color, #ffffff) 8%) !important;
 }
 .ncs-media__card-media {
   position: relative;
@@ -5146,12 +5148,20 @@ body.ncsncf[data-reduce-motion=true] *::after {
   padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--ui-border, rgba(247, 238, 223, 0.22));
-  background: var(--panel, #5b4241);
+  background-color: var(--panel, #5b4241) !important;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
   gap: 1.25rem;
+}
+
+html.user-theme-active .ncs-media .ncs-media__card,
+html.user-theme-active .ncs-media .ncs-media__card--featured,
+html.user-theme-active .ncs-media .ncs-media__press-kit,
+html.user-theme-active .ncs-media .ncs-media__toolbar,
+html.user-theme-active .ncs-media .ncs-media__empty {
+  background-color: var(--panel, #5b4241) !important;
 }
 
 .ncs-event-detail {

@@ -149,7 +149,7 @@ show_reading_time: false
   </div>
 
   <!-- Press Kit & Media Inquiries Strip -->
-  <aside class="ncs-media__press-kit" aria-labelledby="press-kit-heading">
+  <aside class="ocs__card ncs-media__press-kit" aria-labelledby="press-kit-heading">
     <div>
       <h2 id="press-kit-heading">Press Kit &amp; Media Inquiries</h2>
       <p>
@@ -486,12 +486,14 @@ show_reading_time: false
 
   function buildCardElement(item, isFeatured = false) {
     const card = document.createElement('article');
-    card.className = isFeatured ? 'ncs-media__card ncs-media__card--featured' : 'ncs-media__card';
+    card.className = isFeatured
+      ? 'ocs__card ncs-media__card ncs-media__card--featured'
+      : 'ocs__card ncs-media__card';
 
     const catText = item.category || 'Article';
     const catLower = catText.toLowerCase().replace(/\s+/g, '-');
     const badgeClass = `ncs-media__badge--${catLower}`;
-    const placeholderImg = `https://placehold.co/600x400/604140/f7eedf?text=${encodeURIComponent(catText)}`;
+    const placeholderImg = `https://placehold.co/600x400/5b4241/f7eedf?text=${encodeURIComponent(catText)}`;
     const thumbUrl = sanitizeUrl(item.thumbnail, placeholderImg);
     const linkUrl = sanitizeUrl(item.url, '#');
     const external = isExternalUrl(linkUrl);
