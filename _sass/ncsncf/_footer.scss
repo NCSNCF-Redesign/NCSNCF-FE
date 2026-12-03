@@ -1,196 +1,72 @@
-// NCSNCF Shared Full-Width Footer
-// Compatible with NCSNCF and OCS layouts
-// Supports user theme preferences
+// Footer Styling
+.ncsncf {
+  .ncsncf__footer {
+    padding-block: 4rem 2rem;
+    background: var(--ncsncf-band);
+    color: var(--ncsncf-on-band);
 
-.ncsncf__footer {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  flex-shrink: 0;
+    h2, h3 {
+      color: var(--ncsncf-on-band);
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
 
-  margin: auto 0 0;
-  padding: 3rem 0 1.5rem;
+    p, li, address {
+      color: var(--ncsncf-on-band-muted);
+      font-size: 0.95rem;
+    }
 
-  background: var(--pref-bg-color, #ffffff);
-  color: var(--pref-text-color, #173b64);
+    address {
+      font-style: normal;
+      margin-bottom: 1rem;
+    }
 
-  border: 0;
-  border-top: 1px solid var(--ui-border, #d3dfe8);
-  border-radius: 0;
-  box-shadow: none;
+    a {
+      color: var(--ncsncf-on-band);
 
-  * {
-    box-sizing: border-box;
-  }
-
-  // Full-width footer with centered inner content
-  > .ncsncf__wrap {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 2.5rem;
-    background: transparent;
-  }
-
-  // Section headings
-  h2,
-  h3 {
-    color: var(--pref-text-color, #173b64);
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.4;
-
-    margin: 0 0 1.25rem;
-    padding: 0;
-
-    border: none;
-    background: transparent;
-  }
-
-  // Text and contact information
-  p,
-  li,
-  address {
-    color: var(--pref-text-color, #173b64);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-  }
-
-  p {
-    margin: 0 0 1rem;
-  }
-
-  address {
-    font-style: normal;
-    margin-bottom: 1.25rem;
-  }
-
-  // Navigation links
-  // Preserve existing OCS button styling
-  a:not(.ocs__btn) {
-    color: var(--pref-accent-color, #247e83);
-    text-decoration: none;
-    transition: color 0.15s ease;
-
-    &:hover {
-      text-decoration: underline;
+      &:hover {
+        color: var(--ncsncf-signal);
+      }
     }
   }
 
-  a:focus-visible {
-    outline: 2px solid var(--pref-accent-color, #247e83);
-    outline-offset: 4px;
-  }
-
-  // Three-column footer layout
   .ncsncf__footer-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem 2.5rem;
 
-    grid-template-columns:
-      minmax(0, 1.3fr)
-      minmax(0, 0.9fr)
-      minmax(0, 1.1fr);
+    @media (max-width: 60rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
 
-    gap: 3rem;
-    align-items: start;
-
-    > div {
-      min-width: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
+    @media (max-width: 38rem) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  // Quick navigation list
   .ncsncf__footer-links {
     list-style: none;
     margin: 0;
     padding: 0;
 
     li {
-      list-style: none;
-      margin: 0 0 0.55rem;
-      padding: 0;
+      margin-bottom: 0.5rem;
     }
   }
 
-  // Copyright, social links, and settings
   .ncsncf__footer-base {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-
-    gap: 1.25rem;
-    margin-top: 2.5rem;
+    gap: 1.5rem;
+    margin-top: 3rem;
     padding-top: 1.5rem;
-
-    border-top: 1px solid var(--ui-border, #d3dfe8);
+    border-top: 1px solid color-mix(in srgb, var(--ncsncf-on-band) 18%, transparent);
 
     p {
       margin: 0;
       font-size: 0.875rem;
     }
-  }
-
-  .ncsncf__footer-accessibility {
-    flex-shrink: 0;
-  }
-
-  // Tablet layout
-  @media (max-width: 960px) {
-    > .ncsncf__wrap {
-      padding: 0 2rem;
-    }
-
-    .ncsncf__footer-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem;
-    }
-  }
-
-  // Mobile layout
-  @media (max-width: 640px) {
-    padding: 2rem 0 1.25rem;
-
-    > .ncsncf__wrap {
-      padding: 0 1.25rem;
-    }
-
-    .ncsncf__footer-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-    }
-
-    .ncsncf__footer-base {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-
-  // Accessibility: reduced motion
-  @media (prefers-reduced-motion: reduce) {
-    a {
-      transition: none;
-    }
-  }
-}
-
-// Shared page layout
-// Keeps the footer at the bottom of short pages
-
-body.ncsncf,
-body.ncsncf-site-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-
-  > main {
-    flex: 1 0 auto;
-    min-width: 0;
   }
 }

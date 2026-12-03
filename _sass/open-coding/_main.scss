@@ -1,3 +1,4 @@
+
 @import "theme/legacy/root-color-map";
 @import "mixins/variables";
 @import "base/code";
@@ -61,15 +62,8 @@ select {
 @import "analytics-dashboard-v2";
 @import "calendar-v2";
 
-// ==========================================
-// NCSNCF Custom Components
-// ==========================================
-
 // NCSNCF RSVP Management
 @import "../ncsncf/rsvp_management";
-
-// NCSNCF Shared Full-Width Footer
-@import "../ncsncf/footer";
 
 // Shared by every ocs__<page>-v2 partial above: several of them toggle the
 // literal class "hidden" from JS (a Tailwind-style utility, not a grammar
