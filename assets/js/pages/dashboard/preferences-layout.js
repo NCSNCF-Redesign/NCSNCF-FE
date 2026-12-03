@@ -43,12 +43,12 @@ export function initPreferencesLayout() {
 
     function readPrefs() {
         return {
-            bg: readColor('pref-bg-color', '#121212'),
-            text: readColor('pref-text-color', '#F0F0F0'),
-            accent: readColor('pref-accent-color', '#4CAFEF'),
-            selectionColor: readColor('pref-selection-color', '#3b82f6'),
+            bg: readColor('pref-bg-color', '#6b5857'),
+            text: readColor('pref-text-color', '#ffffff'),
+            accent: readColor('pref-accent-color', '#e8dfdf'),
+            selectionColor: readColor('pref-selection-color', '#e8dfdf'),
             font: document.getElementById('pref-font-family')?.value || 'Inter, system-ui, sans-serif',
-            size: Number(document.getElementById('pref-font-size')?.value || 14),
+            size: Number(document.getElementById('pref-font-size')?.value || 16),
             buttonStyle: document.getElementById('pref-button-style')?.value || 'default'
         };
     }

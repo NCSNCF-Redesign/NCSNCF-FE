@@ -146,9 +146,9 @@
   }
 
   /* Links/icons (exclude buttons styled as <a> so button text never matches button accent fill) */
-  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn),
-  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):visited,
-  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):hover,
+  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ocs__tabs-btn):not(.tab-btn),
+  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ocs__tabs-btn):not(.tab-btn):visited,
+  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ocs__tabs-btn):not(.tab-btn):hover,
   .module-card a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
   .module-card svg,
   header a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
@@ -384,4 +384,21 @@ html.user-theme-active input::placeholder,
 html.user-theme-active textarea::placeholder {
   color: var(--text-muted) !important;
   opacity: 0.85 !important;
+}
+
+html.user-theme-active .ocs__tabs--cards a.ocs__tabs-btn.active,
+html.user-theme-active .ocs__tabs--cards .ocs__tabs-btn.active,
+html.user-theme-active a.tab-btn.active.ocs__tabs-btn,
+.ocs__tabs--cards .ocs__tabs-btn.active {
+  background-color: var(--pref-accent-color, #e8dfdf) !important;
+  color: var(--pref-bg-color, #6b5857) !important;
+  border-color: var(--pref-accent-color, #e8dfdf) !important;
+  font-weight: 700 !important;
+}
+
+html.user-theme-active .ocs__tabs--cards a.ocs__tabs-btn:not(.active),
+html.user-theme-active .ocs__tabs--cards .ocs__tabs-btn:not(.active),
+.ocs__tabs--cards .ocs__tabs-btn:not(.active) {
+  background-color: var(--panel, #5b4241) !important;
+  color: var(--pref-text-color, #ffffff) !important;
 }
