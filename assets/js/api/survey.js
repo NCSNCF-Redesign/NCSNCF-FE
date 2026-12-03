@@ -16,7 +16,6 @@ function getAuthToken() {
 export async function saveNcsncfPreferences() {
     const statusEl = document.getElementById('ncsncfStatus');
 
-    // Helper for status updates
     const showStatus = (msg, isError = false) => {
         if (!statusEl) return;
         statusEl.textContent = msg;
@@ -24,43 +23,32 @@ export async function saveNcsncfPreferences() {
         statusEl.classList.remove('ocs__hidden');
     };
 
-    // Single Select Inputs
-    const discovery = document.getElementById('ncsncfDiscovery')?.value || "";
-    const frequency = document.getElementById('ncsncfFrequency')?.value || "";
-    const connection = document.getElementById('ncsncfConnection')?.value || "Unspecified";
-    const mainReason = document.getElementById('ncsncfMainReason')?.value || "";
-    const location = document.getElementById('ncsncfLocation')?.value || "Unspecified";
-    const improvements = document.getElementById('ncsncfImprovements')?.value || "";
-    const browsingPreference = document.getElementById('ncsncfBrowsing')?.value || "Unspecified";
-    const designImportance = document.getElementById('ncsncfDesignImportance')?.value || "Unspecified";
-    const easeOfUse = document.getElementById('ncsncfEaseOfUse')?.value || "Unspecified";
+    const connection = document.getElementById('ncsncfConnection')?.value || "";
+    const interestedInfo = getCheckedValues('interestedInfo');
+    const preferredSchedule = getCheckedValues('preferredSchedule');
+    const difficulties = getCheckedValues('difficulties');
+    const involvementDrivers = getCheckedValues('involvementDrivers');
+    const improvements = document.getElementById('ncsncfImprovements')?.value.trim() || "";
 
-    // Required fields check
-    if (!discovery || !frequency || !mainReason) {
-        showStatus("Please answer mandatory questions 1, 2, and 5.", true);
+    // Validate core questions (Connection + at least one Activity Interest)
+    if (!connection) {
+        showStatus("Please select your connection to the special needs community (Question 1).", true);
+        return;
+    }
+
+    if (interestedInfo.length === 0) {
+        showStatus("Please select at least one program or activity you're interested in (Question 2).", true);
         return;
     }
 
     const payload = {
         organization: "North County Special Needs Community Foundation",
-        discovery_source: discovery,
-        visit_frequency: frequency,
-        interested_info: getCheckedValues('interestedInfo'),
         community_connection: connection,
-        main_reason: mainReason,
-        location: location,
-        find_methods: getCheckedValues('findMethods'),
-        important_info: getCheckedValues('importantInfo'),
-        cost_info: getCheckedValues('costInfo'),
-        difficulties: getCheckedValues('difficulties'),
-        improvements_feedback: improvements,
-        useful_features: getCheckedValues('usefulFeatures'),
-        browsing_preference: browsingPreference,
-        design_importance: designImportance,
-        ease_of_use: easeOfUse,
-        accessibility_features: getCheckedValues('accessibilityFeatures'),
-        learning_pref: getCheckedValues('learningPref'),
-        involvement_drivers: getCheckedValues('involvementDrivers')
+        interested_info: interestedInfo,
+        preferred_schedule: preferredSchedule,
+        difficulties: difficulties,
+        involvement_drivers: involvementDrivers,
+        improvements_feedback: improvements
     };
 
     const token = getAuthToken();
@@ -82,8 +70,7 @@ export async function saveNcsncfPreferences() {
         const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
-            showStatus("Survey submitted successfully!");
-            alert("Survey submitted successfully!");
+            showStatus("Survey submitted successfully! Thank you for helping us plan future events.");
         } else {
             showStatus(`Failed to save survey: ${data.message || response.statusText}`, true);
         }
