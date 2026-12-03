@@ -1,4 +1,3 @@
-
 <li id="rsvp-admin-menu" hidden style="display:none">
   <a
     href="{{ '/rsvp-management/' | relative_url }}"
@@ -28,11 +27,38 @@
   </a>
 </li>
 
+<script>
+  // Reveal synchronously before paint if admin access was already verified,
+  // preventing the menu item from flashing away on navigation between tabs.
+  (function () {
+    try {
+      var cached = window.localStorage.getItem('ncsncfRsvpAdmin') === 'true';
+      var isRsvpPage = window.location.pathname.indexOf('/rsvp-management') !== -1;
+      if (cached || isRsvpPage) {
+        var menu = document.getElementById('rsvp-admin-menu');
+        if (menu) {
+          menu.hidden = false;
+          menu.style.display = '';
+        }
+      }
+    } catch (_) {}
+  })();
+</script>
+
 <script type="module">
   import {
     pythonURI,
     fetchOptions
   } from '{{ site.baseurl }}/assets/js/api/config.js';
+
+  const CACHE_KEY = 'ncsncfRsvpAdmin';
+
+  function setMenuVisible(visible) {
+    const menu = document.getElementById('rsvp-admin-menu');
+    if (!menu) return;
+    menu.hidden = !visible;
+    menu.style.display = visible ? '' : 'none';
+  }
 
   async function checkRSVPAdmin() {
     try {
@@ -44,18 +70,20 @@
         }
       );
 
+      if (response.status === 401 || response.status === 403) {
+        try { window.localStorage.removeItem(CACHE_KEY); } catch (_) {}
+        setMenuVisible(false);
+        return;
+      }
+
       if (!response.ok) return;
 
       const data = await response.json();
 
       if (!Array.isArray(data.events)) return;
 
-      const menu = document.getElementById('rsvp-admin-menu');
-
-      if (menu) {
-        menu.hidden = false;
-        menu.style.display = '';
-      }
+      try { window.localStorage.setItem(CACHE_KEY, 'true'); } catch (_) {}
+      setMenuVisible(true);
     } catch (error) {
       console.warn('RSVP authorization check failed:', error);
     }

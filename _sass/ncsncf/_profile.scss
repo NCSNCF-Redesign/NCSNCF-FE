@@ -36,10 +36,12 @@
   }
 
   &__heading {
-    margin: 0 0 0.25rem 0;
+    margin: 0;
     font-size: clamp(1.35rem, 2.2vw, 1.75rem);
     font-weight: 700;
     line-height: 1.25;
+    text-transform: none !important;
+    letter-spacing: normal !important;
     color: var(--pref-text-color);
   }
 
@@ -138,8 +140,8 @@
     width: 100%;
     min-height: 3.35rem;
     padding: 0.85rem 1.1rem;
-    background-color: var(--pref-bg-color) !important;
-    color: var(--pref-text-color) !important;
+    background-color: #6b5857 !important;
+    color: var(--pref-text-color, #ffffff) !important;
     border: 1.5px solid var(--field-border, var(--ui-border)) !important;
     border-radius: 10px;
     font-family: var(--pref-font-family, inherit);
@@ -190,14 +192,21 @@
     border-radius: 10px;
     font-size: 0.98rem;
     font-weight: 600;
-    background: color-mix(in srgb, var(--pref-bg-color) 65%, var(--panel)) !important;
-    color: var(--pref-text-color) !important;
-    border: 1.5px solid var(--field-border, var(--ui-border)) !important;
     flex-shrink: 0;
+  }
+
+  &__white-btn {
+    background-color: #ffffff !important;
+    color: #5b4241 !important;
+    border: 1.5px solid #ffffff !important;
+    border-radius: 10px;
+    font-weight: 700;
 
     &:hover,
     &:focus-visible {
-      border-color: var(--pref-accent-color) !important;
+      background-color: #f3ecec !important;
+      color: #5b4241 !important;
+      border-color: #f3ecec !important;
     }
   }
 
@@ -271,7 +280,8 @@
     align-items: flex-start;
     gap: 0.65rem;
     padding: 1.35rem;
-    background: color-mix(in srgb, var(--pref-bg-color) 55%, var(--panel)) !important;
+    background: #6b5857 !important;
+    background-color: #6b5857 !important;
     border: 1px solid var(--ui-border) !important;
     border-radius: 12px;
     margin: 0;
@@ -302,6 +312,20 @@
     margin: 0;
     padding: 0.5rem 0;
     color: var(--text-muted);
+  }
+}
+
+html.user-theme-active .ncs-profile {
+  input.ocs__input.ncs-profile__input,
+  textarea.ocs__input.ncs-profile__textarea,
+  .ocs__grid-cell.ncs-profile__event-item {
+    background-color: #6b5857 !important;
+  }
+
+  :is(a, button).ocs__btn.ncs-profile__white-btn {
+    background-color: #ffffff !important;
+    color: #5b4241 !important;
+    border-color: #ffffff !important;
   }
 }
 

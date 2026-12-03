@@ -14,9 +14,6 @@ active_tab: profile
           <abbr id="ncsProfileAvatar" class="ocs__avatar ncs-profile__avatar" title="Community Member" aria-hidden="true">NC</abbr>
           <div>
             <h2 id="ncsProfileGreeting" class="ocs__section-title ncs-profile__heading">Your Account</h2>
-            <p id="ncsProfileSubtext" class="ocs__description ncs-profile__subtext">
-              Manage your contact details, password, and accessibility preferences in one simple place.
-            </p>
           </div>
         </div>
       </div>
@@ -25,7 +22,7 @@ active_tab: profile
         <a href="{{ '/dashboard' | relative_url }}" class="ocs__btn accent fill medium">
           Accessibility &amp; Display Preferences
         </a>
-        <button type="button" id="profileLogoutBtn" class="ocs__btn medium ncs-profile__secondary-btn">
+        <button type="button" id="profileLogoutBtn" class="ocs__btn medium ncs-profile__white-btn">
           Log Out
         </button>
       </div>
@@ -113,7 +110,7 @@ active_tab: profile
               <button
                 type="button"
                 id="togglePasswordBtn"
-                class="ocs__btn medium ncs-profile__toggle-btn"
+                class="ocs__btn medium ncs-profile__toggle-btn ncs-profile__white-btn"
                 aria-pressed="false"
                 aria-controls="password"
               >
@@ -173,7 +170,7 @@ active_tab: profile
             Quick links to upcoming NCSNCF gatherings and RSVP pages.
           </p>
         </div>
-        <a href="{{ '/calendar/' | relative_url }}" class="ocs__btn medium ncs-profile__secondary-btn">
+        <a href="{{ '/calendar/' | relative_url }}" class="ocs__btn medium ncs-profile__white-btn">
           View Full Calendar &rarr;
         </a>
       </div>
@@ -535,12 +532,12 @@ active_tab: profile
     togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
   });
 
-  logoutBtn.addEventListener('click', () => {
+  logoutBtn.addEventListener('click', async () => {
+    try { window.localStorage.removeItem('ncsncfRsvpAdmin'); } catch (_) {}
     if (typeof window.handleLogout === 'function') {
-      window.handleLogout();
-    } else {
-      window.location.href = `${baseurl}/login`;
+      await window.handleLogout();
     }
+    window.location.href = `${baseurl}/login`;
   });
 
   document.addEventListener('DOMContentLoaded', () => {
