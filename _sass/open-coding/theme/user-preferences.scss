@@ -370,3 +370,18 @@ html.user-theme-active :is(a, button).ncs-button span,
 html.user-theme-active :is(a, button).pillar-btn span {
   color: inherit !important;
 }
+
+html.user-theme-active input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.user-theme-active textarea,
+html.user-theme-active select {
+  background-color: var(--panel) !important;
+  color: var(--pref-text-color) !important;
+  border-color: var(--field-border, var(--ui-border)) !important;
+  caret-color: var(--pref-text-color) !important;
+}
+
+html.user-theme-active input::placeholder,
+html.user-theme-active textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.85 !important;
+}

@@ -113,12 +113,18 @@
 
       input, select, textarea {
         padding: 0.7rem 0.9rem;
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        border: 1px solid var(--field-border, var(--ui-border)) !important;
         border-radius: 8px;
         font-size: 0.95rem;
-        background: #ffffff;
-        color: #2b2626 !important;
+        background: var(--pref-bg-color, #653f3f) !important;
+        color: var(--pref-text-color, #ffffff) !important;
+        caret-color: var(--pref-text-color, #ffffff);
         font-family: inherit;
+
+        &::placeholder {
+          color: var(--text-muted, #e8dfdf) !important;
+          opacity: 0.85;
+        }
 
         &:focus {
           outline: none;
@@ -202,9 +208,9 @@
       padding: 0.45rem 0.9rem;
       border-radius: 8px;
       font-size: 0.92rem;
-      background: #faf6f2;
-      color: var(--pref-bg-color, #3d2827);
-      border: 1px solid #d4c6bd;
+      background: var(--panel, #452222) !important;
+      color: var(--pref-text-color, #ffffff) !important;
+      border: 1px solid var(--field-border, var(--ui-border)) !important;
       font-weight: 600;
       cursor: pointer;
 
