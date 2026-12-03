@@ -1,3 +1,4 @@
+
 @import "theme/legacy/root-color-map";
 @import "mixins/variables";
 @import "base/code";
@@ -32,6 +33,7 @@
 @import "stack-clicker";
 @import "theme/user-preferences";
 @import "theme/seasonal";
+
 // aesthetihawk stuff
 @import "materials/main.scss";
 @import "elements/main.scss";
@@ -53,11 +55,13 @@ textarea,
 select {
     background-color: $background;
 }
+
 @import "profile-gist-connection";
 @import "dashboard-v2";
 @import "preferences";
 @import "analytics-dashboard-v2";
 @import "calendar-v2";
+@import "rsvp-management";
 
 // Shared by every ocs__<page>-v2 partial above: several of them toggle the
 // literal class "hidden" from JS (a Tailwind-style utility, not a grammar
