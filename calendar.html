@@ -45,9 +45,27 @@ show_reading_time: false
     <h2 class="ncs-heading">Community Events</h2>
     <button type="button" class="ocs__btn ncs-btn ncs-btn-surface ncs-past-toggle" aria-pressed="false">Show Past Events</button>
   </div>
-  <div id="event-grid" class="ocs__grid ncs-events" aria-live="polite"></div>
+  <div id="event-grid" class="ocs__grid ocs__grid--col2 ncs-events" aria-live="polite"></div>
   <nav id="event-pagination" class="ncs-pagination" aria-label="Community events pages" hidden></nav>
 </section>
+
+<aside id="calendar-event-preview" class="ocs__card ncs-cal-preview" role="tooltip" aria-hidden="true">
+  <figure id="preview-media" class="ocs__image-frame ocs__image-frame--cover ncs-cal-preview__media"></figure>
+  <div class="ncs-cal-preview__body">
+    <div class="ncs-pill-row">
+      <span id="preview-category" class="ncs-category-pill"></span>
+      <span id="preview-past-badge" class="ncs-past-badge" hidden>Past Event</span>
+    </div>
+    <h3 id="preview-title" class="ncs-cal-preview__title"></h3>
+    <ul class="ncs-cal-preview__meta">
+      <li><strong>When:</strong> <span id="preview-date"></span></li>
+      <li><strong>Where:</strong> <span id="preview-location"></span></li>
+      <li id="preview-format-row" hidden><strong>Format:</strong> <span id="preview-format"></span></li>
+    </ul>
+    <p id="preview-description" class="ocs__description ncs-cal-preview__desc"></p>
+    <p class="ncs-cal-preview__hint">Click event for full details &amp; RSVP</p>
+  </div>
+</aside>
 
 <dialog id="event-details-dialog" aria-labelledby="detail-title">
   <div class="ncs-dialog-header">
@@ -89,6 +107,10 @@ show_reading_time: false
 
     const EVENTS_PER_PAGE = 6;
 
+    // Optional manual image map: add image paths by event ID or exact event title
+    // Example: 'Poway Padres Softball': '/images/softball.jpg'
+    const EVENT_IMAGE_MAP = {};
+
     const categoryColors = {
       Athletics: { bg: '#dceee5', text: '#1b513b' },
       Housing:   { bg: '#f4e6ce', text: '#6b4512' },
@@ -103,6 +125,16 @@ show_reading_time: false
     const statusEl = document.getElementById('calendar-status');
     const dialog = document.getElementById('event-details-dialog');
     const downloadIcsBtn = document.getElementById('download-ics');
+    const previewEl = document.getElementById('calendar-event-preview');
+    const previewMediaEl = document.getElementById('preview-media');
+    const previewCategoryEl = document.getElementById('preview-category');
+    const previewPastBadgeEl = document.getElementById('preview-past-badge');
+    const previewTitleEl = document.getElementById('preview-title');
+    const previewDateEl = document.getElementById('preview-date');
+    const previewLocationEl = document.getElementById('preview-location');
+    const previewFormatRowEl = document.getElementById('preview-format-row');
+    const previewFormatEl = document.getElementById('preview-format');
+    const previewDescEl = document.getElementById('preview-description');
 
     let allEvents = [];
     let selectedCategory = 'All';
@@ -111,6 +143,73 @@ show_reading_time: false
     let lastCalendarViewType = null;
     let lastFocusedElement = null;
     let activeDialogEvent = null;
+    let activePreviewEvent = null;
+    let previewHideTimer = null;
+
+    function resolveEventImage(item) {
+      if (!item) return '';
+      const mapped =
+        (item.id != null && EVENT_IMAGE_MAP[String(item.id)]) ||
+        (item.title && EVENT_IMAGE_MAP[item.title]) ||
+        '';
+      return String(item.imageUrl || item.image_url || item.image || mapped || '').trim();
+    }
+
+    function createImagePlaceholder(labelText) {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'ncs-media-placeholder';
+      placeholder.setAttribute('aria-label', labelText || 'Event image placeholder');
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'ncs-media-placeholder__icon');
+
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', '3');
+      rect.setAttribute('y', '4');
+      rect.setAttribute('width', '18');
+      rect.setAttribute('height', '16');
+      rect.setAttribute('rx', '2');
+
+      const circle = document.createElementNS(svgNS, 'circle');
+      circle.setAttribute('cx', '8.5');
+      circle.setAttribute('cy', '9.5');
+      circle.setAttribute('r', '1.5');
+
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'M21 16l-5-5-4 4-2-2-5 5');
+
+      svg.append(rect, circle, path);
+
+      const label = document.createElement('span');
+      label.className = 'ncs-media-placeholder__label';
+      label.textContent = labelText || 'Add Event Image';
+
+      placeholder.append(svg, label);
+      return placeholder;
+    }
+
+    function populateMediaFrame(frameEl, item, placeholderLabel) {
+      frameEl.replaceChildren();
+      const imgUrl = resolveEventImage(item);
+      if (imgUrl) {
+        const img = document.createElement('img');
+        img.src = imgUrl;
+        img.alt = item.imageAlt || item.title || 'Community event image';
+        img.loading = 'lazy';
+        img.addEventListener('error', () => {
+          frameEl.classList.remove('has-image');
+          frameEl.replaceChildren(createImagePlaceholder(placeholderLabel));
+        });
+        frameEl.classList.add('has-image');
+        frameEl.appendChild(img);
+      } else {
+        frameEl.classList.remove('has-image');
+        frameEl.appendChild(createImagePlaceholder(placeholderLabel));
+      }
+    }
 
     function getPalette(category) {
       return categoryColors[category] || categoryColors.Other;
@@ -209,7 +308,9 @@ show_reading_time: false
         accessibility: raw.accessibility || '',
         cost: costValue,
         rsvpUrl: raw.rsvpUrl || raw.rsvp_url || (urlMatch ? urlMatch[0] : ''),
-        description: raw.description || ''
+        description: raw.description || '',
+        imageUrl: raw.image_url || raw.imageUrl || raw.image || '',
+        imageAlt: raw.image_alt || raw.imageAlt || raw.title || 'Community event image'
       };
     }
 
@@ -502,7 +603,15 @@ show_reading_time: false
     function makeCard(item) {
       const past = isPastEvent(item);
       const card = document.createElement('article');
-      card.className = past ? 'ncs-event-card is-past' : 'ncs-event-card';
+      card.className = past
+        ? 'ocs__grid-cell ocs__card ncs-event-card is-past'
+        : 'ocs__grid-cell ocs__card ncs-event-card';
+
+      const cardBody = document.createElement('div');
+      cardBody.className = 'ncs-event-card__body';
+
+      const contentCol = document.createElement('div');
+      contentCol.className = 'ncs-event-card__content';
 
       const pillRow = document.createElement('div');
       pillRow.className = 'ncs-pill-row';
@@ -525,6 +634,7 @@ show_reading_time: false
       }
 
       const title = document.createElement('h3');
+      title.className = 'ncs-event-card__title';
       title.textContent = item.title || 'Community Event';
 
       const metaList = document.createElement('ul');
@@ -545,8 +655,19 @@ show_reading_time: false
       });
 
       const description = document.createElement('p');
-      description.className = 'ncs-desc';
+      description.className = 'ocs__description ncs-desc';
       description.textContent = item.description || 'More information coming soon.';
+
+      contentCol.append(pillRow, title, metaList, description);
+
+      const mediaFrame = document.createElement('figure');
+      mediaFrame.className = 'ocs__image-frame ocs__image-frame--cover ncs-event-card__media';
+      populateMediaFrame(mediaFrame, item, 'Add Event Image');
+
+      cardBody.append(contentCol, mediaFrame);
+
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'ocs__links ocs__links--wide ncs-card-actions';
 
       const button = document.createElement('button');
       button.type = 'button';
@@ -557,18 +678,124 @@ show_reading_time: false
 
       const rsvpBtn = document.createElement('a');
       rsvpBtn.className = 'ocs__btn ncs-btn';
-      rsvpBtn.style.marginTop = '0.5rem';
-      rsvpBtn.style.display = 'block';
-      rsvpBtn.style.textAlign = 'center';
-      rsvpBtn.style.textDecoration = 'none';
       const eventId = item.id || '';
       const eventTitle = encodeURIComponent(item.title || '');
       rsvpBtn.href = `{{ '/event/' | relative_url }}?id=${encodeURIComponent(eventId)}&title=${eventTitle}`;
       rsvpBtn.textContent = 'RSVP / Event Page →';
 
-      card.append(pillRow, title, metaList, description, button, rsvpBtn);
+      actionsRow.append(button, rsvpBtn);
+      card.append(cardBody, actionsRow);
       return card;
     }
+
+    function hideEventPreview(immediate = false) {
+      if (previewHideTimer) {
+        clearTimeout(previewHideTimer);
+        previewHideTimer = null;
+      }
+      const doHide = () => {
+        if (!previewEl) return;
+        previewEl.classList.remove('is-open');
+        previewEl.setAttribute('aria-hidden', 'true');
+        activePreviewEvent = null;
+      };
+      if (immediate) {
+        doHide();
+      } else {
+        previewHideTimer = setTimeout(doHide, 140);
+      }
+    }
+
+    function positionEventPreview(anchorEl) {
+      if (!previewEl || !anchorEl) return;
+      const rect = anchorEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const margin = 12;
+      const previewWidth = Math.min(340, vw - margin * 2);
+
+      // Measure natural expanded height while keeping it rendered
+      const previewHeight = previewEl.offsetHeight || 310;
+
+      let left = rect.left + (rect.width / 2) - (previewWidth / 2);
+      left = Math.max(margin, Math.min(left, vw - previewWidth - margin));
+
+      let top = rect.top - previewHeight - 10;
+      let originY = 'bottom';
+      if (top < margin) {
+        top = rect.bottom + 10;
+        originY = 'top';
+      }
+      if (top + previewHeight > vh - margin) {
+        top = Math.max(margin, vh - previewHeight - margin);
+      }
+
+      previewEl.style.setProperty('--preview-x', `${Math.round(left)}px`);
+      previewEl.style.setProperty('--preview-y', `${Math.round(top)}px`);
+      previewEl.dataset.placement = originY;
+    }
+
+    function showEventPreview(item, anchorEl) {
+      if (!previewEl || !item || !anchorEl) return;
+      if (previewHideTimer) {
+        clearTimeout(previewHideTimer);
+        previewHideTimer = null;
+      }
+
+      activePreviewEvent = item;
+
+      const categoryName = item.category || 'Other';
+      const palette = getPalette(categoryName);
+      previewCategoryEl.textContent = categoryName;
+      previewCategoryEl.style.backgroundColor = palette.bg;
+      previewCategoryEl.style.color = palette.text;
+
+      previewPastBadgeEl.hidden = !isPastEvent(item);
+      previewTitleEl.textContent = item.title || 'Community Event';
+      previewDateEl.textContent = item.displayDate || item.date || item.start || 'Date TBD';
+      previewLocationEl.textContent = item.location || 'Location TBD';
+
+      if (item.format) {
+        previewFormatEl.textContent = item.format;
+        previewFormatRowEl.hidden = false;
+      } else {
+        previewFormatEl.textContent = '';
+        previewFormatRowEl.hidden = true;
+      }
+
+      previewDescEl.textContent = item.description || 'More details coming soon.';
+      populateMediaFrame(previewMediaEl, item, 'Event Image');
+
+      positionEventPreview(anchorEl);
+      previewEl.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        if (activePreviewEvent === item) {
+          positionEventPreview(anchorEl);
+          previewEl.classList.add('is-open');
+        }
+      });
+    }
+
+    if (previewEl) {
+      previewEl.addEventListener('mouseenter', () => {
+        if (previewHideTimer) {
+          clearTimeout(previewHideTimer);
+          previewHideTimer = null;
+        }
+      });
+      previewEl.addEventListener('mouseleave', () => hideEventPreview(false));
+      previewEl.addEventListener('click', () => {
+        const targetEvent = activePreviewEvent;
+        hideEventPreview(true);
+        if (targetEvent) showDetails(targetEvent);
+      });
+    }
+
+    window.addEventListener('scroll', () => hideEventPreview(true), { passive: true });
+    window.addEventListener('resize', () => hideEventPreview(true));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideEventPreview(true);
+    });
 
     function getPaginationSequence(totalPages, activePage) {
       if (totalPages <= 7) {
@@ -697,17 +924,36 @@ show_reading_time: false
       },
       eventClick: function (info) {
         info.jsEvent.preventDefault();
+        hideEventPreview(true);
         if (info.event.extendedProps.original) {
           showDetails(info.event.extendedProps.original);
         }
       },
+      eventMouseEnter: function (info) {
+        if (info.event.extendedProps.original) {
+          showEventPreview(info.event.extendedProps.original, info.el);
+        }
+      },
+      eventMouseLeave: function () {
+        hideEventPreview(false);
+      },
       eventDidMount: function (info) {
-        info.el.title = info.event.title;
+        info.el.removeAttribute('title');
+        info.el.setAttribute('aria-label', info.event.title);
         info.el.setAttribute('tabindex', '0');
         info.el.setAttribute('role', 'button');
+        info.el.addEventListener('focus', function () {
+          if (info.event.extendedProps.original) {
+            showEventPreview(info.event.extendedProps.original, info.el);
+          }
+        });
+        info.el.addEventListener('blur', function () {
+          hideEventPreview(false);
+        });
         info.el.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
+            hideEventPreview(true);
             if (info.event.extendedProps.original) {
               showDetails(info.event.extendedProps.original);
             }

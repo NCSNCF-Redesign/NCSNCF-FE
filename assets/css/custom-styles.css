@@ -37470,6 +37470,13 @@ html.user-theme-active button.submit-button {
   line-height: 1.3 !important;
   border-radius: 5px !important;
   cursor: pointer !important;
+  position: relative !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease !important;
+}
+.ncs-calendar #calendar .fc-event:hover, .ncs-calendar #calendar .fc-event:focus-visible {
+  transform: scale(1.03) !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--pref-bg-color) 45%, transparent) !important;
+  z-index: 4 !important;
 }
 .ncs-calendar #calendar .fc-event-main-frame {
   display: flex !important;
@@ -37577,12 +37584,12 @@ html.user-theme-active button.submit-button {
   border: 1px solid rgba(244, 230, 206, 0.45) !important;
 }
 .ncs-calendar {
-  /* Bottom Community Events Grid (works with .ocs__grid or standalone) */
+  /* Bottom Community Events Grid (OCS grid + card grammar) */
 }
 .ncs-calendar #event-grid.ncs-events {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1.5rem !important;
+  gap: 1.35rem !important;
   width: 100% !important;
   max-width: 100% !important;
   margin-top: 1.25rem !important;
@@ -37592,47 +37599,129 @@ html.user-theme-active button.submit-button {
 .ncs-calendar #event-grid.ncs-events article.ncs-event-card {
   background: var(--ncs-surface) !important;
   color: var(--ncs-text-light) !important;
-  padding: 1.75rem !important;
-  border-radius: 8px !important;
-  border: none !important;
+  padding: 1.35rem !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--ncs-border-soft) !important;
   box-shadow: none !important;
   display: flex !important;
   flex-direction: column !important;
+  gap: 1rem !important;
+  min-width: 0 !important;
 }
 .ncs-calendar #event-grid.ncs-events article.ncs-event-card.is-past {
   background: var(--ncs-surface-dark) !important;
 }
-.ncs-calendar #event-grid.ncs-events article.ncs-event-card h3 {
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(135px, 38%) !important;
+  gap: 1.1rem !important;
+  align-items: stretch !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__content {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-pill-row {
+  margin-bottom: 0.4rem !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-category-pill {
+  font-size: 0.8rem !important;
+  padding: 0.2rem 0.65rem !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card h3,
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__title {
   color: var(--ncs-text-light) !important;
-  font-size: 1.45rem !important;
-  line-height: 1.3 !important;
-  margin: 0.25rem 0 0.75rem 0 !important;
+  font-size: 1.2rem !important;
+  line-height: 1.28 !important;
+  margin: 0.15rem 0 0.5rem 0 !important;
   padding: 0 !important;
   border-bottom: none !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
 }
 .ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-desc {
   color: var(--ncs-text-muted) !important;
-  font-size: 1.06rem !important;
-  line-height: 1.55 !important;
-  margin: 0 0 1.25rem 0 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
   flex-grow: 1 !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
 }
-.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ocs__btn, .ncs-calendar #event-grid.ncs-events article.ncs-event-card .iridescent,
-.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-btn {
-  align-self: flex-start !important;
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__media {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 148px !important;
+  height: 100% !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--pref-bg-color) 65%, var(--panel)) !important;
+  border: 1.5px dashed var(--ui-border) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__media.has-image {
+  border-style: solid !important;
+  border-width: 1px !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__media img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-card-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 0.25rem !important;
+}
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-card-actions .ocs__btn, .ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-card-actions .iridescent,
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-card-actions .ncs-btn {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 2.5rem !important;
+  padding: 0.5rem 0.85rem !important;
+  font-size: 0.9rem !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  align-self: stretch !important;
+  text-decoration: none !important;
 }
 .ncs-calendar #event-grid.ncs-events .ncs-card-meta {
   list-style: none !important;
   padding: 0 !important;
-  margin: 0 0 0.9rem 0 !important;
+  margin: 0 0 0.65rem 0 !important;
   color: var(--ncs-text-muted) !important;
-  font-size: 1.02rem !important;
+  font-size: 0.88rem !important;
+  line-height: 1.4 !important;
 }
 .ncs-calendar #event-grid.ncs-events .ncs-card-meta li {
-  margin: 0 0 0.35rem 0 !important;
+  margin: 0 0 0.25rem 0 !important;
   padding: 0 !important;
   color: var(--ncs-text-muted) !important;
   list-style: none !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
 }
 .ncs-calendar #event-grid.ncs-events .ncs-card-meta strong {
   color: var(--ncs-text-light) !important;
@@ -37699,6 +37788,185 @@ html.user-theme-active button.submit-button {
   font-weight: 600 !important;
   color: var(--ncs-btn-text) !important;
   margin: 0 !important;
+}
+
+/* Shared Event Image Placeholder (used in event cards and calendar hover preview) */
+.ncs-media-placeholder {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.4rem !important;
+  padding: 0.85rem !important;
+  width: 100% !important;
+  height: 100% !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+}
+.ncs-media-placeholder__icon {
+  width: 2rem !important;
+  height: 2rem !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  opacity: 0.8 !important;
+  flex-shrink: 0 !important;
+}
+.ncs-media-placeholder__label {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.25 !important;
+  color: var(--text-muted) !important;
+  opacity: 0.88 !important;
+}
+
+/* Expanding Calendar Event Hover Preview Card (OCS card + image-frame grammar) */
+#calendar-event-preview.ncs-cal-preview {
+  position: fixed !important;
+  left: var(--preview-x, 0px) !important;
+  top: var(--preview-y, 0px) !important;
+  width: min(340px, 100vw - 24px) !important;
+  z-index: 1200 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--panel) !important;
+  color: var(--pref-text-color) !important;
+  border: 1.5px solid var(--pref-accent-color) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--pref-bg-color) 45%, transparent) !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  font-family: var(--pref-font-family, inherit) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform-origin: center bottom !important;
+  transform: scale(0.86) translateY(8px) !important;
+  clip-path: inset(0 0 36% 0 round 12px) !important;
+  transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease !important;
+}
+#calendar-event-preview.ncs-cal-preview[data-placement=top] {
+  transform-origin: center top !important;
+  transform: scale(0.86) translateY(-8px) !important;
+  clip-path: inset(36% 0 0 0 round 12px) !important;
+}
+#calendar-event-preview.ncs-cal-preview.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: scale(1) translateY(0) !important;
+  clip-path: inset(0 0 0 0 round 12px) !important;
+}
+#calendar-event-preview.ncs-cal-preview.is-open .ncs-cal-preview__media img {
+  transform: scale(1) !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__media {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  aspect-ratio: 16/9 !important;
+  max-height: 152px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--pref-bg-color) 65%, var(--panel)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__media img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  transform: scale(1.06) !important;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__body {
+  padding: 0.9rem 1rem 0.95rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.45rem !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-pill-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  margin: 0 !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-category-pill {
+  display: inline-block !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  padding: 0.18rem 0.6rem !important;
+  border-radius: 999px !important;
+  color: #111827 !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-past-badge {
+  display: inline-block !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  padding: 0.16rem 0.55rem !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--pref-text-color) 14%, transparent) !important;
+  color: var(--pref-accent-color) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--pref-text-color) !important;
+  overflow-wrap: anywhere !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__meta {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.38 !important;
+  color: var(--text-muted) !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__meta li {
+  margin: 0 0 0.2rem 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  overflow-wrap: anywhere !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__meta strong {
+  color: var(--pref-text-color) !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__desc {
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.45 !important;
+  color: var(--text-muted) !important;
+  overflow-wrap: anywhere !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+#calendar-event-preview.ncs-cal-preview .ncs-cal-preview__hint {
+  margin: 0.2rem 0 0 0 !important;
+  padding-top: 0.45rem !important;
+  border-top: 1px solid var(--ui-border) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--pref-accent-color) !important;
+}
+
+html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pill {
+  color: #111827 !important;
 }
 
 /* Native Modal Dialog (rendered in top-layer outside .ncs-calendar) */
@@ -37836,10 +38104,25 @@ html.user-theme-active button.submit-button {
     min-height: 90px !important;
   }
 }
+@media (max-width: 560px) {
+  .ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__body {
+    grid-template-columns: 1fr !important;
+  }
+  .ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__media {
+    order: -1 !important;
+    aspect-ratio: 16/9 !important;
+    min-height: 140px !important;
+  }
+  .ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-card-actions {
+    flex-wrap: wrap !important;
+  }
+}
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .ncs-calendar *,
-  #event-details-dialog * {
+  #event-details-dialog *,
+  #calendar-event-preview,
+  #calendar-event-preview * {
     transition: none !important;
     scroll-behavior: auto !important;
   }
