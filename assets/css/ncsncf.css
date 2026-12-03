@@ -5373,6 +5373,11 @@ body.ncsncf[data-reduce-motion=true] *::after {
   color: #ffffff !important;
 }
 
+html.user-theme-active .ncs-event-detail #event-category-badge.ncs-event-detail__category,
+html.user-theme-active span.ncs-event-detail__category:not(#event-past-badge) {
+  color: #111827 !important;
+}
+
 .ncsncf-hero {
   width: 100vw;
   position: relative;

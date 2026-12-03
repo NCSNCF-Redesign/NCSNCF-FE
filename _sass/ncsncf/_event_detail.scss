@@ -282,3 +282,8 @@
   background-color: #334155 !important;
   color: #ffffff !important;
 }
+
+html.user-theme-active .ncs-event-detail #event-category-badge.ncs-event-detail__category,
+html.user-theme-active span.ncs-event-detail__category:not(#event-past-badge) {
+  color: #111827 !important;
+}

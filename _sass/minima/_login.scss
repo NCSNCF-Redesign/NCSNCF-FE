@@ -102,3 +102,10 @@
     text-decoration: underline;
   }
 }
+
+html.user-theme-active .form-wrapper button.submit-button,
+html.user-theme-active button.submit-button {
+  background-color: var(--pref-accent-color, #ffffff) !important;
+  color: var(--pref-bg-color, #5b4241) !important;
+  border-color: var(--pref-accent-color, #ffffff) !important;
+}
