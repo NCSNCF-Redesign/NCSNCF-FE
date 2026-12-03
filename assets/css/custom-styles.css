@@ -19724,12 +19724,12 @@ body {
 .user-theme-active a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn),
 .user-theme-active a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):visited,
 .user-theme-active a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):hover,
-.user-theme-active .module-card a:not(.ocs__btn):not(.iridescent):not(.ocs_btn),
+.user-theme-active .module-card a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
 .user-theme-active .module-card svg,
-.user-theme-active header a:not(.ocs__btn):not(.iridescent):not(.ocs_btn),
-.user-theme-active .site-header a:not(.ocs__btn):not(.iridescent):not(.ocs_btn),
-.user-theme-active aside a:not(.ocs__btn):not(.iridescent):not(.ocs_btn),
-.user-theme-active .sidebar a:not(.ocs__btn):not(.iridescent):not(.ocs_btn) {
+.user-theme-active header a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
+.user-theme-active .site-header a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
+.user-theme-active aside a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
+.user-theme-active .sidebar a:not(.ocs__btn):not(.iridescent):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn) {
   color: var(--pref-accent-color) !important;
   fill: currentColor !important;
 }
@@ -19936,6 +19936,15 @@ html.user-theme-active .iridescent:is(a, button).outline {
   background-color: transparent !important;
   color: var(--pref-text-color) !important;
   border-color: var(--pref-text-color) !important;
+}
+
+html.user-theme-active :is(a, button).ocs_btn span,
+html.user-theme-active :is(a, button).ocs__btn span,
+html.user-theme-active .iridescent:is(a, button) span,
+html.user-theme-active :is(a, button).ncs-btn span,
+html.user-theme-active :is(a, button).ncs-button span,
+html.user-theme-active :is(a, button).pillar-btn span {
+  color: inherit !important;
 }
 
 /* ---------- Theme emoji wallpaper ----------
@@ -38379,7 +38388,10 @@ html.user-theme-active button.submit-button {
   margin-top: 2rem;
 }
 .ncs-about .ncs-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   padding: 0.75rem 1.5rem;
   border-radius: 6px;
   background: var(--ncs-accent) !important;

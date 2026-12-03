@@ -149,12 +149,12 @@
   a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn),
   a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):visited,
   a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):hover,
-  .module-card a:not(.ocs__btn):not(.ocs_btn),
+  .module-card a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
   .module-card svg,
-  header a:not(.ocs__btn):not(.ocs_btn),
-  .site-header a:not(.ocs__btn):not(.ocs_btn),
-  aside a:not(.ocs__btn):not(.ocs_btn),
-  .sidebar a:not(.ocs__btn):not(.ocs_btn) {
+  header a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
+  .site-header a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
+  aside a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn),
+  .sidebar a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn) {
     color: var(--pref-accent-color) !important;
     fill: currentColor !important;
   }
@@ -361,4 +361,12 @@ html.user-theme-active :is(a, button).ocs__btn.outline {
   background-color: transparent !important;
   color: var(--pref-text-color) !important;
   border-color: var(--pref-text-color) !important;
+}
+
+html.user-theme-active :is(a, button).ocs_btn span,
+html.user-theme-active :is(a, button).ocs__btn span,
+html.user-theme-active :is(a, button).ncs-btn span,
+html.user-theme-active :is(a, button).ncs-button span,
+html.user-theme-active :is(a, button).pillar-btn span {
+  color: inherit !important;
 }
