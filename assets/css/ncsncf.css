@@ -4617,6 +4617,21 @@ body.ncsncf[data-reduce-motion=true] *::after {
   font-size: 1.1rem;
   font-style: italic;
 }
+.ncs-resources_admin-actions .ocs_btn,
+.ncs-resources_admin-actions .ocs__btn, .ncs-resources__admin-actions .ocs_btn,
+.ncs-resources__admin-actions .ocs__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: auto !important;
+  min-height: 2.6rem !important;
+  padding: 0.6rem 1.25rem !important;
+  line-height: 1.25 !important;
+  background-color: var(--pref-accent-color, #f7eedf) !important;
+  color: var(--pref-bg-color, #604140) !important;
+  border: 1px solid var(--pref-accent-color, #f7eedf) !important;
+  font-weight: 700 !important;
+}
 
 #add-resource-form {
   display: grid;
@@ -5573,8 +5588,17 @@ html.user-theme-active span.ncs-event-detail__category:not(#event-past-badge) {
 
 a.ocs_btn,
 button.ocs_btn,
-.ocs_btn {
-  display: inline-block;
+.ocs_btn,
+a.ocs__btn,
+button.ocs__btn,
+.ocs__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  height: auto !important;
+  min-height: 2.5rem;
+  line-height: 1.25 !important;
   padding: 0.65rem 1.4rem;
   border-radius: 8px;
   font-weight: 700;
@@ -5587,26 +5611,38 @@ button.ocs_btn,
 }
 a.ocs_btn:hover,
 button.ocs_btn:hover,
-.ocs_btn:hover {
+.ocs_btn:hover,
+a.ocs__btn:hover,
+button.ocs__btn:hover,
+.ocs__btn:hover {
   transform: scale(1.04);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 a.ocs_btn--outline,
 button.ocs_btn--outline,
-.ocs_btn--outline {
+.ocs_btn--outline,
+a.ocs__btn--outline,
+button.ocs__btn--outline,
+.ocs__btn--outline {
   background-color: transparent !important;
   color: var(--pref-text-color, #ffffff) !important;
   border: 2px solid var(--pref-text-color, #ffffff) !important;
 }
 a.ocs_btn--pill,
 button.ocs_btn--pill,
-.ocs_btn--pill {
+.ocs_btn--pill,
+a.ocs__btn--pill,
+button.ocs__btn--pill,
+.ocs__btn--pill {
   padding: 0.8rem 2rem;
   font-size: 1.15rem;
 }
 a.ocs_btn--compact,
 button.ocs_btn--compact,
-.ocs_btn--compact {
+.ocs_btn--compact,
+a.ocs__btn--compact,
+button.ocs__btn--compact,
+.ocs__btn--compact {
   padding: 0.55rem 1.25rem;
   font-size: 0.95rem;
   border-radius: 6px;
@@ -5816,6 +5852,17 @@ html.user-theme-active .ncsncf-hero a.ocs_btn--outline,
   background-color: transparent !important;
   color: #ffffff !important;
   border-color: #ffffff !important;
+}
+
+html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline) {
+  background-color: var(--pref-accent-color, #f4e6ce) !important;
+  color: var(--pref-bg-color, #3d2827) !important;
+  border-color: var(--pref-accent-color, #f4e6ce) !important;
+}
+
+.ncsncf-hero__desc {
+  text-align: center !important;
+  margin-inline: auto !important;
 }
 
 #rsvp-app {

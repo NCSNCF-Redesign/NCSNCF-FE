@@ -520,7 +520,27 @@
     font-style: italic;
   }
 
+
+  &_admin-actions,
+  &__admin-actions {
+    .ocs_btn,
+    .ocs__btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: auto !important;
+      min-height: 2.6rem !important;
+      padding: 0.6rem 1.25rem !important;
+      line-height: 1.25 !important;
+      background-color: $res-btn-accent !important;
+      color: $res-btn-ink !important;
+      border: 1px solid $res-btn-accent !important;
+      font-weight: 700 !important;
+    }
+  }
+
 }
+
 
 #add-resource-form {
   display: grid;

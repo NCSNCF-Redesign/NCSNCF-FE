@@ -388,7 +388,7 @@
         html.user-theme-active div {
           color: ${text} !important;
         }
-        html.user-theme-active button,
+        html.user-theme-active button:where(:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.ncs-btn-mini):not(.submit-button):not(.fc-button):not(.ncs-media__filter-btn):not(.ncs-filter):not(.ncs-past-toggle):not(.ncs-page-btn)),
         html.user-theme-active .btn,
         html.user-theme-active a.btn {
           color: inherit !important;

@@ -205,8 +205,17 @@
 
 a.ocs_btn,
 button.ocs_btn,
-.ocs_btn {
-  display: inline-block;
+.ocs_btn,
+a.ocs__btn,
+button.ocs__btn,
+.ocs__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  height: auto !important;
+  min-height: 2.5rem;
+  line-height: 1.25 !important;
   padding: 0.65rem 1.4rem;
   border-radius: 8px;
   font-weight: 700;
@@ -464,4 +473,15 @@ html.user-theme-active .ncsncf-hero,
     color: #ffffff !important;
     border-color: #ffffff !important;
   }
+}
+
+html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline) {
+  background-color: var(--pref-accent-color, #f4e6ce) !important;
+  color: var(--pref-bg-color, #3d2827) !important;
+  border-color: var(--pref-accent-color, #f4e6ce) !important;
+}
+
+.ncsncf-hero__desc {
+  text-align: center !important;
+  margin-inline: auto !important;
 }

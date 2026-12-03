@@ -145,14 +145,16 @@
     color: var(--pref-text-color) !important;
   }
 
-  /* Links/icons */
-  a, a:visited, a:hover,
-  .module-card a,
+  /* Links/icons (exclude buttons styled as <a> so button text never matches button accent fill) */
+  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn),
+  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):visited,
+  a:not(.ocs__btn):not(.ocs_btn):not(.ncs-btn):not(.ncs-button):not(.pillar-btn):not(.ncs__tabs-btn):hover,
+  .module-card a:not(.ocs__btn):not(.ocs_btn),
   .module-card svg,
-  header a,
-  .site-header a,
-  aside a,
-  .sidebar a {
+  header a:not(.ocs__btn):not(.ocs_btn),
+  .site-header a:not(.ocs__btn):not(.ocs_btn),
+  aside a:not(.ocs__btn):not(.ocs_btn),
+  .sidebar a:not(.ocs__btn):not(.ocs_btn) {
     color: var(--pref-accent-color) !important;
     fill: currentColor !important;
   }
@@ -339,4 +341,24 @@
     color: var(--pref-text-color) !important;
     border-color: var(--pref-text-color) !important;
   }
+}
+
+html.user-theme-active :is(a, button).ocs_btn:not(.ocs_btn--outline),
+html.user-theme-active :is(a, button).pillar-btn,
+html.user-theme-active :is(a, button).ocs__btn.accent,
+html.user-theme-active :is(a, button).ncs-btn:not(.ncs-btn-secondary):not(.ncs-filter):not(.ncs-past-toggle):not(.ncs-page-btn):not(.ncs-btn-danger),
+html.user-theme-active :is(a, button).ncs-button:not(.ncs-button-secondary),
+html.user-theme-active button.submit-button {
+  background-color: var(--pref-accent-color) !important;
+  color: var(--pref-bg-color) !important;
+  border-color: var(--pref-accent-color) !important;
+}
+
+html.user-theme-active :is(a, button).ocs_btn--outline,
+html.user-theme-active :is(a, button).ncs-btn-secondary,
+html.user-theme-active :is(a, button).ncs-button-secondary,
+html.user-theme-active :is(a, button).ocs__btn.outline {
+  background-color: transparent !important;
+  color: var(--pref-text-color) !important;
+  border-color: var(--pref-text-color) !important;
 }
