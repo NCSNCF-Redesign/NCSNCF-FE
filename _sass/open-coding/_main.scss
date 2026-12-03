@@ -61,7 +61,9 @@ select {
 @import "preferences";
 @import "analytics-dashboard-v2";
 @import "calendar-v2";
-@import "rsvp-management";
+
+// NCSNCF RSVP Management
+@import "../ncsncf/rsvp_management";
 
 // Shared by every ocs__<page>-v2 partial above: several of them toggle the
 // literal class "hidden" from JS (a Tailwind-style utility, not a grammar
