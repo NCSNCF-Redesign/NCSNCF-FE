@@ -1,19 +1,19 @@
 /* NCSNCF Community Event Calendar — Scoped SCSS with OCS utility hooks */
 
 .ncs-calendar {
-  --ncs-surface: #604140;
-  --ncs-surface-mid: #6e5555;
-  --ncs-surface-hover: #7c6161;
-  --ncs-surface-dark: #4b3231;
-  --ncs-border-soft: rgba(255, 255, 255, 0.22);
-  --ncs-text-light: #ffffff;
-  --ncs-text-muted: #f5eded;
-  --ncs-btn-bg: #ffffff;
-  --ncs-btn-hover: #f3ecec;
-  --ncs-btn-text: #5b4241;
-  --ncs-active-bg: #f4e6ce;
-  --ncs-active-text: #3d2827;
-  --ncs-focus-light: #f4e6ce;
+  --ncs-surface: var(--panel, #604140);
+  --ncs-surface-mid: var(--pref-bg-color, #6e5555);
+  --ncs-surface-hover: var(--panel-mid, #7c6161);
+  --ncs-surface-dark: var(--ui-bg, #4b3231);
+  --ncs-border-soft: var(--ui-border, rgba(255, 255, 255, 0.22));
+  --ncs-text-light: var(--pref-text-color, #ffffff);
+  --ncs-text-muted: var(--text-muted, #f5eded);
+  --ncs-btn-bg: var(--pref-accent-color, #ffffff);
+  --ncs-btn-hover: color-mix(in srgb, var(--pref-accent-color, #ffffff) 85%, var(--pref-text-color, #ffffff) 15%);
+  --ncs-btn-text: var(--pref-bg-color, #5b4241);
+  --ncs-active-bg: var(--pref-text-color, #f4e6ce);
+  --ncs-active-text: var(--pref-bg-color, #3d2827);
+  --ncs-focus-light: var(--pref-accent-color, #f4e6ce);
 
   width: calc(100vw - 48px) !important;
   max-width: none !important;
@@ -223,11 +223,11 @@
     background: transparent !important;
     color: var(--ncs-text-light) !important;
     font-size: 1.05rem !important;
-    --fc-border-color: rgba(255, 255, 255, 0.22);
-    --fc-page-bg-color: #6e5555;
-    --fc-neutral-bg-color: #604140;
-    --fc-list-event-hover-bg-color: #7c6161;
-    --fc-today-bg-color: #7d6262;
+    --fc-border-color: var(--ncs-border-soft);
+    --fc-page-bg-color: var(--ncs-surface-mid);
+    --fc-neutral-bg-color: var(--ncs-surface);
+    --fc-list-event-hover-bg-color: var(--ncs-surface-hover);
+    --fc-today-bg-color: var(--ncs-surface-hover);
 
     .fc-header-toolbar {
       background: var(--ncs-surface) !important;
@@ -309,15 +309,15 @@
       border-color: var(--ncs-border-soft) !important;
 
       &.fc-day-other {
-        background: #5c4444 !important;
+        background: var(--ncs-surface-dark) !important;
 
         .fc-daygrid-day-number {
-          color: rgba(255, 255, 255, 0.55) !important;
+          color: var(--ncs-text-muted) !important; opacity: 0.65;
         }
       }
 
       &.fc-day-today {
-        background: #7d6262 !important;
+        background: var(--ncs-surface-hover) !important;
       }
     }
 
@@ -423,6 +423,16 @@
     }
   }
 
+
+  #calendar .fc-event,
+  #calendar .fc-event .fc-event-main,
+  #calendar .fc-event .fc-event-main-frame,
+  #calendar .fc-event .fc-event-time,
+  #calendar .fc-event .fc-event-title,
+  .ncs-category-pill {
+    color: #111827 !important;
+  }
+
   /* Category & Past Event Pills */
   .ncs-pill-row {
     display: flex !important;
@@ -475,7 +485,7 @@
       flex-direction: column !important;
 
       &.is-past {
-        background: #533837 !important;
+        background: var(--ncs-surface-dark) !important;
       }
 
       h3 {
@@ -505,13 +515,13 @@
       list-style: none !important;
       padding: 0 !important;
       margin: 0 0 0.9rem 0 !important;
-      color: #f2e8e8 !important;
+      color: var(--ncs-text-muted) !important;
       font-size: 1.02rem !important;
 
       li {
         margin: 0 0 0.35rem 0 !important;
         padding: 0 !important;
-        color: #f2e8e8 !important;
+        color: var(--ncs-text-muted) !important;
         list-style: none !important;
       }
 
@@ -595,13 +605,13 @@
 
 /* Native Modal Dialog (rendered in top-layer outside .ncs-calendar) */
 #event-details-dialog {
-  background: #604140 !important;
-  color: #ffffff !important;
+  background: var(--panel, #604140) !important;
+  color: var(--pref-text-color, #ffffff) !important;
   width: min(92vw, 640px) !important;
   max-height: 88vh !important;
   overflow-y: auto !important;
   padding: 1.75rem !important;
-  border: 2px solid #f4e6ce !important;
+  border: 2px solid var(--pref-accent-color, #f4e6ce) !important;
   border-radius: 10px !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
   font-size: 1.1rem !important;
@@ -614,7 +624,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid #f4e6ce !important;
+    outline: 3px solid var(--pref-accent-color, #f4e6ce) !important;
     outline-offset: 3px !important;
   }
 
@@ -633,7 +643,7 @@
   #detail-title {
     font-size: 1.65rem !important;
     line-height: 1.3 !important;
-    color: #ffffff !important;
+    color: var(--pref-text-color, #ffffff) !important;
     margin: 0.45rem 0 0 0 !important;
     padding: 0 !important;
     border-bottom: none !important;
@@ -642,19 +652,19 @@
   .ncs-dialog-meta {
     margin: 0 0 1.25rem 0 !important;
     padding: 1rem 1.25rem !important;
-    background: #4b3231 !important;
+    background: var(--pref-bg-color, #4b3231) !important;
     border-radius: 8px !important;
 
     p,
     strong,
     span {
       margin: 0.4rem 0 !important;
-      color: #ffffff !important;
+      color: var(--pref-text-color, #ffffff) !important;
     }
   }
 
   #detail-description {
-    color: #f5eded !important;
+    color: var(--text-muted, #f5eded) !important;
     margin: 0 0 1.5rem 0 !important;
     white-space: pre-wrap !important;
   }
@@ -678,15 +688,15 @@
     font-size: 1.05rem !important;
     font-weight: 600 !important;
     text-decoration: none !important;
-    background: #ffffff !important;
-    color: #5b4241 !important;
+    background: var(--pref-accent-color, #ffffff) !important;
+    color: var(--pref-bg-color, #5b4241) !important;
     border: 2px solid transparent !important;
     border-radius: 6px !important;
     cursor: pointer !important;
 
     &:hover {
-      background: #f3ecec !important;
-      color: #5b4241 !important;
+      background: var(--panel-mid, #f3ecec) !important;
+      color: var(--pref-bg-color, #5b4241) !important;
     }
 
     &.ncs-btn-secondary {

@@ -1,0 +1,94 @@
+// NCSNCF Admin RSVP Management App
+#rsvp-app {
+  color: var(--pref-text-color);
+  font-family: var(--pref-font-family, inherit);
+  display: grid;
+  gap: 20px;
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .panel,
+  .metric {
+    border: 1px solid var(--ui-border, #8885);
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--panel, color-mix(in srgb, currentColor 3%, transparent));
+    color: var(--pref-text-color);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 12px;
+  }
+
+  .metric strong {
+    display: block;
+    font-size: 28px;
+    color: var(--pref-accent-color, inherit);
+  }
+
+  button,
+  select {
+    border: 1px solid var(--ui-border, #8888);
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: var(--pref-text-color, inherit);
+    background: var(--pref-bg-color, transparent);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--ui-border, #8885);
+  }
+
+  .track {
+    display: flex;
+    height: 16px;
+    background: var(--ui-bg, #8882);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .confirmed {
+    background: var(--pref-accent-color, #3684b5);
+  }
+
+  .waiting {
+    background: #d69b39;
+  }
+
+  .chartrow {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) 2fr 80px;
+    gap: 10px;
+    align-items: center;
+    margin: 12px 0;
+  }
+
+  .scroll {
+    overflow: auto;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--pref-accent-color, inherit);
+  }
+}

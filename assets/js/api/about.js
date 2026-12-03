@@ -15,7 +15,7 @@ async function loadMilestones() {
     if (adminList) adminList.innerHTML = "";
 
     if (milestones.length === 0) {
-      container.innerHTML = `<div style="color: #fff; text-align: center;">No milestones found. Use the admin manager below to add some!</div>`;
+      container.innerHTML = `<div class="ncs-about__status">No milestones found. Use the admin manager below to add some!</div>`;
       return;
     }
 
@@ -25,10 +25,10 @@ async function loadMilestones() {
 
       const mediaHTML = m.image_url 
         ? `<div style="flex: 1 !important;">
-             <img src="${m.image_url}" alt="${m.title}" style="width: 100% !important; height: auto !important; border-radius: 12px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important; object-fit: cover;">
+             <img src="${m.image_url}" alt="${m.title}" class="ncs-milestone-row__img">
            </div>` 
-        : `<div style="flex: 1 !important; background-color: #5b4241; border: 2px dashed #7c6161; border-radius: 12px; padding: 3rem 2rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; min-height: 200px;">
-             <span style="color: #f7eedf; font-size: 1.5rem; font-weight: bold;">${m.title}</span>
+        : `<div class="ncs-milestone-row__col ncs-milestone-row__placeholder">
+             <span>${m.title}</span>
            </div>`;
 
       const block = document.createElement('div');
@@ -36,8 +36,8 @@ async function loadMilestones() {
       block.innerHTML = `
         ${mediaHTML}
         <div style="flex: 1 !important;">
-          <h3 style="font-size: 1.85rem !important; color: #ffffff !important; margin-top: 0 !important; margin-bottom: 1rem !important;">${m.year} — ${m.title}</h3>
-          <p style="font-size: 1.35rem !important; line-height: 1.7 !important; color: #ffffff !important; margin: 0 !important;">${m.description}</p>
+          <h3 class="ncs-milestone-row__title">${m.year} — ${m.title}</h3>
+          <p class="ncs-milestone-row__desc">${m.description}</p>
         </div>
       `;
       container.appendChild(block);
@@ -47,11 +47,11 @@ async function loadMilestones() {
         item.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: #5b4241; padding: 1rem; border-radius: 8px;";
         item.innerHTML = `
           <div>
-            <strong style="color: #f7eedf;">${m.year}:</strong> <span style="color: #fff;">${m.title}</span>
+            <strong>${m.year}:</strong> <span>${m.title}</span>
           </div>
           <div style="display: flex; gap: 0.5rem;">
-            <button type="button" onclick="editMilestone(${m.id}, '${encodeURIComponent(m.year)}', '${encodeURIComponent(m.title)}', '${encodeURIComponent(m.description)}', '${encodeURIComponent(m.image_url || '')}')" style="background: #604140; color: #fff; border: 1px solid #fff; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer;">Edit</button>
-            <button type="button" onclick="deleteMilestone(${m.id})" style="background: #991b1b; color: #fff; border: none; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer;">Delete</button>
+            <button type="button" onclick="editMilestone(${m.id}, '${encodeURIComponent(m.year)}', '${encodeURIComponent(m.title)}', '${encodeURIComponent(m.description)}', '${encodeURIComponent(m.image_url || '')}')" class="ncs-btn-mini">Edit</button>
+            <button type="button" onclick="deleteMilestone(${m.id})" class="ncs-btn-mini ncs-btn-mini--danger">Delete</button>
           </div>
         `;
         adminList.appendChild(item);
@@ -59,7 +59,7 @@ async function loadMilestones() {
     });
   } catch (err) {
     console.error("Error loading milestones:", err);
-    container.innerHTML = `<div style="color: #fca5a5; text-align: center;">Error loading milestones from server.</div>`;
+    container.innerHTML = `<div class="ncs-about__status ncs-about__status--error">Error loading milestones from server.</div>`;
   }
 }
 

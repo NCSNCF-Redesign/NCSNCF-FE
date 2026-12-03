@@ -1,19 +1,19 @@
 /* ---------- User theme: plain color (no gradients) ---------- */
 
 :root {
-  --pref-bg-color: #0b1220;
-  --pref-text-color: #e6eef8;
+  --pref-bg-color: #6e5555;
+  --pref-text-color: #ffffff;
   --pref-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-  --pref-font-size: 14px;
-  --pref-accent-color: #5392f7;
+  --pref-font-size: 16px;
+  --pref-accent-color: #f4e6ce;
   --pref-success-color: #22c55e;
-  --text-muted: #a0a0a0;
+  --text-muted: #e8ded4;
 
-  /* Derived UI variables */
-  --panel: var(--pref-bg-color);
-  --panel-mid: rgba(0,0,0,0.12);
-  --ui-bg: rgba(0,0,0,0.06);
-  --ui-border: rgba(255,255,255,0.06);
+  /* Derived UI variables (NCSNCF Cozy Defaults) */
+  --panel: #604140;
+  --panel-mid: #5a3d3c;
+  --ui-bg: rgba(0,0,0,0.14);
+  --ui-border: rgba(247,238,223,0.24);
   --emoji-bg: rgba(255,255,255,0.9);
   --glass-tint: color-mix(in srgb, var(--panel) 68%, transparent);
   --navbar-surface: color-mix(in srgb, var(--panel) 96%, var(--pref-text-color) 4%);
@@ -268,5 +268,58 @@
       fill: var(--pref-accent-color) !important;
       stroke: var(--pref-accent-color) !important;
     }
+  }
+}
+
+/* NCSNCF Global Site Elements Connected to OCS Theme Variables */
+.site-header,
+.site-footer,
+.ncsncf__header,
+.ncsncf__footer,
+.ncsncf-footer {
+  background-color: var(--panel) !important;
+  color: var(--pref-text-color) !important;
+  border-color: var(--ui-border) !important;
+}
+
+.site-header a,
+.site-header a:visited,
+.site-header .page-link,
+.site-header .site-title,
+.ncsncf-footer a,
+.ncsncf__footer a {
+  color: var(--pref-text-color) !important;
+}
+
+.site-header a:hover,
+.site-header .page-link:hover,
+.ncsncf-footer a:hover,
+.ncsncf__footer a:hover {
+  color: var(--pref-accent-color) !important;
+}
+
+.user-theme-active {
+  .ocs__card,
+  .ocs__grid-cell,
+  .ocs_card,
+  .ocs_grid-cell {
+    background-color: var(--panel) !important;
+    color: var(--pref-text-color) !important;
+    border-color: var(--ui-border) !important;
+  }
+
+  .ocs__btn--primary,
+  .pillar-btn,
+  .ocs_btn--primary {
+    background-color: var(--pref-accent-color) !important;
+    color: var(--pref-bg-color) !important;
+    border-color: var(--pref-accent-color) !important;
+  }
+
+  .ocs__btn--outline,
+  .ocs_btn--outline {
+    background-color: transparent !important;
+    color: var(--pref-text-color) !important;
+    border-color: var(--pref-text-color) !important;
   }
 }

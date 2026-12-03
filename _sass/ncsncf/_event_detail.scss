@@ -2,15 +2,15 @@
 // Strict Open Coding Society (OCS) SASS Grammar & Design Tokens
 
 .ncs-event-detail {
-  $event-bg: #6e5555;
-  $event-panel-bg: #604140;
-  $event-card-bg: #5a3d3c;
-  $event-ink-bright: #ffffff;
-  $event-ink-cream: #f7eedf;
-  $event-ink-muted: #e8ded4;
-  $event-accent: #fde047;
-  $event-border: rgba(247, 238, 223, 0.22);
-  $event-border-strong: rgba(247, 238, 223, 0.42);
+  $event-bg: var(--pref-bg-color, #6e5555);
+  $event-panel-bg: var(--panel, #604140);
+  $event-card-bg: var(--panel-mid, #5a3d3c);
+  $event-ink-bright: var(--pref-text-color, #ffffff);
+  $event-ink-cream: var(--pref-accent-color, #f7eedf);
+  $event-ink-muted: var(--text-muted, #e8ded4);
+  $event-accent: var(--pref-accent-color, #fde047);
+  $event-border: var(--ui-border, rgba(247, 238, 223, 0.22));
+  $event-border-strong: var(--field-border, rgba(247, 238, 223, 0.42));
 
   width: 100%;
   max-width: 1120px;

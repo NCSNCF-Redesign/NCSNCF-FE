@@ -44,23 +44,27 @@
 @import "ncsncf/media";
 @import "ncsncf/event_detail";
 @import "ncsncf/accessibility";
+@import "ncsncf/home";
+@import "ncsncf/rsvp_management";
 
 .site-header {
+  background-color: var(--panel, #604140);
+  color: var(--pref-text-color, #ffffff);
+
   a,
   a:visited,
   .site-nav .page-link {
-    color: #ffffff !important;
+    color: var(--pref-text-color, #ffffff);
   }
 
   a:hover,
   .site-nav .page-link:hover {
-    color: #ffffff !important; // subtle white on hover 
+    color: var(--pref-accent-color, #f4e6ce);
   }
 
-  // Ensures the Settings gear icon also turns white if it's an SVG
   svg {
-    fill: #ffffff;
-    stroke: #ffffff;
+    fill: currentColor;
+    stroke: currentColor;
   }
 }
 
