@@ -4099,20 +4099,21 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 .ncs-auth__wrapper h1 {
   display: block !important;
-  margin: 0 0 1.75rem 0;
+  margin: 0 0 1.5rem 0;
   color: var(--pref-text-color, #ffffff) !important;
   text-shadow: none !important;
   filter: none !important;
   font-size: 2.45rem;
   font-weight: 700;
   line-height: 1.2;
-  text-align: center;
+  text-align: left !important;
 }
 .ncs-auth__form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
   width: 100%;
+  margin: 0;
 }
 .ncs-auth__group {
   display: flex;
@@ -4121,40 +4122,69 @@ body.ncsncf[data-reduce-motion=true] *::after {
   margin: 0;
   width: 100%;
 }
-.ncs-auth__group input {
-  width: 100%;
-  padding: 16px 18px;
-  margin: 0;
+.ncs-auth__group input,
+.ncs-auth__group input[type=text],
+.ncs-auth__group input[type=email],
+.ncs-auth__group input[type=password] {
+  width: 100% !important;
+  height: 3.4rem !important;
+  padding: 0 1.15rem !important;
+  margin: 0 !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   filter: none !important;
-  border-radius: 10px;
-  font-family: inherit;
-  box-sizing: border-box;
-  font-size: 1.08rem;
-  line-height: 1.4;
+  border-radius: 10px !important;
+  font-family: inherit !important;
+  box-sizing: border-box !important;
+  font-size: 1.08rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
   color: var(--pref-text-color, #ffffff) !important;
   background-color: var(--panel, #5b4241) !important;
   transition: background-color 0.2s ease;
 }
-.ncs-auth__group input::placeholder {
+.ncs-auth__group input::placeholder,
+.ncs-auth__group input[type=text]::placeholder,
+.ncs-auth__group input[type=email]::placeholder,
+.ncs-auth__group input[type=password]::placeholder {
+  font-size: 1.08rem !important;
   color: var(--text-muted, #e8dfdf) !important;
+  opacity: 1 !important;
 }
-.ncs-auth__group input:hover, .ncs-auth__group input:focus, .ncs-auth__group input:focus-visible {
+.ncs-auth__group input:hover, .ncs-auth__group input:focus, .ncs-auth__group input:focus-visible,
+.ncs-auth__group input[type=text]:hover,
+.ncs-auth__group input[type=text]:focus,
+.ncs-auth__group input[type=text]:focus-visible,
+.ncs-auth__group input[type=email]:hover,
+.ncs-auth__group input[type=email]:focus,
+.ncs-auth__group input[type=email]:focus-visible,
+.ncs-auth__group input[type=password]:hover,
+.ncs-auth__group input[type=password]:focus,
+.ncs-auth__group input[type=password]:focus-visible {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   filter: none !important;
 }
-.ncs-auth__group input:-webkit-autofill, .ncs-auth__group input:-webkit-autofill:hover, .ncs-auth__group input:-webkit-autofill:focus {
+.ncs-auth__group input:-webkit-autofill, .ncs-auth__group input:-webkit-autofill:hover, .ncs-auth__group input:-webkit-autofill:focus,
+.ncs-auth__group input[type=text]:-webkit-autofill,
+.ncs-auth__group input[type=text]:-webkit-autofill:hover,
+.ncs-auth__group input[type=text]:-webkit-autofill:focus,
+.ncs-auth__group input[type=email]:-webkit-autofill,
+.ncs-auth__group input[type=email]:-webkit-autofill:hover,
+.ncs-auth__group input[type=email]:-webkit-autofill:focus,
+.ncs-auth__group input[type=password]:-webkit-autofill,
+.ncs-auth__group input[type=password]:-webkit-autofill:hover,
+.ncs-auth__group input[type=password]:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 30px var(--panel, #5b4241) inset !important;
   -webkit-text-fill-color: var(--pref-text-color, #ffffff) !important;
   filter: none !important;
 }
 .ncs-auth__submit-btn {
   width: 100%;
-  padding: 15px 18px;
+  height: 3.4rem;
+  padding: 0 1.15rem;
   background-color: var(--pref-accent-color, #ffffff) !important;
   color: var(--pref-bg-color, #6b5857) !important;
   border: none !important;
@@ -4163,10 +4193,10 @@ body.ncsncf[data-reduce-motion=true] *::after {
   filter: none !important;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 700;
   transition: opacity 0.2s ease, transform 0.2s ease;
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
 }
 .ncs-auth__submit-btn:hover {
   background-color: var(--pref-accent-color, #e6e6e6) !important;
@@ -4179,11 +4209,13 @@ body.ncsncf[data-reduce-motion=true] *::after {
   transform: none;
 }
 .ncs-auth__message {
-  margin-top: 0.5rem;
+  margin: 0.4rem 0 0 0;
   font-size: 0.98rem;
-  min-height: 1.25rem;
   word-break: break-word;
   text-align: center;
+}
+.ncs-auth__message:empty {
+  display: none !important;
 }
 .ncs-auth__message--error {
   color: #ffb4ab !important;
@@ -4195,7 +4227,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
   color: var(--pref-accent-color, #e8dfdf) !important;
 }
 .ncs-auth__toggle {
-  margin-top: 1.5rem;
+  margin: 0.65rem 0 0 0 !important;
   text-align: center;
   font-size: 1.05rem;
   color: var(--pref-text-color, #ffffff) !important;

@@ -63,22 +63,23 @@
 
     h1 {
       display: block !important;
-      margin: 0 0 1.75rem 0;
+      margin: 0 0 1.5rem 0;
       color: $auth-ink-bright !important;
       text-shadow: none !important;
       filter: none !important;
       font-size: 2.45rem;
       font-weight: 700;
       line-height: 1.2;
-      text-align: center;
+      text-align: left !important;
     }
   }
 
   &__form {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.15rem;
     width: 100%;
+    margin: 0;
   }
 
   &__group {
@@ -88,25 +89,32 @@
     margin: 0;
     width: 100%;
 
-    input {
-      width: 100%;
-      padding: 16px 18px;
-      margin: 0;
+    input,
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100% !important;
+      height: 3.4rem !important;
+      padding: 0 1.15rem !important;
+      margin: 0 !important;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
       filter: none !important;
-      border-radius: 10px;
-      font-family: inherit;
-      box-sizing: border-box;
-      font-size: 1.08rem;
-      line-height: 1.4;
+      border-radius: 10px !important;
+      font-family: inherit !important;
+      box-sizing: border-box !important;
+      font-size: 1.08rem !important;
+      font-weight: 400 !important;
+      line-height: 1.4 !important;
       color: $auth-ink-bright !important;
       background-color: $auth-input-bg !important;
       transition: background-color 0.2s ease;
 
       &::placeholder {
+        font-size: 1.08rem !important;
         color: var(--text-muted, #e8dfdf) !important;
+        opacity: 1 !important;
       }
 
       &:hover,
@@ -130,7 +138,8 @@
 
   &__submit-btn {
     width: 100%;
-    padding: 15px 18px;
+    height: 3.4rem;
+    padding: 0 1.15rem;
     background-color: $auth-btn-bg !important;
     color: $auth-btn-ink !important;
     border: none !important;
@@ -139,10 +148,10 @@
     filter: none !important;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 1.12rem;
+    font-size: 1.1rem;
     font-weight: 700;
     transition: opacity 0.2s ease, transform 0.2s ease;
-    margin-top: 0.35rem;
+    margin-top: 0.2rem;
 
     &:hover {
       background-color: $auth-btn-hover !important;
@@ -158,11 +167,14 @@
   }
 
   &__message {
-    margin-top: 0.5rem;
+    margin: 0.4rem 0 0 0;
     font-size: 0.98rem;
-    min-height: 1.25rem;
     word-break: break-word;
     text-align: center;
+
+    &:empty {
+      display: none !important;
+    }
 
     &--error {
       color: #ffb4ab !important;
@@ -178,7 +190,7 @@
   }
 
   &__toggle {
-    margin-top: 1.5rem;
+    margin: 0.65rem 0 0 0 !important;
     text-align: center;
     font-size: 1.05rem;
     color: $auth-ink-bright !important;

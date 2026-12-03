@@ -1,6 +1,13 @@
 // Auth split-screen styles (connected strictly to OCS theme variables)
 
 // Make login/signup pages edge-to-edge directly beneath the header
+body:has(.split-screen-container) {
+  .site-footer,
+  #masterFooter {
+    display: none !important;
+  }
+}
+
 .page-content:has(.split-screen-container) {
   padding: 0 !important;
   margin: 0 !important;
@@ -84,11 +91,11 @@
 
   h1 {
     display: block !important;
-    margin: 0 0 1.75rem 0;
+    margin: 0 0 1.5rem 0;
     font-size: 2.45rem;
     font-weight: 700;
     line-height: 1.2;
-    text-align: center;
+    text-align: left !important;
     color: var(--pref-text-color, #ffffff) !important;
     text-shadow: none !important;
     filter: none !important;
@@ -99,24 +106,32 @@
     width: 100%;
   }
 
-  input {
-    width: 100%;
-    padding: 16px 18px;
-    margin: 0;
+  input,
+  .form-group input,
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="password"] {
+    width: 100% !important;
+    height: 3.4rem !important;
+    padding: 0 1.15rem !important;
+    margin: 0 !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
     filter: none !important;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 1.08rem;
-    line-height: 1.4;
-    box-sizing: border-box;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 1.08rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
     color: var(--pref-text-color, #ffffff) !important;
     background-color: var(--panel, #5b4241) !important;
 
     &::placeholder {
+      font-size: 1.08rem !important;
       color: var(--text-muted, rgba(255, 255, 255, 0.78)) !important;
+      opacity: 1 !important;
     }
 
     &:hover,
@@ -140,7 +155,8 @@
 
 .submit-button {
   width: 100%;
-  padding: 15px 18px;
+  height: 3.4rem;
+  padding: 0 1.15rem;
   background-color: var(--pref-accent-color, #ffffff) !important;
   color: var(--pref-bg-color, #6b5857) !important;
   border: none !important;
@@ -149,7 +165,7 @@
   filter: none !important;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 700;
   transition: opacity 0.2s ease, transform 0.2s ease;
 
@@ -159,7 +175,7 @@
 }
 
 .auth-toggle {
-  margin-top: 1.5rem;
+  margin: 0.65rem 0 0 0 !important;
   text-align: center;
   font-size: 1.05rem;
   color: var(--pref-text-color, #ffffff) !important;

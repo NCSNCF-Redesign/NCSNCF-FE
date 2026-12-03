@@ -36778,6 +36778,11 @@ button.ocs__hub-card {
   cursor: pointer;
 }
 
+body:has(.split-screen-container) .site-footer,
+body:has(.split-screen-container) #masterFooter {
+  display: none !important;
+}
+
 .page-content:has(.split-screen-container) {
   padding: 0 !important;
   margin: 0 !important;
@@ -36858,11 +36863,11 @@ button.ocs__hub-card {
 }
 .form-wrapper h1 {
   display: block !important;
-  margin: 0 0 1.75rem 0;
+  margin: 0 0 1.5rem 0;
   font-size: 2.45rem;
   font-weight: 700;
   line-height: 1.2;
-  text-align: center;
+  text-align: left !important;
   color: var(--pref-text-color, #ffffff) !important;
   text-shadow: none !important;
   filter: none !important;
@@ -36871,32 +36876,68 @@ button.ocs__hub-card {
   margin-bottom: 0;
   width: 100%;
 }
-.form-wrapper input {
-  width: 100%;
-  padding: 16px 18px;
-  margin: 0;
+.form-wrapper input,
+.form-wrapper .form-group input,
+.form-wrapper .form-group input[type=text],
+.form-wrapper .form-group input[type=email],
+.form-wrapper .form-group input[type=password] {
+  width: 100% !important;
+  height: 3.4rem !important;
+  padding: 0 1.15rem !important;
+  margin: 0 !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   filter: none !important;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 1.08rem;
-  line-height: 1.4;
-  box-sizing: border-box;
+  border-radius: 10px !important;
+  font-family: inherit !important;
+  font-size: 1.08rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
   color: var(--pref-text-color, #ffffff) !important;
   background-color: var(--panel, #5b4241) !important;
 }
-.form-wrapper input::placeholder {
+.form-wrapper input::placeholder,
+.form-wrapper .form-group input::placeholder,
+.form-wrapper .form-group input[type=text]::placeholder,
+.form-wrapper .form-group input[type=email]::placeholder,
+.form-wrapper .form-group input[type=password]::placeholder {
+  font-size: 1.08rem !important;
   color: var(--text-muted, rgba(255, 255, 255, 0.78)) !important;
+  opacity: 1 !important;
 }
-.form-wrapper input:hover, .form-wrapper input:focus, .form-wrapper input:focus-visible {
+.form-wrapper input:hover, .form-wrapper input:focus, .form-wrapper input:focus-visible,
+.form-wrapper .form-group input:hover,
+.form-wrapper .form-group input:focus,
+.form-wrapper .form-group input:focus-visible,
+.form-wrapper .form-group input[type=text]:hover,
+.form-wrapper .form-group input[type=text]:focus,
+.form-wrapper .form-group input[type=text]:focus-visible,
+.form-wrapper .form-group input[type=email]:hover,
+.form-wrapper .form-group input[type=email]:focus,
+.form-wrapper .form-group input[type=email]:focus-visible,
+.form-wrapper .form-group input[type=password]:hover,
+.form-wrapper .form-group input[type=password]:focus,
+.form-wrapper .form-group input[type=password]:focus-visible {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   filter: none !important;
 }
-.form-wrapper input:-webkit-autofill, .form-wrapper input:-webkit-autofill:hover, .form-wrapper input:-webkit-autofill:focus {
+.form-wrapper input:-webkit-autofill, .form-wrapper input:-webkit-autofill:hover, .form-wrapper input:-webkit-autofill:focus,
+.form-wrapper .form-group input:-webkit-autofill,
+.form-wrapper .form-group input:-webkit-autofill:hover,
+.form-wrapper .form-group input:-webkit-autofill:focus,
+.form-wrapper .form-group input[type=text]:-webkit-autofill,
+.form-wrapper .form-group input[type=text]:-webkit-autofill:hover,
+.form-wrapper .form-group input[type=text]:-webkit-autofill:focus,
+.form-wrapper .form-group input[type=email]:-webkit-autofill,
+.form-wrapper .form-group input[type=email]:-webkit-autofill:hover,
+.form-wrapper .form-group input[type=email]:-webkit-autofill:focus,
+.form-wrapper .form-group input[type=password]:-webkit-autofill,
+.form-wrapper .form-group input[type=password]:-webkit-autofill:hover,
+.form-wrapper .form-group input[type=password]:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 30px var(--panel, #5b4241) inset !important;
   -webkit-text-fill-color: var(--pref-text-color, #ffffff) !important;
   filter: none !important;
@@ -36904,7 +36945,8 @@ button.ocs__hub-card {
 
 .submit-button {
   width: 100%;
-  padding: 15px 18px;
+  height: 3.4rem;
+  padding: 0 1.15rem;
   background-color: var(--pref-accent-color, #ffffff) !important;
   color: var(--pref-bg-color, #6b5857) !important;
   border: none !important;
@@ -36913,7 +36955,7 @@ button.ocs__hub-card {
   filter: none !important;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 700;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -36922,7 +36964,7 @@ button.ocs__hub-card {
 }
 
 .auth-toggle {
-  margin-top: 1.5rem;
+  margin: 0.65rem 0 0 0 !important;
   text-align: center;
   font-size: 1.05rem;
   color: var(--pref-text-color, #ffffff) !important;
@@ -38784,20 +38826,21 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
 }
 .ncs-auth__wrapper h1 {
   display: block !important;
-  margin: 0 0 1.75rem 0;
+  margin: 0 0 1.5rem 0;
   color: var(--pref-text-color, #ffffff) !important;
   text-shadow: none !important;
   filter: none !important;
   font-size: 2.45rem;
   font-weight: 700;
   line-height: 1.2;
-  text-align: center;
+  text-align: left !important;
 }
 .ncs-auth__form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
   width: 100%;
+  margin: 0;
 }
 .ncs-auth__group {
   display: flex;
@@ -38806,40 +38849,69 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
   margin: 0;
   width: 100%;
 }
-.ncs-auth__group input {
-  width: 100%;
-  padding: 16px 18px;
-  margin: 0;
+.ncs-auth__group input,
+.ncs-auth__group input[type=text],
+.ncs-auth__group input[type=email],
+.ncs-auth__group input[type=password] {
+  width: 100% !important;
+  height: 3.4rem !important;
+  padding: 0 1.15rem !important;
+  margin: 0 !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   filter: none !important;
-  border-radius: 10px;
-  font-family: inherit;
-  box-sizing: border-box;
-  font-size: 1.08rem;
-  line-height: 1.4;
+  border-radius: 10px !important;
+  font-family: inherit !important;
+  box-sizing: border-box !important;
+  font-size: 1.08rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
   color: var(--pref-text-color, #ffffff) !important;
   background-color: var(--panel, #5b4241) !important;
   transition: background-color 0.2s ease;
 }
-.ncs-auth__group input::placeholder {
+.ncs-auth__group input::placeholder,
+.ncs-auth__group input[type=text]::placeholder,
+.ncs-auth__group input[type=email]::placeholder,
+.ncs-auth__group input[type=password]::placeholder {
+  font-size: 1.08rem !important;
   color: var(--text-muted, #e8dfdf) !important;
+  opacity: 1 !important;
 }
-.ncs-auth__group input:hover, .ncs-auth__group input:focus, .ncs-auth__group input:focus-visible {
+.ncs-auth__group input:hover, .ncs-auth__group input:focus, .ncs-auth__group input:focus-visible,
+.ncs-auth__group input[type=text]:hover,
+.ncs-auth__group input[type=text]:focus,
+.ncs-auth__group input[type=text]:focus-visible,
+.ncs-auth__group input[type=email]:hover,
+.ncs-auth__group input[type=email]:focus,
+.ncs-auth__group input[type=email]:focus-visible,
+.ncs-auth__group input[type=password]:hover,
+.ncs-auth__group input[type=password]:focus,
+.ncs-auth__group input[type=password]:focus-visible {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   filter: none !important;
 }
-.ncs-auth__group input:-webkit-autofill, .ncs-auth__group input:-webkit-autofill:hover, .ncs-auth__group input:-webkit-autofill:focus {
+.ncs-auth__group input:-webkit-autofill, .ncs-auth__group input:-webkit-autofill:hover, .ncs-auth__group input:-webkit-autofill:focus,
+.ncs-auth__group input[type=text]:-webkit-autofill,
+.ncs-auth__group input[type=text]:-webkit-autofill:hover,
+.ncs-auth__group input[type=text]:-webkit-autofill:focus,
+.ncs-auth__group input[type=email]:-webkit-autofill,
+.ncs-auth__group input[type=email]:-webkit-autofill:hover,
+.ncs-auth__group input[type=email]:-webkit-autofill:focus,
+.ncs-auth__group input[type=password]:-webkit-autofill,
+.ncs-auth__group input[type=password]:-webkit-autofill:hover,
+.ncs-auth__group input[type=password]:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 30px var(--panel, #5b4241) inset !important;
   -webkit-text-fill-color: var(--pref-text-color, #ffffff) !important;
   filter: none !important;
 }
 .ncs-auth__submit-btn {
   width: 100%;
-  padding: 15px 18px;
+  height: 3.4rem;
+  padding: 0 1.15rem;
   background-color: var(--pref-accent-color, #ffffff) !important;
   color: var(--pref-bg-color, #6b5857) !important;
   border: none !important;
@@ -38848,10 +38920,10 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
   filter: none !important;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 700;
   transition: opacity 0.2s ease, transform 0.2s ease;
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
 }
 .ncs-auth__submit-btn:hover {
   background-color: var(--pref-accent-color, #e6e6e6) !important;
@@ -38864,11 +38936,13 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
   transform: none;
 }
 .ncs-auth__message {
-  margin-top: 0.5rem;
+  margin: 0.4rem 0 0 0;
   font-size: 0.98rem;
-  min-height: 1.25rem;
   word-break: break-word;
   text-align: center;
+}
+.ncs-auth__message:empty {
+  display: none !important;
 }
 .ncs-auth__message--error {
   color: #ffb4ab !important;
@@ -38880,7 +38954,7 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
   color: var(--pref-accent-color, #e8dfdf) !important;
 }
 .ncs-auth__toggle {
-  margin-top: 1.5rem;
+  margin: 0.65rem 0 0 0 !important;
   text-align: center;
   font-size: 1.05rem;
   color: var(--pref-text-color, #ffffff) !important;
