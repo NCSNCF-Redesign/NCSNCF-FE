@@ -5364,6 +5364,15 @@ body.ncsncf[data-reduce-motion=true] *::after {
   text-align: center;
 }
 
+.ncs-event-detail__category {
+  color: #111827 !important;
+}
+
+#event-past-badge.ncs-event-detail__category {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
 .ncsncf-hero {
   width: 100vw;
   position: relative;
@@ -5788,6 +5797,20 @@ body.cms-editing-active img[data-cms-img]:hover {
 
 #inline-save-btn, #inline-cancel-btn {
   display: none;
+}
+
+html.user-theme-active .ncsncf-hero h2, html.user-theme-active .ncsncf-hero p, html.user-theme-active .ncsncf-hero .hero-org-name, html.user-theme-active .ncsncf-hero .ocs_description,
+.ncsncf-hero h2,
+.ncsncf-hero p,
+.ncsncf-hero .hero-org-name,
+.ncsncf-hero .ocs_description {
+  color: #ffffff !important;
+}
+html.user-theme-active .ncsncf-hero a.ocs_btn--outline,
+.ncsncf-hero a.ocs_btn--outline {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
 }
 
 #rsvp-app {

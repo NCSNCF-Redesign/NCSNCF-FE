@@ -1,46 +1,104 @@
-/* Remove default margins and let the container fill the whole browser window */
+// Auth split-screen styles (connected strictly to OCS theme variables)
 .split-screen-container {
   display: flex;
-  min-height: 100vh; 
+  min-height: 100vh;
   width: 100%;
 }
 
-/* Left Side: 50% width, covers the background */
 .showcase-side {
-  flex: 1; 
-  background-color: #ffd1dc; /* Soft placeholder tone */
+  flex: 1;
+  background-color: var(--pref-bg-color, #6e5555);
   background-size: cover;
   background-position: center;
+  overflow: hidden;
+  border-radius: 0 !important;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 0 !important;
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 }
 
-/* Right Side: 50% width, centers the form */
 .form-side {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
+  background-color: var(--panel, #6a5656);
+  color: var(--pref-text-color, #ffffff);
+  padding: 2rem 1.5rem;
 }
 
-/* The actual box holding the inputs */
 .form-wrapper {
   width: 100%;
   max-width: 400px;
   padding: 40px;
+  color: var(--pref-text-color, #ffffff);
+
+  h1 {
+    display: block !important;
+    margin-bottom: 20px;
+    color: var(--pref-accent-color, #ffffff) !important;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--field-border, rgba(255, 255, 255, 0.25)) !important;
+    outline: none;
+    border-radius: 8px;
+    font-family: inherit;
+    box-sizing: border-box;
+    color: var(--pref-text-color, #ffffff) !important;
+    background-color: var(--panel-mid, #653f3e) !important;
+
+    &::placeholder {
+      color: var(--text-muted, rgba(255, 255, 255, 0.72)) !important;
+    }
+
+    &:focus {
+      border-color: var(--pref-accent-color, #ffffff) !important;
+      outline: 2px solid var(--pref-accent-color, #ffffff);
+      outline-offset: 2px;
+    }
+  }
 }
 
-/* Style the inputs to look modern */
-.form-wrapper input {
+.submit-button {
   width: 100%;
   padding: 12px;
-  margin-bottom: 20px;
-  border: 1px solid #e0e0e0;
+  background-color: var(--pref-accent-color, #ffffff) !important;
+  color: var(--pref-bg-color, #5b4241) !important;
+  border: 2px solid var(--pref-accent-color, #ffffff) !important;
   border-radius: 8px;
-  font-family: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
 }
 
 .auth-toggle {
   margin-top: 20px;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--pref-text-color, #ffffff) !important;
+
+  a {
+    color: var(--pref-accent-color, #ffffff) !important;
+    font-weight: 700;
+    text-decoration: underline;
+  }
 }

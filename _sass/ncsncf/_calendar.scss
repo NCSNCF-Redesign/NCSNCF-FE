@@ -285,6 +285,17 @@
       font-weight: 700 !important;
     }
 
+
+    .fc-button,
+    .fc-button .fc-icon {
+      color: var(--ncs-btn-text) !important;
+    }
+
+    .fc-button-active,
+    .fc-button-active .fc-icon {
+      color: var(--ncs-active-text) !important;
+    }
+
     /* Month Grid */
     .fc-scrollgrid,
     .fc-scrollgrid table {

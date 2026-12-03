@@ -452,3 +452,16 @@ body.cms-editing-active img[data-cms-img] {
 #inline-save-btn, #inline-cancel-btn {
   display: none;
 }
+
+html.user-theme-active .ncsncf-hero,
+.ncsncf-hero {
+  h2, p, .hero-org-name, .ocs_description {
+    color: #ffffff !important;
+  }
+
+  a.ocs_btn--outline {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+  }
+}

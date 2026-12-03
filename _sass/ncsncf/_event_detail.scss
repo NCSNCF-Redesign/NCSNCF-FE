@@ -273,3 +273,12 @@
     }
   }
 }
+
+.ncs-event-detail__category {
+  color: #111827 !important;
+}
+
+#event-past-badge.ncs-event-detail__category {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}

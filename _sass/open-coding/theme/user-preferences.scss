@@ -271,6 +271,23 @@
   }
 }
 
+
+  .ocs__btn.accent,
+  .ocs__btn.accent.fill,
+  #save-preferences,
+  #save-theme-btn,
+  .ocs__tabs--cards .ocs__tabs-btn.active {
+    background-color: var(--pref-accent-color) !important;
+    color: var(--pref-bg-color) !important;
+    border-color: var(--pref-accent-color) !important;
+  }
+
+  .submit-button {
+    background-color: var(--pref-accent-color) !important;
+    color: var(--pref-bg-color) !important;
+    border-color: var(--pref-accent-color) !important;
+  }
+
 /* NCSNCF Global Site Elements Connected to OCS Theme Variables */
 .site-header,
 .site-footer,

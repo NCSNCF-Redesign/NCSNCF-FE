@@ -19849,6 +19849,22 @@ body {
   stroke: var(--pref-accent-color) !important;
 }
 
+.ocs__btn.accent, .accent.iridescent,
+.ocs__btn.accent.fill,
+#save-preferences,
+#save-theme-btn,
+.ocs__tabs--cards .ocs__tabs-btn.active {
+  background-color: var(--pref-accent-color) !important;
+  color: var(--pref-bg-color) !important;
+  border-color: var(--pref-accent-color) !important;
+}
+
+.submit-button {
+  background-color: var(--pref-accent-color) !important;
+  color: var(--pref-bg-color) !important;
+  border-color: var(--pref-accent-color) !important;
+}
+
 /* NCSNCF Global Site Elements Connected to OCS Theme Variables */
 .site-header,
 .site-footer,
@@ -38150,51 +38166,102 @@ button.ocs__hub-card {
   cursor: pointer;
 }
 
-/* Remove default margins and let the container fill the whole browser window */
 .split-screen-container {
   display: flex;
   min-height: 100vh;
   width: 100%;
 }
 
-/* Left Side: 50% width, covers the background */
 .showcase-side {
   flex: 1;
-  background-color: #ffd1dc; /* Soft placeholder tone */
+  background-color: var(--pref-bg-color, #6e5555);
   background-size: cover;
   background-position: center;
+  overflow: hidden;
+  border-radius: 0 !important;
+}
+.showcase-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0 !important;
+}
+@media (max-width: 768px) {
+  .showcase-side {
+    display: none;
+  }
 }
 
-/* Right Side: 50% width, centers the form */
 .form-side {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
+  background-color: var(--panel, #6a5656);
+  color: var(--pref-text-color, #ffffff);
+  padding: 2rem 1.5rem;
 }
 
-/* The actual box holding the inputs */
 .form-wrapper {
   width: 100%;
   max-width: 400px;
   padding: 40px;
+  color: var(--pref-text-color, #ffffff);
 }
-
-/* Style the inputs to look modern */
+.form-wrapper h1 {
+  display: block !important;
+  margin-bottom: 20px;
+  color: var(--pref-accent-color, #ffffff) !important;
+}
 .form-wrapper input {
   width: 100%;
   padding: 12px;
   margin-bottom: 20px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--field-border, rgba(255, 255, 255, 0.25)) !important;
+  outline: none;
   border-radius: 8px;
   font-family: inherit;
+  box-sizing: border-box;
+  color: var(--pref-text-color, #ffffff) !important;
+  background-color: var(--panel-mid, #653f3e) !important;
+}
+.form-wrapper input::placeholder {
+  color: var(--text-muted, rgba(255, 255, 255, 0.72)) !important;
+}
+.form-wrapper input:focus {
+  border-color: var(--pref-accent-color, #ffffff) !important;
+  outline: 2px solid var(--pref-accent-color, #ffffff);
+  outline-offset: 2px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--pref-accent-color, #ffffff) !important;
+  color: var(--pref-bg-color, #5b4241) !important;
+  border: 2px solid var(--pref-accent-color, #ffffff) !important;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.submit-button:hover {
+  opacity: 0.9;
 }
 
 .auth-toggle {
   margin-top: 20px;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--pref-text-color, #ffffff) !important;
+}
+.auth-toggle a {
+  color: var(--pref-accent-color, #ffffff) !important;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 /* Hide the layout's auto-generated header block, preserving the masthead navigation */
@@ -38762,6 +38829,14 @@ button.ocs__hub-card {
   color: var(--ncs-active-text) !important;
   border: 2px solid var(--ncs-text-light) !important;
   font-weight: 700 !important;
+}
+.ncs-calendar #calendar .fc-button,
+.ncs-calendar #calendar .fc-button .fc-icon {
+  color: var(--ncs-btn-text) !important;
+}
+.ncs-calendar #calendar .fc-button-active,
+.ncs-calendar #calendar .fc-button-active .fc-icon {
+  color: var(--ncs-active-text) !important;
 }
 .ncs-calendar #calendar {
   /* Month Grid */
@@ -40502,6 +40577,15 @@ button.ocs__hub-card {
   text-align: center;
 }
 
+.ncs-event-detail__category {
+  color: #111827 !important;
+}
+
+#event-past-badge.ncs-event-detail__category {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
 .ncsncf__accessibility {
   width: min(760px, 94vw);
   max-height: 88vh;
@@ -41199,6 +41283,20 @@ body.cms-editing-active img[data-cms-img]:hover {
 
 #inline-save-btn, #inline-cancel-btn {
   display: none;
+}
+
+html.user-theme-active .ncsncf-hero h2, html.user-theme-active .ncsncf-hero p, html.user-theme-active .ncsncf-hero .hero-org-name, html.user-theme-active .ncsncf-hero .ocs_description,
+.ncsncf-hero h2,
+.ncsncf-hero p,
+.ncsncf-hero .hero-org-name,
+.ncsncf-hero .ocs_description {
+  color: #ffffff !important;
+}
+html.user-theme-active .ncsncf-hero a.ocs_btn--outline,
+.ncsncf-hero a.ocs_btn--outline {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
 }
 
 #rsvp-app {
