@@ -6,7 +6,7 @@ show_reading_time: false
 ---
 
 <!-- Hero Section with Header Image and Slogan -->
-<div class="ncsncf-hero">
+<div class="ncsncf-hero" data-cms-bg="hero_banner_img">
   <div class="ncsncf-hero__inner">
     <div class="ncsncf-hero__title-row">
       <h2 data-cms-key="org_subtitle" class="hero-org-name">
@@ -122,6 +122,9 @@ show_reading_time: false
   <button type="button" id="inline-edit-toggle" class="ocs_btn ocs_btn--compact">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     Edit Page
+  </button>
+  <button type="button" id="inline-banner-btn" class="ocs_btn ocs_btn--outline ocs_btn--compact" style="display: none;">
+    Change Banner
   </button>
   <button type="button" id="inline-save-btn" class="ocs_btn ocs_btn--compact" data-hook="save">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
