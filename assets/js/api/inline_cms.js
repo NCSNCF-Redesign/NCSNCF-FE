@@ -95,7 +95,7 @@ export function initInlineCMS(pageKey) {
     }
   }
 
-  // 3. Floating Link Popover (Uses .ocs_card & .ocs_btn)
+  // 3. Floating Link Popover
   function getOrCreateLinkPopover() {
     let pop = document.getElementById('cms-link-popover');
     if (pop) return pop;
@@ -157,7 +157,7 @@ export function initInlineCMS(pageKey) {
     document.getElementById('cms-link-hide-btn').textContent = isHidden ? 'Restore Link' : 'Remove Link';
   }
 
-  // 4. Image Swap Modal + /api/media Gallery Picker (Uses .ocs_card, .ocs_grid, .ocs_btn)
+  // 4. Image Swap Modal + /api/media Gallery Picker
   function getOrCreateImageModal() {
     let modal = document.getElementById('cms-image-modal');
     if (modal) return modal;
@@ -299,12 +299,38 @@ export function initInlineCMS(pageKey) {
     activeBgEl = null;
   }
 
+  // Inline overlay badge attached directly to [data-cms-bg] elements during edit mode
+  function setBgInlineBadge(bgEl, enable) {
+    let badge = bgEl.querySelector('.cms-bg-inline-badge');
+    if (!enable) {
+      if (badge) badge.remove();
+      if (bgEl.dataset.cmsPrevPosition !== undefined) {
+        bgEl.style.position = bgEl.dataset.cmsPrevPosition;
+        delete bgEl.dataset.cmsPrevPosition;
+      }
+      return;
+    }
+
+    if (getComputedStyle(bgEl).position === 'static') {
+      bgEl.dataset.cmsPrevPosition = bgEl.style.position || '';
+      bgEl.style.position = 'relative';
+    }
+
+    if (!badge) {
+      badge = document.createElement('button');
+      badge.type = 'button';
+      badge.className = 'ocs_btn ocs_btn--compact cms-bg-inline-badge';
+      badge.textContent = 'Change Banner';
+      badge.style.cssText = 'position:absolute; top:14px; right:14px; z-index:20; box-shadow:0 4px 12px rgba(0,0,0,0.35);';
+      bgEl.appendChild(badge);
+    }
+  }
+
   // 5. Toggle Inline Edit Mode
   function setInlineEditMode(enable) {
     isEditing = enable;
 
     const toggleBtn = document.getElementById('inline-edit-toggle');
-    const bannerBtn = document.getElementById('inline-banner-btn');
     const saveBtn = document.getElementById('inline-save-btn');
     const cancelBtn = document.getElementById('inline-cancel-btn');
     const statusEl = document.getElementById('inline-edit-status');
@@ -364,17 +390,19 @@ export function initInlineCMS(pageKey) {
       }
     });
 
-    const bgEls = document.querySelectorAll('[data-cms-bg]');
-    bgEls.forEach((el) => {
+    document.querySelectorAll('[data-cms-bg]').forEach((el) => {
       const key = el.getAttribute('data-cms-bg');
       if (enable) {
         originalSnapshot[key] = el.dataset.cmsBgUrl || '';
         el.style.outline = '2px dashed #D7C4B7';
         el.style.outlineOffset = '-4px';
+        el.style.cursor = 'pointer';
       } else {
         el.style.outline = '';
         el.style.outlineOffset = '';
+        el.style.cursor = '';
       }
+      setBgInlineBadge(el, enable);
     });
 
     if (!enable) {
@@ -383,11 +411,10 @@ export function initInlineCMS(pageKey) {
     }
 
     if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-flex';
-    if (bannerBtn) bannerBtn.style.display = (enable && bgEls.length > 0) ? 'inline-flex' : 'none';
     if (saveBtn) saveBtn.style.display = enable ? 'inline-flex' : 'none';
     if (cancelBtn) cancelBtn.style.display = enable ? 'inline-flex' : 'none';
     if (statusEl) {
-      statusEl.textContent = enable ? 'Click text, links, or images to edit' : '';
+      statusEl.textContent = enable ? 'Click banner, text, links, or images to edit' : '';
     }
   }
 
@@ -491,10 +518,6 @@ export function initInlineCMS(pageKey) {
   }
 
   document.getElementById('inline-edit-toggle')?.addEventListener('click', () => setInlineEditMode(true));
-  document.getElementById('inline-banner-btn')?.addEventListener('click', () => {
-    const bgEl = document.querySelector('[data-cms-bg]');
-    if (bgEl) openBgModalFor(bgEl);
-  });
   document.getElementById('inline-save-btn')?.addEventListener('click', saveAllInlineEdits);
   document.getElementById('inline-cancel-btn')?.addEventListener('click', cancelInlineEdits);
 
@@ -514,7 +537,27 @@ export function initInlineCMS(pageKey) {
       e.preventDefault();
       e.stopPropagation();
       openLinkPopoverFor(linkEl);
-    } else if (!e.target.closest('#cms-link-popover')) {
+      return;
+    }
+
+    const bgBadge = e.target.closest('.cms-bg-inline-badge');
+    if (bgBadge) {
+      e.preventDefault();
+      e.stopPropagation();
+      const bgEl = bgBadge.closest('[data-cms-bg]');
+      if (bgEl) openBgModalFor(bgEl);
+      return;
+    }
+
+    const bgEl = e.target.closest('[data-cms-bg]');
+    if (bgEl && !e.target.closest('[data-cms-key], a, button')) {
+      e.preventDefault();
+      e.stopPropagation();
+      openBgModalFor(bgEl);
+      return;
+    }
+
+    if (!e.target.closest('#cms-link-popover')) {
       closeLinkPopover();
     }
   }, true);
