@@ -5,6 +5,18 @@ export function initInlineCMS(pageKey) {
   let originalSnapshot = {};
   let activeLinkEl = null;
   let activeImgEl = null;
+  let activeBgEl = null;
+
+  function applyBgImage(el, url) {
+    if (!el) return;
+    el.dataset.cmsBgUrl = url || '';
+    if (!url) {
+      el.style.backgroundImage = '';
+      return;
+    }
+    const overlay = el.dataset.cmsBgOverlay;
+    el.style.backgroundImage = overlay ? `${overlay}, url("${url}")` : `url("${url}")`;
+  }
 
   // 1. Check Admin Access (strictly gated to Admin/Teacher)
   async function checkAdminAccess() {
@@ -31,7 +43,7 @@ export function initInlineCMS(pageKey) {
     }
   }
 
-  // 2. Load Saved Content (Text, Links, and Images)
+  // 2. Load Saved Content (Text, Links, Images, and Background Banners)
   async function loadPageContent() {
     try {
       const response = await fetch(`${pythonURI}/api/page-content/${pageKey}`, fetchOptions);
@@ -69,12 +81,21 @@ export function initInlineCMS(pageKey) {
           img.setAttribute('src', saved);
         }
       });
+
+      document.querySelectorAll('[data-cms-bg]').forEach((el) => {
+        const key = el.getAttribute('data-cms-bg');
+        const saved = data[key];
+        if (!saved) return;
+
+        const url = typeof saved === 'object' ? saved.src : saved;
+        if (url) applyBgImage(el, url);
+      });
     } catch (err) {
       console.log(`Using default static layout for ${pageKey}.`);
     }
   }
 
-  // 3. Floating Link Popover (Uses .ocs_card & .ocs_btn)
+  // 3. Floating Link Popover
   function getOrCreateLinkPopover() {
     let pop = document.getElementById('cms-link-popover');
     if (pop) return pop;
@@ -136,7 +157,7 @@ export function initInlineCMS(pageKey) {
     document.getElementById('cms-link-hide-btn').textContent = isHidden ? 'Restore Link' : 'Remove Link';
   }
 
-  // 4. Image Swap Modal + /api/media Gallery Picker (Uses .ocs_card, .ocs_grid, .ocs_btn)
+  // 4. Image Swap Modal + /api/media Gallery Picker
   function getOrCreateImageModal() {
     let modal = document.getElementById('cms-image-modal');
     if (modal) return modal;
@@ -147,15 +168,17 @@ export function initInlineCMS(pageKey) {
     modal.innerHTML = `
       <div class="ocs_card" style="width:100%; max-width:540px; max-height:85vh; overflow-y:auto; padding:1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="margin:0;">Replace Image</h3>
+          <h3 id="cms-img-modal-title" style="margin:0;">Replace Image</h3>
           <button type="button" id="cms-img-close-btn" class="ocs_btn">✕</button>
         </div>
 
         <label class="ocs_description" for="cms-img-url-input" style="display:block; margin-bottom:4px;">Image URL</label>
         <input type="text" id="cms-img-url-input" placeholder="https://... or /images/..." style="width:100%; box-sizing:border-box; margin-bottom:10px; padding:6px;">
 
-        <label class="ocs_description" for="cms-img-alt-input" style="display:block; margin-bottom:4px;">Image Description (Alt Text)</label>
-        <input type="text" id="cms-img-alt-input" placeholder="Brief description of the photo" style="width:100%; box-sizing:border-box; margin-bottom:12px; padding:6px;">
+        <div id="cms-img-alt-group">
+          <label class="ocs_description" for="cms-img-alt-input" style="display:block; margin-bottom:4px;">Image Description (Alt Text)</label>
+          <input type="text" id="cms-img-alt-input" placeholder="Brief description of the photo" style="width:100%; box-sizing:border-box; margin-bottom:12px; padding:6px;">
+        </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span class="ocs_description">Or Pick From Uploaded Media</span>
@@ -178,11 +201,14 @@ export function initInlineCMS(pageKey) {
     document.getElementById('cms-img-refresh-media').addEventListener('click', loadMediaGallery);
 
     document.getElementById('cms-img-apply-btn').addEventListener('click', () => {
+      const newSrc = document.getElementById('cms-img-url-input').value.trim();
+      const newAlt = document.getElementById('cms-img-alt-input').value.trim();
+
       if (activeImgEl) {
-        const newSrc = document.getElementById('cms-img-url-input').value.trim();
-        const newAlt = document.getElementById('cms-img-alt-input').value.trim();
         if (newSrc) activeImgEl.setAttribute('src', newSrc);
         activeImgEl.setAttribute('alt', newAlt);
+      } else if (activeBgEl) {
+        applyBgImage(activeBgEl, newSrc);
       }
       closeImageModal();
     });
@@ -242,10 +268,26 @@ export function initInlineCMS(pageKey) {
 
   function openImageModalFor(imgEl) {
     closeLinkPopover();
+    activeBgEl = null;
     activeImgEl = imgEl;
     const modal = getOrCreateImageModal();
+    document.getElementById('cms-img-modal-title').textContent = 'Replace Image';
+    document.getElementById('cms-img-alt-group').style.display = 'block';
     document.getElementById('cms-img-url-input').value = imgEl.getAttribute('src') || '';
     document.getElementById('cms-img-alt-input').value = imgEl.getAttribute('alt') || '';
+    modal.style.display = 'flex';
+    loadMediaGallery();
+  }
+
+  function openBgModalFor(bgEl) {
+    closeLinkPopover();
+    activeImgEl = null;
+    activeBgEl = bgEl;
+    const modal = getOrCreateImageModal();
+    document.getElementById('cms-img-modal-title').textContent = 'Change Banner Image';
+    document.getElementById('cms-img-alt-group').style.display = 'none';
+    document.getElementById('cms-img-url-input').value = bgEl.dataset.cmsBgUrl || '';
+    document.getElementById('cms-img-alt-input').value = '';
     modal.style.display = 'flex';
     loadMediaGallery();
   }
@@ -254,6 +296,34 @@ export function initInlineCMS(pageKey) {
     const modal = document.getElementById('cms-image-modal');
     if (modal) modal.style.display = 'none';
     activeImgEl = null;
+    activeBgEl = null;
+  }
+
+  // Inline overlay badge attached directly to [data-cms-bg] elements during edit mode
+  function setBgInlineBadge(bgEl, enable) {
+    let badge = bgEl.querySelector('.cms-bg-inline-badge');
+    if (!enable) {
+      if (badge) badge.remove();
+      if (bgEl.dataset.cmsPrevPosition !== undefined) {
+        bgEl.style.position = bgEl.dataset.cmsPrevPosition;
+        delete bgEl.dataset.cmsPrevPosition;
+      }
+      return;
+    }
+
+    if (getComputedStyle(bgEl).position === 'static') {
+      bgEl.dataset.cmsPrevPosition = bgEl.style.position || '';
+      bgEl.style.position = 'relative';
+    }
+
+    if (!badge) {
+      badge = document.createElement('button');
+      badge.type = 'button';
+      badge.className = 'ocs_btn ocs_btn--compact cms-bg-inline-badge';
+      badge.textContent = 'Change Banner';
+      badge.style.cssText = 'position:absolute; top:14px; right:14px; z-index:20; box-shadow:0 4px 12px rgba(0,0,0,0.35);';
+      bgEl.appendChild(badge);
+    }
   }
 
   // 5. Toggle Inline Edit Mode
@@ -320,6 +390,21 @@ export function initInlineCMS(pageKey) {
       }
     });
 
+    document.querySelectorAll('[data-cms-bg]').forEach((el) => {
+      const key = el.getAttribute('data-cms-bg');
+      if (enable) {
+        originalSnapshot[key] = el.dataset.cmsBgUrl || '';
+        el.style.outline = '2px dashed #D7C4B7';
+        el.style.outlineOffset = '-4px';
+        el.style.cursor = 'pointer';
+      } else {
+        el.style.outline = '';
+        el.style.outlineOffset = '';
+        el.style.cursor = '';
+      }
+      setBgInlineBadge(el, enable);
+    });
+
     if (!enable) {
       closeLinkPopover();
       closeImageModal();
@@ -329,7 +414,7 @@ export function initInlineCMS(pageKey) {
     if (saveBtn) saveBtn.style.display = enable ? 'inline-flex' : 'none';
     if (cancelBtn) cancelBtn.style.display = enable ? 'inline-flex' : 'none';
     if (statusEl) {
-      statusEl.textContent = enable ? 'Click text, links, or images to edit' : '';
+      statusEl.textContent = enable ? 'Click banner, text, links, or images to edit' : '';
     }
   }
 
@@ -360,6 +445,11 @@ export function initInlineCMS(pageKey) {
         src: img.getAttribute('src') || '',
         alt: img.getAttribute('alt') || ''
       };
+    });
+
+    document.querySelectorAll('[data-cms-bg]').forEach((el) => {
+      const key = el.getAttribute('data-cms-bg');
+      payload[key] = el.dataset.cmsBgUrl || '';
     });
 
     try {
@@ -416,6 +506,14 @@ export function initInlineCMS(pageKey) {
       }
     });
 
+    document.querySelectorAll('[data-cms-bg]').forEach((el) => {
+      const key = el.getAttribute('data-cms-bg');
+      const snap = originalSnapshot[key];
+      if (snap !== undefined) {
+        applyBgImage(el, snap);
+      }
+    });
+
     setInlineEditMode(false);
   }
 
@@ -439,7 +537,27 @@ export function initInlineCMS(pageKey) {
       e.preventDefault();
       e.stopPropagation();
       openLinkPopoverFor(linkEl);
-    } else if (!e.target.closest('#cms-link-popover')) {
+      return;
+    }
+
+    const bgBadge = e.target.closest('.cms-bg-inline-badge');
+    if (bgBadge) {
+      e.preventDefault();
+      e.stopPropagation();
+      const bgEl = bgBadge.closest('[data-cms-bg]');
+      if (bgEl) openBgModalFor(bgEl);
+      return;
+    }
+
+    const bgEl = e.target.closest('[data-cms-bg]');
+    if (bgEl && !e.target.closest('[data-cms-key], a, button')) {
+      e.preventDefault();
+      e.stopPropagation();
+      openBgModalFor(bgEl);
+      return;
+    }
+
+    if (!e.target.closest('#cms-link-popover')) {
       closeLinkPopover();
     }
   }, true);

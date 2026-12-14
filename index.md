@@ -6,7 +6,7 @@ show_reading_time: false
 ---
 
 <!-- Hero Section with Header Image and Slogan -->
-<div class="ncsncf-hero">
+<div class="ncsncf-hero" data-cms-bg="hero_banner_img">
   <div class="ncsncf-hero__inner">
     <div class="ncsncf-hero__title-row">
       <h2 data-cms-key="org_subtitle" class="hero-org-name">
