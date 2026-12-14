@@ -111,8 +111,6 @@ show_reading_time: false
         <div></div>
       </div>
     </div>
-
-    <hr class="ncs-home-divider">
   </div>
 </div>
 

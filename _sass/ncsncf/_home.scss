@@ -297,11 +297,13 @@ button.ocs__btn,
   &__title {
     color: var(--pref-accent-color, #ffffff);
     margin-top: 0;
-    font-size: 2rem;
+    font-size: 2.4rem !important;
+    font-weight: 700;
+    line-height: 1.25;
     margin-bottom: 1rem;
 
     span {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 400;
       color: var(--text-muted, #e8dfdf);
     }
@@ -312,6 +314,16 @@ button.ocs__btn,
     line-height: 1.8;
     font-size: 1.25rem;
     margin-bottom: 0;
+  }
+}
+
+.ocs_card .ncs-milestone-row__title {
+  font-size: 2.4rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+
+  span {
+    font-size: 1.45rem;
   }
 }
 
@@ -394,7 +406,8 @@ body.cms-editing-active img[data-cms-img] {
 .ncsncf-footer {
   background-color: var(--panel, #5b4241) !important;
   color: var(--pref-text-color, #ffffff) !important;
-  border-top: 1px solid var(--ui-border, rgba(255, 255, 255, 0.18));
+  border: none !important;
+  border-top: none !important;
   width: 100vw;
   position: relative;
   left: 50%;

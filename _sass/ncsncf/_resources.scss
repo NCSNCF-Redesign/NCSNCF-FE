@@ -339,24 +339,26 @@
   }
 
   &_search-wrap {
-    max-width: 680px;
+    max-width: 880px;
     margin: 0 auto 2.5rem;
   }
 
   &_search-input {
     width: 100%;
-    padding: 0.9rem 1.35rem;
-    font-size: 1rem;
+    min-height: 3.85rem;
+    padding: 1.1rem 1.85rem !important;
+    font-size: 1.2rem !important;
     color: $res-ink-bright !important;
     background-color: $res-bg-dark !important;
     border: 2px solid $res-border-strong !important;
-    border-radius: 999px;
+    border-radius: 999px !important;
     box-sizing: border-box;
     outline: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 
     &::placeholder {
       color: $res-ink-muted !important;
+      font-size: 1.15rem;
     }
 
     &:focus {

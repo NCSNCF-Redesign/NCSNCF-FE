@@ -1,6 +1,14 @@
 // NCSNCF About Us & Milestones Page Stylesheet
 // Connected strictly to OCS Theme Variables (--pref-*, --panel, --panel-mid, --ui-border)
 
+// Hide empty post-header border line at the top of the About page
+.post:has(.ncs-about) > .post-header {
+  display: none !important;
+  border-bottom: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 .ncs-about {
   --ncs-primary: var(--panel, #5b4241);
   --ncs-secondary: var(--panel-mid, #5b4241);
@@ -25,6 +33,13 @@
 
   * {
     box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3 {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
   }
 
   > div:first-child {
@@ -67,6 +82,8 @@
       margin: 0 0 1rem;
       color: var(--ncs-accent) !important;
       line-height: 1.2;
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
     }
 
     p {

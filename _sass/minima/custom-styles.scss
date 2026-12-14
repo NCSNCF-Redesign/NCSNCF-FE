@@ -53,12 +53,39 @@
   background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
   font-weight: 400 !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  min-height: 82px !important;
+  padding: 0.7rem 2rem !important;
+
+  .wrapper {
+    max-width: 1440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2.5rem !important;
+  }
+
+  #site-logo {
+    height: 52px !important;
+    width: auto !important;
+    background: transparent !important;
+    margin: 0 !important;
+  }
 
   a,
   a:visited,
   .site-nav .page-link {
     color: var(--pref-text-color, #ffffff);
     font-weight: 400 !important;
+    font-size: 1.15rem !important;
+    letter-spacing: 0.01em;
+    margin-left: 0 !important;
+    padding: 0.45rem 0.65rem !important;
   }
 
   a:hover,
@@ -72,6 +99,19 @@
   }
 }
 
+// Remove Minima empty bottom bar and remove footer top border line
+#masterFooter:not(:has(a)) {
+  display: none !important;
+}
+
+.site-footer,
+.ncsncf-footer,
+.ncsncf__footer {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
 // Settings / Aesthetihawk sidebar: extend full height to the top of the screen
 .user-theme-root .lesson-sidebar.ncs-settings-sidebar {
   position: fixed !important;
@@ -81,7 +121,7 @@
   width: 16rem !important;
   height: 100vh !important;
   max-height: 100vh !important;
-  padding: 3.5rem 0 1rem 0 !important;
+  padding: 5.25rem 0 1rem 0 !important;
   border-radius: 0 !important;
   border-right: 1px solid var(--ui-border) !important;
   background-color: var(--panel, #5b4241) !important;

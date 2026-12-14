@@ -22,7 +22,7 @@ show_reading_time: false
       </p>
       <div class="ncs-actions">
         <a data-cms-key="about_hero_btn1" data-cms-link="true" class="ncs-button" href="{{ site.baseurl }}/calendar/">View Upcoming Events</a>
-        <a data-cms-key="about_hero_btn2" data-cms-link="true" class="ncs-button ncs-button-secondary" href="{{ site.baseurl }}/survey">Take Community Survey</a>
+        <a data-cms-key="about_hero_btn2" data-cms-link="true" class="ncs-button" href="{{ site.baseurl }}/survey">Take Community Survey</a>
         <a data-cms-key="about_hero_btn3" data-cms-link="true" class="ncs-button ncs-button-secondary" href="https://www.ncspecialneedsfoundation.com/donate" target="_blank" rel="noopener noreferrer">Support Our Mission</a>
       </div>
     </div>
