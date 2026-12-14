@@ -983,6 +983,33 @@ show_reading_time: false
         info.el.setAttribute('aria-label', info.event.title);
         info.el.setAttribute('tabindex', '0');
         info.el.setAttribute('role', 'button');
+
+        if (info.view && info.view.type === 'listMonth' && !info.el.querySelector('.fc-list-event-date')) {
+          const dateCell = document.createElement('td');
+          dateCell.className = 'fc-list-event-date';
+          let dateText = '';
+          let prev = info.el.previousElementSibling;
+          while (prev) {
+            if (prev.classList && prev.classList.contains('fc-list-day')) {
+              const dayText = prev.querySelector('.fc-list-day-text')?.textContent?.trim();
+              const sideText = prev.querySelector('.fc-list-day-side-text')?.textContent?.trim();
+              dateText = sideText ? `${sideText}, ${dayText}` : (dayText || '');
+              break;
+            }
+            prev = prev.previousElementSibling;
+          }
+          if (!dateText && info.event.start) {
+            dateText = info.event.start.toLocaleDateString('en-US', {
+              weekday: 'short',
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric'
+            });
+          }
+          dateCell.textContent = dateText;
+          info.el.insertBefore(dateCell, info.el.firstChild);
+        }
+
         info.el.addEventListener('focus', function () {
           if (info.event.extendedProps.original) {
             showEventPreview(info.event.extendedProps.original, info.el);

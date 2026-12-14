@@ -401,6 +401,10 @@
       color: var(--ncs-text-light) !important;
     }
 
+    .fc-list-day {
+      display: none !important;
+    }
+
     .fc-list-day th,
     .fc-list-day-cushion {
       background: var(--ncs-surface) !important;
@@ -421,14 +425,35 @@
         background: var(--ncs-surface-mid) !important;
         color: var(--ncs-text-light) !important;
         border-color: var(--ncs-border-soft) !important;
-        padding: 0.75rem 1rem !important;
+        padding: 0.85rem 1rem !important;
         cursor: pointer !important;
+        vertical-align: middle !important;
       }
 
       &:hover td {
-        background: var(--ncs-surface-hover) !important;
+        background: var(--ncs-surface-mid) !important;
         color: var(--ncs-text-light) !important;
       }
+    }
+
+    .fc-list-event-date {
+      white-space: nowrap !important;
+      font-weight: 700 !important;
+      color: var(--ncs-focus-light) !important;
+      width: 1% !important;
+      padding-right: 1.25rem !important;
+    }
+
+    .fc-list-event-time {
+      white-space: nowrap !important;
+      width: 1% !important;
+      padding-right: 1.25rem !important;
+    }
+
+    .fc-list-event-graphic {
+      width: 1% !important;
+      padding-left: 0 !important;
+      padding-right: 0.65rem !important;
     }
 
     .fc-list-event-title,
@@ -483,6 +508,10 @@
     background: rgba(255, 255, 255, 0.16) !important;
     color: var(--ncs-active-bg) !important;
     border: 1px solid rgba(244, 230, 206, 0.45) !important;
+
+    &[hidden] {
+      display: none !important;
+    }
   }
 
   /* Bottom Community Events Grid (OCS grid + card grammar) */
@@ -856,6 +885,10 @@
     background: color-mix(in srgb, var(--pref-text-color) 14%, transparent) !important;
     color: var(--pref-accent-color) !important;
     border: 1px solid var(--ui-border) !important;
+
+    &[hidden] {
+      display: none !important;
+    }
   }
 
   .ncs-cal-preview__title {
@@ -1069,6 +1102,10 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
     background: color-mix(in srgb, var(--pref-text-color) 16%, transparent) !important;
     color: var(--pref-accent-color) !important;
     border: 1px solid var(--ui-border) !important;
+
+    &[hidden] {
+      display: none !important;
+    }
   }
 
   #detail-title {

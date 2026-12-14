@@ -21367,27 +21367,50 @@ img.ocs__image-frame {
   border-color: var(--pref-accent-color);
 }
 
+.ocs__tabs--cards {
+  border-bottom: none;
+}
 .ocs__tabs--cards .ocs__tabs-list {
-  gap: 0.5rem;
-  margin-bottom: -1px;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 0.25rem;
 }
 .ocs__tabs--cards .ocs__tabs-btn {
-  padding: 1rem;
-  border-radius: 0.5rem 0.5rem 0 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.25rem;
+  padding: 0.8rem 1.85rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ui-border);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--pref-text-color, #ffffff);
   background-color: var(--panel, #5b4241);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.ocs__tabs--cards .ocs__tabs-btn:hover {
+  border-color: var(--pref-accent-color, #e8dfdf);
+  transform: translateY(-1px);
 }
 .ocs__tabs--cards .ocs__tabs-btn.active {
   background-color: var(--pref-accent-color, #e8dfdf);
   color: var(--pref-bg-color, #6b5857);
+  border-color: var(--pref-accent-color, #e8dfdf);
   font-weight: 700;
 }
 .ocs__tabs--cards .ocs__tabs-underline {
-  background: #2563eb;
-  border-radius: 2px;
+  display: none;
+}
+
+html.user-theme-active .ocs__tabs--cards .ocs__tabs-btn {
+  border-radius: 9999px !important;
+  background-color: var(--panel, #5b4241) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1.5px solid var(--ui-border) !important;
+}
+html.user-theme-active .ocs__tabs--cards .ocs__tabs-btn.active {
+  background-color: var(--pref-accent-color, #e8dfdf) !important;
+  color: var(--pref-bg-color, #6b5857) !important;
+  border-color: var(--pref-accent-color, #e8dfdf) !important;
 }
 
 .ocs__tabs-underline {
@@ -37664,6 +37687,9 @@ html.user-theme-active button.submit-button {
   background: var(--ncs-surface-mid) !important;
   color: var(--ncs-text-light) !important;
 }
+.ncs-calendar #calendar .fc-list-day {
+  display: none !important;
+}
 .ncs-calendar #calendar .fc-list-day th,
 .ncs-calendar #calendar .fc-list-day-cushion {
   background: var(--ncs-surface) !important;
@@ -37681,12 +37707,30 @@ html.user-theme-active button.submit-button {
   background: var(--ncs-surface-mid) !important;
   color: var(--ncs-text-light) !important;
   border-color: var(--ncs-border-soft) !important;
-  padding: 0.75rem 1rem !important;
+  padding: 0.85rem 1rem !important;
   cursor: pointer !important;
+  vertical-align: middle !important;
 }
 .ncs-calendar #calendar .fc-list-event:hover td {
-  background: var(--ncs-surface-hover) !important;
+  background: var(--ncs-surface-mid) !important;
   color: var(--ncs-text-light) !important;
+}
+.ncs-calendar #calendar .fc-list-event-date {
+  white-space: nowrap !important;
+  font-weight: 700 !important;
+  color: var(--ncs-focus-light) !important;
+  width: 1% !important;
+  padding-right: 1.25rem !important;
+}
+.ncs-calendar #calendar .fc-list-event-time {
+  white-space: nowrap !important;
+  width: 1% !important;
+  padding-right: 1.25rem !important;
+}
+.ncs-calendar #calendar .fc-list-event-graphic {
+  width: 1% !important;
+  padding-left: 0 !important;
+  padding-right: 0.65rem !important;
 }
 .ncs-calendar #calendar .fc-list-event-title,
 .ncs-calendar #calendar .fc-list-event-title a,
@@ -37735,6 +37779,9 @@ html.user-theme-active button.submit-button {
   background: rgba(255, 255, 255, 0.16) !important;
   color: var(--ncs-active-bg) !important;
   border: 1px solid rgba(244, 230, 206, 0.45) !important;
+}
+.ncs-calendar .ncs-past-badge[hidden] {
+  display: none !important;
 }
 .ncs-calendar {
   /* Bottom Community Events Grid (OCS grid + card grammar) */
@@ -38071,6 +38118,9 @@ html.user-theme-active button.submit-button {
   color: var(--pref-accent-color) !important;
   border: 1px solid var(--ui-border) !important;
 }
+#calendar-event-preview.ncs-cal-preview .ncs-past-badge[hidden] {
+  display: none !important;
+}
 #calendar-event-preview.ncs-cal-preview .ncs-cal-preview__title {
   margin: 0 !important;
   padding: 0 !important;
@@ -38257,6 +38307,9 @@ html.user-theme-active #calendar-event-preview.ncs-cal-preview .ncs-category-pil
   background: color-mix(in srgb, var(--pref-text-color) 16%, transparent) !important;
   color: var(--pref-accent-color) !important;
   border: 1px solid var(--ui-border) !important;
+}
+#event-details-dialog .ncs-past-badge[hidden] {
+  display: none !important;
 }
 #event-details-dialog #detail-title {
   font-size: 1.65rem !important;
