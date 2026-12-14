@@ -199,10 +199,24 @@
         ></textarea>
       </div>
 
+      <!-- Inline Review & Confirm Panel (WCAG 3.3.6 Error Prevention - AAA) -->
+      <div id="surveyConfirmBox" class="ncs-survey__confirm ocs__hidden" role="region" aria-labelledby="surveyConfirmHeading">
+        <h3 id="surveyConfirmHeading" class="ncs-survey__confirm-title">Review Your Survey Answers</h3>
+        <div id="surveyConfirmSummary" class="ncs-survey__confirm-summary"></div>
+        <div class="ocs__links ncs-survey__confirm-actions">
+          <button type="button" id="confirmSurveySubmitBtn" class="ocs__btn accent fill large">
+            Confirm &amp; Submit Survey
+          </button>
+          <button type="button" id="editSurveyAnswersBtn" class="ocs__btn large ncs-survey__edit-btn">
+            Edit Answers
+          </button>
+        </div>
+      </div>
+
       <!-- Submit Action -->
       <div class="ocs__links ncs-survey__actions">
         <button type="button" id="saveNcsncfPreferencesBtn" class="ocs__btn accent fill large ncs-survey__submit">
-          Submit Survey
+          Review &amp; Submit Survey
         </button>
       </div>
 
@@ -212,12 +226,25 @@
 </section>
 
 <script type="module">
-  import { saveNcsncfPreferences } from '{{ site.baseurl }}/assets/js/api/survey.js';
+  import { reviewNcsncfSurvey, saveNcsncfPreferences } from '{{ site.baseurl }}/assets/js/api/survey.js';
 
   document.addEventListener('DOMContentLoaded', () => {
-    const submitBtn = document.getElementById('saveNcsncfPreferencesBtn');
-    if (submitBtn) {
-      submitBtn.addEventListener('click', saveNcsncfPreferences);
+    const reviewBtn = document.getElementById('saveNcsncfPreferencesBtn');
+    const confirmBtn = document.getElementById('confirmSurveySubmitBtn');
+    const editBtn = document.getElementById('editSurveyAnswersBtn');
+    const confirmBox = document.getElementById('surveyConfirmBox');
+
+    if (reviewBtn) {
+      reviewBtn.addEventListener('click', reviewNcsncfSurvey);
+    }
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', saveNcsncfPreferences);
+    }
+    if (editBtn && confirmBox) {
+      editBtn.addEventListener('click', () => {
+        confirmBox.classList.add('ocs__hidden');
+        document.getElementById('ncsncfConnection')?.focus();
+      });
     }
   });
 </script>

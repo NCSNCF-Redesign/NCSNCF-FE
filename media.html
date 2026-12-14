@@ -95,6 +95,11 @@ show_reading_time: false
         <textarea id="media-input-summary" rows="3" placeholder="Brief overview of the article, segment, or press announcement..."></textarea>
       </div>
 
+      <div class="ncs-media-group ncs-media-group--full">
+        <label for="media-input-transcript">Full Text Transcript / Audio Description (Optional — Recommended for Videos)</label>
+        <textarea id="media-input-transcript" rows="4" placeholder="Paste or type a full text transcript of spoken dialogue and key visual details for WCAG AAA accessibility..."></textarea>
+      </div>
+
       <div class="ncs-media-actions">
         <button type="button" id="cancel-media-btn" class="ocs__btn ncs-btn-secondary">Cancel</button>
         <button type="submit" id="save-media-btn" class="ocs__btn ncs-btn">Publish Media Item</button>
@@ -658,6 +663,16 @@ show_reading_time: false
     titleEl.textContent = item.title || 'Media Preview';
     bodyEl.innerHTML = '';
 
+    const transcriptText = (item.transcript || '').trim();
+    const transcriptHtml = transcriptText
+      ? `<details class="ncs-media__transcript">
+           <summary>Read Full Text Transcript</summary>
+           <div class="ncs-media__transcript-body">${escapeHtml(transcriptText).replace(/\n/g, '<br>')}</div>
+         </details>`
+      : (embedUrl
+          ? `<p class="ncs-media__transcript-note">Closed captions (CC) are available inside the video player. Staff can add a full text transcript using the Edit button.</p>`
+          : '');
+
     if (embedUrl) {
       bodyEl.innerHTML = `
         <div class="ncs-media__video-frame">
@@ -668,6 +683,7 @@ show_reading_time: false
             allowfullscreen
           ></iframe>
         </div>
+        ${transcriptHtml}
       `;
     } else {
       bodyEl.innerHTML = `
@@ -677,6 +693,7 @@ show_reading_time: false
           ${item.source ? ` &bull; ${escapeHtml(item.source)}` : ''}<br>
           ${escapeHtml(item.summary || '')}
         </p>
+        ${transcriptHtml}
         ${
           linkUrl !== '#'
             ? `<a href="${escapeHtml(linkUrl)}" class="ocs__btn ncs-btn" ${isExternalUrl(linkUrl) ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="Open full page for ${escapeHtml(item.title)}">Open Full Page${isExternalUrl(linkUrl) ? '<span class="sr-only"> (opens in new tab)</span>' : ''}</a>`
@@ -787,6 +804,7 @@ show_reading_time: false
       document.getElementById('media-input-author').value = item.author || '';
       document.getElementById('media-input-featured').checked = Boolean(item.featured);
       document.getElementById('media-input-summary').value = item.summary || '';
+      document.getElementById('media-input-transcript').value = item.transcript || '';
       updateThumbnailPreview(item.thumbnail || '');
     } else {
       heading.textContent = 'Add Press Coverage or Media Item';
@@ -828,7 +846,8 @@ show_reading_time: false
       thumbnail: rawThumb,
       author: document.getElementById('media-input-author').value.trim(),
       featured: document.getElementById('media-input-featured').checked,
-      summary: document.getElementById('media-input-summary').value.trim()
+      summary: document.getElementById('media-input-summary').value.trim(),
+      transcript: document.getElementById('media-input-transcript').value.trim()
     };
 
     if (saveBtn) {

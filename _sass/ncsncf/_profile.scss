@@ -257,14 +257,42 @@
     }
 
     &[data-tone="success"] {
-      background: color-mix(in srgb, var(--green, #22c55e) 18%, var(--pref-bg-color));
-      border-color: var(--green, #22c55e);
+      background: #14532d !important;
+      border-color: #bbf7d0 !important;
+      color: #ffffff !important;
     }
 
     &[data-tone="error"] {
-      background: color-mix(in srgb, var(--red, #ef4444) 18%, var(--pref-bg-color));
-      border-color: var(--red, #ef4444);
+      background: #7f1d1d !important;
+      border-color: #fecaca !important;
+      color: #ffffff !important;
     }
+  }
+
+  &__confirm {
+    padding: 1.25rem 1.35rem;
+    border-radius: 12px;
+    background-color: var(--pref-bg-color, #63504f);
+    border: 2px solid var(--pref-accent-color, #fbf7f7);
+    color: var(--pref-text-color, #ffffff);
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  &__confirm-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pref-text-color, #ffffff);
+  }
+
+  &__confirm-text {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--pref-text-color, #ffffff);
   }
 
   &__actions {

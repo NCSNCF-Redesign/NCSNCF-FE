@@ -18,7 +18,7 @@ show_reading_time: false
     <div>
       <h2 data-cms-key="about_hero_heading">Bringing People Together.<br>Creating Opportunities.</h2>
       <p data-cms-key="about_hero_desc">
-        Founded on genuine empathy and human connection, NCSNCF is dedicated to enriching the lives of adults with developmental disabilities and their families throughout Poway and North County San Diego. We foster lifelong friendships through athletics, advocate for permanent independent living communities, and provide educational and support resources so every individual can thrive.
+        Founded on genuine empathy and human connection, <abbr title="North County Special Needs Community Foundation">NCSNCF</abbr> is dedicated to enriching the lives of adults with developmental disabilities and their families throughout Poway and North County San Diego. We foster lifelong friendships through athletics, advocate for permanent independent living communities, and provide educational and support resources so every individual can thrive.
       </p>
       <div class="ncs-actions">
         <a data-cms-key="about_hero_btn1" data-cms-link="true" class="ncs-button" href="{{ site.baseurl }}/calendar/">View Upcoming Events</a>
@@ -192,7 +192,7 @@ show_reading_time: false
   <div class="ncsncf-footer-inner">
     <div class="ncsncf-footer-org">
       <h3>North County Special Needs Community Foundation</h3>
-      <p>501(c)(3) Nonprofit &bull; EIN # 45-3974276</p>
+      <p>501(c)(3) Nonprofit &bull; <abbr title="Employer Identification Number">EIN</abbr> # 45-3974276</p>
     </div>
     <div class="ncsncf-footer-contact">
       <p><strong>President:</strong> Tony Rubino</p>

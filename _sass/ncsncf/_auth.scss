@@ -243,13 +243,58 @@
     color: $auth-ink-bright !important;
 
     a {
-      color: var(--pref-accent-color, #e8dfdf) !important;
+      color: var(--pref-accent-color, #fbf7f7) !important;
       font-weight: 700;
       text-decoration: underline;
 
       &:hover {
         color: $auth-ink-bright !important;
       }
+    }
+  }
+
+  &__magic {
+    margin-top: 1.35rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--field-border, rgba(255, 255, 255, 0.54));
+    background-color: $auth-input-bg;
+    text-align: left;
+  }
+
+  &__magic-summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: $auth-ink-bright !important;
+  }
+
+  &__magic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+  }
+
+  &__magic-help {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: $auth-ink-muted !important;
+  }
+
+  &__magic-dev {
+    margin-top: 0.25rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none !important;
+      box-sizing: border-box;
     }
   }
 }

@@ -60,7 +60,7 @@ show_reading_time: false
 
       <section aria-labelledby="heading-cal-ics">
         <h2 id="heading-cal-ics">Save to Calendar</h2>
-        <p >Download an iCalendar (.ics) file to add this gathering to your Apple Calendar, Google Calendar, or Microsoft Outlook.</p>
+        <p>Download an iCalendar (<abbr title="iCalendar event file format">.ics</abbr>) file to add this gathering to your Apple Calendar, Google Calendar, or Microsoft Outlook.</p>
         <button type="button" id="event-download-ics" class="ocs__btn ncs-btn">
           <span aria-hidden="true">📅 </span>Download .ICS Event File
         </button>
@@ -70,11 +70,11 @@ show_reading_time: false
     <!-- Right Column: RSVP Registration Panel -->
     <aside class="ncs-event-detail__rsvp-column">
       <div class="ncs-event-detail__rsvp-card">
-        <h2>RSVP &amp; Registration</h2>
+        <h2><abbr title="Respond if you please — event registration">RSVP</abbr> &amp; Registration</h2>
         <p class="lead" id="rsvp-status-lead">Let us know you're attending so we can ensure adequate seating, accommodations, and refreshments.</p>
 
         <!-- Interactive Direct RSVP Form -->
-        <form id="rsvp-form">
+        <form id="rsvp-form" novalidate>
           <div class="form-group">
             <label for="rsvp-name">Full Name *</label>
             <input type="text" id="rsvp-name" placeholder="Your name" required autocomplete="name">
@@ -101,8 +101,18 @@ show_reading_time: false
             <textarea id="rsvp-notes" rows="2" placeholder="Sensory needs, wheelchair access, dietary preferences..."></textarea>
           </div>
 
+          <!-- Inline Review & Confirm Box (WCAG 3.3.6 AAA) -->
+          <div id="rsvp-confirm-box" class="ncs-event-detail__confirm" role="region" aria-labelledby="rsvp-confirm-heading" hidden>
+            <p id="rsvp-confirm-heading" class="ncs-event-detail__confirm-title">Review Your RSVP Details</p>
+            <p id="rsvp-confirm-summary" class="ncs-event-detail__confirm-summary"></p>
+            <div class="ncs-event-detail__confirm-actions">
+              <button type="button" id="rsvp-confirm-yes" class="ocs__btn ncs-btn">Yes, Submit RSVP</button>
+              <button type="button" id="rsvp-confirm-edit" class="ocs__btn ncs-btn ncs-btn-secondary">Edit Details</button>
+            </div>
+          </div>
+
           <button type="submit" id="rsvp-submit-btn" class="ocs__btn ncs-btn submit-btn">
-            Confirm My RSVP
+            Review &amp; Confirm My RSVP
           </button>
           
           <div id="rsvp-status-message" class="status-msg" role="status" aria-live="polite"></div>
@@ -261,35 +271,20 @@ show_reading_time: false
     }
   }
 
-  async function handleRsvpSubmit(e) {
-    e.preventDefault();
+  let pendingRsvpPayload = null;
+
+  async function submitConfirmedRsvp() {
+    if (!pendingRsvpPayload) return;
     const statusMsg = document.getElementById('rsvp-status-message');
     const submitBtn = document.getElementById('rsvp-submit-btn');
+    const confirmBox = document.getElementById('rsvp-confirm-box');
+    const confirmYesBtn = document.getElementById('rsvp-confirm-yes');
+    const payload = pendingRsvpPayload;
 
-    const name = document.getElementById('rsvp-name').value.trim();
-    const email = document.getElementById('rsvp-email').value.trim();
-    const adults = parseInt(document.getElementById('rsvp-adults').value, 10) || 1;
-    const children = parseInt(document.getElementById('rsvp-children').value, 10) || 0;
-    const notes = document.getElementById('rsvp-notes').value.trim();
-
-    if (!name || !email) {
-      statusMsg.className = 'status-msg status-msg--error';
-      statusMsg.textContent = 'Please fill in your name and email.';
-      return;
-    }
-
-    const payload = {
-      event_id: currentEvent ? currentEvent.id : 1,
-      name,
-      email,
-      adults,
-      children,
-      notes
-    };
-
+    if (confirmBox) confirmBox.hidden = true;
     submitBtn.disabled = true;
+    if (confirmYesBtn) confirmYesBtn.disabled = true;
     statusMsg.className = 'status-msg';
-    statusMsg.style.color = '#f7eedf';
     statusMsg.textContent = 'Submitting your RSVP...';
 
     try {
@@ -322,7 +317,8 @@ show_reading_time: false
         statusMsg.className = 'status-msg status-msg--success';
         statusMsg.textContent = isWaitlisted
           ? `You have been added to the waitlist for ${currentEvent.title}.`
-          : `🎉 Your RSVP for ${currentEvent.title} has been confirmed!`;
+          : `Your RSVP for ${currentEvent.title} has been confirmed!`;
+        pendingRsvpPayload = null;
         document.getElementById('rsvp-form').reset();
       } else {
         statusMsg.className = 'status-msg status-msg--error';
@@ -334,6 +330,67 @@ show_reading_time: false
       statusMsg.textContent = 'Network error submitting RSVP. Please try again.';
     } finally {
       submitBtn.disabled = false;
+      if (confirmYesBtn) confirmYesBtn.disabled = false;
+    }
+  }
+
+  async function handleRsvpSubmit(e) {
+    e.preventDefault();
+    const statusMsg = document.getElementById('rsvp-status-message');
+    const nameEl = document.getElementById('rsvp-name');
+    const emailEl = document.getElementById('rsvp-email');
+    const confirmBox = document.getElementById('rsvp-confirm-box');
+    const confirmSummary = document.getElementById('rsvp-confirm-summary');
+    const confirmYesBtn = document.getElementById('rsvp-confirm-yes');
+
+    nameEl.removeAttribute('aria-invalid');
+    nameEl.removeAttribute('aria-describedby');
+    emailEl.removeAttribute('aria-invalid');
+    emailEl.removeAttribute('aria-describedby');
+
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const adults = parseInt(document.getElementById('rsvp-adults').value, 10) || 1;
+    const children = parseInt(document.getElementById('rsvp-children').value, 10) || 0;
+    const notes = document.getElementById('rsvp-notes').value.trim();
+
+    if (!name) {
+      nameEl.setAttribute('aria-invalid', 'true');
+      nameEl.setAttribute('aria-describedby', 'rsvp-status-message');
+      statusMsg.className = 'status-msg status-msg--error';
+      statusMsg.textContent = 'Please enter your full name before submitting your RSVP.';
+      nameEl.focus();
+      return;
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailEl.setAttribute('aria-invalid', 'true');
+      emailEl.setAttribute('aria-describedby', 'rsvp-status-message');
+      statusMsg.className = 'status-msg status-msg--error';
+      statusMsg.textContent = 'Please enter a valid email address (for example, name@example.com).';
+      emailEl.focus();
+      return;
+    }
+
+    pendingRsvpPayload = {
+      event_id: currentEvent ? currentEvent.id : 1,
+      name,
+      email,
+      adults,
+      children,
+      notes
+    };
+
+    statusMsg.textContent = '';
+    statusMsg.className = 'status-msg';
+
+    if (confirmBox && confirmSummary) {
+      const guestSummary = `${adults} adult${adults === 1 ? '' : 's'}` + (children > 0 ? `, ${children} child${children === 1 ? '' : 'ren'}` : '');
+      confirmSummary.textContent = `${name} (${email}) — ${guestSummary}` + (notes ? `. Notes: ${notes}` : '.');
+      confirmBox.hidden = false;
+      confirmYesBtn?.focus();
+    } else {
+      await submitConfirmedRsvp();
     }
   }
 
@@ -375,6 +432,13 @@ show_reading_time: false
     if (form) {
       form.addEventListener('submit', handleRsvpSubmit);
     }
+
+    document.getElementById('rsvp-confirm-yes')?.addEventListener('click', submitConfirmedRsvp);
+    document.getElementById('rsvp-confirm-edit')?.addEventListener('click', () => {
+      const box = document.getElementById('rsvp-confirm-box');
+      if (box) box.hidden = true;
+      document.getElementById('rsvp-name')?.focus();
+    });
 
     const icsBtn = document.getElementById('event-download-ics');
     if (icsBtn) {

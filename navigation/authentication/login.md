@@ -30,6 +30,27 @@ show_reading_time: false
       <p class="ncs-auth__toggle auth-toggle">
         Don't have an account? <a href="{{ '/signup' | relative_url }}">Sign up here!</a>
       </p>
+
+      <!-- Passwordless Sign-In (WCAG 2.2 3.3.9 Accessible Authentication - Enhanced AAA) -->
+      <details class="ncs-auth__magic" id="magicLinkSection">
+        <summary class="ncs-auth__magic-summary">Sign in without a password (Email Link)</summary>
+        <form id="magicLinkForm" class="ncs-auth__magic-form" novalidate>
+          <p class="ncs-auth__magic-help">
+            Enter your email address or username to get a one-click sign-in link—no password to remember.
+          </p>
+          <div class="ncs-auth__group form-group">
+            <label for="magicIdentifier" class="ncs-auth__label">Email Address or Username</label>
+            <input type="text" id="magicIdentifier" placeholder="you@example.com or username" autocomplete="username" required>
+          </div>
+          <button type="submit" id="magicLinkSubmitBtn" class="ncs-auth__submit-btn submit-button">
+            Send One-Click Sign-In Link
+          </button>
+          <p id="magicLinkStatus" class="ncs-auth__message" role="status" aria-live="polite"></p>
+          <div id="magicLinkDevBox" class="ncs-auth__magic-dev" hidden>
+            <a id="magicLinkDevAnchor" class="ncs-auth__submit-btn" href="#">Open One-Click Sign-In Link</a>
+          </div>
+        </form>
+      </details>
     </div>
   </div>
 
@@ -45,6 +66,7 @@ show_reading_time: false
   // Read the URL for a redirect parameter and set fallback destination
   const urlParams = new URLSearchParams(window.location.search);
   const redirectTarget = urlParams.get('redirect') || '{{site.baseurl}}/profile';
+  const magicToken = urlParams.get('magic_token');
 
   const toggleLoginPwBtn = document.getElementById('toggleLoginPassword');
   const loginPwInput = document.getElementById('password');
@@ -54,6 +76,105 @@ show_reading_time: false
       loginPwInput.type = showing ? 'text' : 'password';
       toggleLoginPwBtn.textContent = showing ? 'Hide' : 'Show';
       toggleLoginPwBtn.setAttribute('aria-pressed', String(showing));
+    });
+  }
+
+  async function verifyMagicLinkToken(token) {
+    const messageEl = document.getElementById('message');
+    if (messageEl) {
+      messageEl.className = 'ncs-auth__message ncs-auth__message--info';
+      messageEl.textContent = 'Verifying your one-click sign-in link...';
+    }
+    try {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('magic_token');
+      window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.search);
+    } catch (_) {}
+
+    try {
+      const res = await fetch(`${pythonURI}/api/auth/magic-link/verify`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.message || 'Sign-in link is invalid or expired.');
+      }
+      if (messageEl) {
+        messageEl.className = 'ncs-auth__message ncs-auth__message--success';
+        messageEl.textContent = 'Signed in! Redirecting...';
+      }
+      window.location.href = redirectTarget;
+    } catch (err) {
+      if (messageEl) {
+        messageEl.className = 'ncs-auth__message ncs-auth__message--error';
+        messageEl.textContent = err.message || 'Could not verify your sign-in link.';
+      }
+    }
+  }
+
+  if (magicToken) {
+    verifyMagicLinkToken(magicToken);
+  }
+
+  const magicForm = document.getElementById('magicLinkForm');
+  const magicInput = document.getElementById('magicIdentifier');
+  const magicStatus = document.getElementById('magicLinkStatus');
+  const magicSubmitBtn = document.getElementById('magicLinkSubmitBtn');
+  const magicDevBox = document.getElementById('magicLinkDevBox');
+  const magicDevAnchor = document.getElementById('magicLinkDevAnchor');
+
+  if (magicForm && magicInput && magicStatus) {
+    magicForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const identifier = magicInput.value.trim();
+      if (!identifier) {
+        magicInput.setAttribute('aria-invalid', 'true');
+        magicInput.setAttribute('aria-describedby', 'magicLinkStatus');
+        magicStatus.className = 'ncs-auth__message ncs-auth__message--error';
+        magicStatus.textContent = 'Please enter your email address or username first.';
+        magicInput.focus();
+        return;
+      }
+      magicInput.removeAttribute('aria-invalid');
+      if (magicDevBox) magicDevBox.hidden = true;
+      if (magicSubmitBtn) {
+        magicSubmitBtn.disabled = true;
+        magicSubmitBtn.textContent = 'Sending link...';
+      }
+      magicStatus.className = 'ncs-auth__message ncs-auth__message--info';
+      magicStatus.textContent = 'Preparing your one-click sign-in link...';
+
+      try {
+        const res = await fetch(`${pythonURI}/api/auth/magic-link/request`, {
+          ...fetchOptions,
+          method: 'POST',
+          body: JSON.stringify({
+            identifier,
+            redirect: redirectTarget,
+            loginPath: window.location.pathname,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.message || 'Could not create a sign-in link right now.');
+        }
+        magicStatus.className = 'ncs-auth__message ncs-auth__message--success';
+        magicStatus.textContent = data.message || 'Check your email for your one-click sign-in link.';
+        if (data.dev_magic_link && magicDevBox && magicDevAnchor) {
+          magicDevAnchor.href = data.dev_magic_link;
+          magicDevBox.hidden = false;
+        }
+      } catch (err) {
+        magicStatus.className = 'ncs-auth__message ncs-auth__message--error';
+        magicStatus.textContent = err.message || 'Could not send sign-in link.';
+      } finally {
+        if (magicSubmitBtn) {
+          magicSubmitBtn.disabled = false;
+          magicSubmitBtn.textContent = 'Send One-Click Sign-In Link';
+        }
+      }
     });
   }
 
