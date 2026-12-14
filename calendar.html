@@ -67,14 +67,14 @@ show_reading_time: false
   </div>
 </aside>
 
-<dialog id="event-details-dialog" aria-labelledby="detail-title">
-  <div class="ncs-dialog-header">
+<dialog id="event-details-dialog" class="ocs__card ocs__modal-card" aria-labelledby="detail-title">
+  <div class="ocs__modal-header ncs-dialog-header">
     <div>
       <div class="ncs-pill-row">
         <span id="detail-category" class="ncs-category-pill"></span>
         <span id="detail-past-badge" class="ncs-past-badge" hidden>Past Event</span>
       </div>
-      <h2 id="detail-title" tabindex="-1"></h2>
+      <h2 id="detail-title" class="ocs__modal-title" tabindex="-1"></h2>
     </div>
     <button type="button" id="close-details-top" class="ocs__btn ncs-btn ncs-btn-secondary" aria-label="Close event details">Close</button>
   </div>
@@ -87,9 +87,9 @@ show_reading_time: false
     <p id="detail-cost-row" hidden><strong>Cost / RSVP:</strong> <span id="detail-cost"></span></p>
   </div>
 
-  <p id="detail-description"></p>
+  <p id="detail-description" class="ocs__description"></p>
 
-  <div class="ncs-dialog-actions">
+  <div class="ocs__links ocs__modal-actions ncs-dialog-actions">
     <button type="button" id="download-ics" class="ocs__btn ncs-btn" hidden>Add to Calendar (.ics)</button>
     <a id="detail-rsvp-page-link" class="ocs__btn ncs-btn" href="{{ '/event/' | relative_url }}">RSVP / Event Details &rarr;</a>
     <a id="detail-rsvp-link" class="ocs__btn ncs-btn ncs-btn-surface" href="#" target="_blank" rel="noopener noreferrer" hidden>External Registration</a>
@@ -530,8 +530,19 @@ show_reading_time: false
 
       const categoryName = item.category || 'Other';
       const palette = getPalette(categoryName);
+      const lowerCat = String(categoryName).toLowerCase();
+      const catSlug = lowerCat.includes('athletic')
+        ? 'athletics'
+        : lowerCat.includes('hous')
+          ? 'housing'
+          : lowerCat.includes('social')
+            ? 'social'
+            : lowerCat.includes('educat')
+              ? 'education'
+              : 'other';
 
       const catEl = document.getElementById('detail-category');
+      catEl.className = `ncs-category-pill ncs-category-pill--${catSlug}`;
       catEl.textContent = categoryName;
       catEl.style.backgroundColor = palette.bg;
       catEl.style.color = palette.text;
@@ -564,8 +575,9 @@ show_reading_time: false
 
       downloadIcsBtn.hidden = !eventDates(item);
 
+      dialog.classList.remove('is-closing');
       if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
+        if (!dialog.open) dialog.showModal();
       } else {
         dialog.setAttribute('open', '');
       }
@@ -573,14 +585,43 @@ show_reading_time: false
     }
 
     function closeDetails() {
-      if (dialog.open) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
+      if (!dialog.open && !dialog.hasAttribute('open')) return;
+      if (dialog.classList.contains('is-closing')) return;
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finishClose = () => {
+        dialog.classList.remove('is-closing');
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      };
+
+      if (reduceMotion) {
+        finishClose();
+        return;
       }
+
+      dialog.classList.add('is-closing');
+      let done = false;
+      const onEnd = () => {
+        if (done) return;
+        done = true;
+        dialog.removeEventListener('animationend', onEnd);
+        finishClose();
+      };
+      dialog.addEventListener('animationend', onEnd, { once: true });
+      setTimeout(onEnd, 200);
     }
 
+    dialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      closeDetails();
+    });
+
     dialog.addEventListener('close', function () {
+      dialog.classList.remove('is-closing');
       activeDialogEvent = null;
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
