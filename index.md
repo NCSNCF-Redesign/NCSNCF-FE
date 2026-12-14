@@ -9,9 +9,9 @@ show_reading_time: false
 <div class="ncsncf-hero" data-cms-bg="hero_banner_img">
   <div class="ncsncf-hero__inner">
     <div class="ncsncf-hero__title-row">
-      <h2 data-cms-key="org_subtitle" class="hero-org-name">
+      <h1 data-cms-key="org_subtitle" class="hero-org-name">
         North County Special Needs Community Foundation
-      </h2>
+      </h1>
     </div>
     <p data-cms-key="hero_desc" class="ocs_description ncsncf-hero__desc">
       Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
@@ -64,7 +64,7 @@ show_reading_time: false
           Collaborating with educators and civic leaders to create post-secondary practical learning, vocational training, and supportive pathways toward independence.
         </p>
         <div class="ncs-home-card-actions">
-          <a data-cms-key="pillar3_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/about/">Learn More &rarr;</a>
+          <a data-cms-key="pillar3_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/about/">Explore Education &amp; Training &rarr;</a>
         </div>
       </div>
     </div>

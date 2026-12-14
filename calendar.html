@@ -92,7 +92,7 @@ show_reading_time: false
   <div class="ocs__links ocs__modal-actions ncs-dialog-actions">
     <button type="button" id="download-ics" class="ocs__btn ncs-btn" hidden>Add to Calendar (.ics)</button>
     <a id="detail-rsvp-page-link" class="ocs__btn ncs-btn" href="{{ '/event/' | relative_url }}">RSVP / Event Details &rarr;</a>
-    <a id="detail-rsvp-link" class="ocs__btn ncs-btn ncs-btn-surface" href="#" target="_blank" rel="noopener noreferrer" hidden>External Registration</a>
+    <a id="detail-rsvp-link" class="ocs__btn ncs-btn ncs-btn-surface" href="#" target="_blank" rel="noopener noreferrer" hidden>External Registration<span class="sr-only"> (opens in new tab)</span></a>
     <button type="button" id="close-details-bottom" class="ocs__btn ncs-btn ncs-btn-secondary">Close Details</button>
   </div>
 </dialog>
@@ -113,7 +113,7 @@ show_reading_time: false
 
     const categoryColors = {
       Athletics: { bg: '#dceee5', text: '#1b513b' },
-      Housing:   { bg: '#f4e6ce', text: '#6b4512' },
+      Housing:   { bg: '#f4e6ce', text: '#623e0d' },
       Social:    { bg: '#e8e0f5', text: '#4e3675' },
       Education: { bg: '#dcebf8', text: '#1d4c6e' },
       Other:     { bg: '#eae6e3', text: '#423e3b' }
@@ -722,6 +722,7 @@ show_reading_time: false
       const eventId = item.id || '';
       const eventTitle = encodeURIComponent(item.title || '');
       rsvpBtn.href = `{{ '/event/' | relative_url }}?id=${encodeURIComponent(eventId)}&title=${eventTitle}`;
+      rsvpBtn.setAttribute('aria-label', `RSVP and event page for ${item.title || 'event'}`);
       rsvpBtn.textContent = 'RSVP / Event Page →';
 
       actionsRow.append(button, rsvpBtn);

@@ -2,7 +2,9 @@
 <html lang="en">
 
 <head>
-    <title>{{ page.title }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }} | {{ site.title | default: "NCSNCF" }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
@@ -17,35 +19,30 @@
 
 
 <body class="min-h-screen flex flex-col flex-auto flex-shrink-0 transition-colors user-theme-root page-{{ page.active_tab | default: 'aesthetihawk' | slugify }}">
+    <a class="ncs-skip-link" href="#main-content">Skip to main content</a>
     <!-- navbar -->
     {%- include aesthetihawk/header-shared.html -%}
 
     <div class="min-h-screen flex flex-col flex-auto flex-shrink-0 antialiased theme-inner">
 
         <!-- Sidebar -->
-        <div class="fixed left-0 top-0 bottom-0 w-64 h-screen border-r flex flex-col lesson-sidebar ncs-settings-sidebar">
-
-            <!-- welcome section 
-            <div class="p-6 flex flex-col items-center bg-neutral-800">
-                <h2 class="text-lg font-semibold text-center mb-6" id="sidebarWelcome">Welcome. Please log in.</h2>
-            </div>
-            -->
+        <aside class="fixed left-0 top-0 bottom-0 w-64 h-screen border-r flex flex-col lesson-sidebar ncs-settings-sidebar" aria-label="Account and settings navigation">
 
             <!-- Scrollable menu section -->
-            <div class="overflow-y-auto flex-grow">
+            <nav class="overflow-y-auto flex-grow" aria-label="Settings menu">
                 <!-- sidebar menu -->
                 {%- include aesthetihawk/sidebar.html -%}
-            </div>
-        </div>
+            </nav>
+        </aside>
 
         <!-- Main Content Area -->
-        <div class="ml-64 p-8 lesson-main">
+        <main id="main-content" tabindex="-1" class="ml-64 p-8 lesson-main">
             <div class="flex justify-between items-center mb-8">
                 <h1 class="text-2xl font-bold">{{page.title}}</h1>
             </div>
 
             {{ content }}
-        </div>
+        </main>
     </div>
 </body>
 

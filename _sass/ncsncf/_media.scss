@@ -126,10 +126,11 @@
           opacity: 0.85;
         }
 
-        &:focus {
-          outline: none;
+        &:focus-visible {
+          outline: 3px solid $media-ink-bright !important;
+          outline-offset: 2px !important;
           border-color: $media-accent;
-          box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+          box-shadow: 0 0 0 5px $media-panel-bg;
         }
       }
 
@@ -186,7 +187,7 @@
 
     &.is-active {
       background: $media-accent !important;
-      color: $media-bg !important;
+      color: var(--pref-btn-ink, #3e2b2a) !important;
       border-color: $media-accent !important;
       font-weight: 700;
     }
@@ -214,8 +215,9 @@
       font-weight: 600;
       cursor: pointer;
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 3px solid $media-ink-bright !important;
+        outline-offset: 2px !important;
         border-color: $media-accent;
       }
     }

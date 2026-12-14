@@ -679,7 +679,7 @@ show_reading_time: false
         </p>
         ${
           linkUrl !== '#'
-            ? `<a href="${escapeHtml(linkUrl)}" class="ocs__btn ncs-btn" ${isExternalUrl(linkUrl) ? 'target="_blank" rel="noopener noreferrer"' : ''}>Open Full Page</a>`
+            ? `<a href="${escapeHtml(linkUrl)}" class="ocs__btn ncs-btn" ${isExternalUrl(linkUrl) ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="Open full page for ${escapeHtml(item.title)}">Open Full Page${isExternalUrl(linkUrl) ? '<span class="sr-only"> (opens in new tab)</span>' : ''}</a>`
             : ''
         }
       `;

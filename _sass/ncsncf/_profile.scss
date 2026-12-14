@@ -144,8 +144,8 @@
     width: 100%;
     min-height: 3.35rem;
     padding: 0.85rem 1.1rem;
-    background: #6b5857 !important;
-    background-color: #6b5857 !important;
+    background: #63504f !important;
+    background-color: #63504f !important;
     color: var(--pref-text-color, #ffffff) !important;
     border: 1.5px solid var(--field-border, var(--ui-border)) !important;
     border-radius: 10px;
@@ -176,10 +176,10 @@
     &:-webkit-autofill:focus,
     &:-webkit-autofill:active {
       -webkit-background-clip: border-box !important;
-      -webkit-box-shadow: 0 0 0 1000px #6b5857 inset !important;
-      box-shadow: 0 0 0 1000px #6b5857 inset !important;
+      -webkit-box-shadow: 0 0 0 1000px #63504f inset !important;
+      box-shadow: 0 0 0 1000px #63504f inset !important;
       -webkit-text-fill-color: var(--pref-text-color, #ffffff) !important;
-      background-color: #6b5857 !important;
+      background-color: #63504f !important;
       caret-color: var(--pref-text-color, #ffffff) !important;
     }
   }
@@ -297,8 +297,8 @@
     align-items: flex-start;
     gap: 0.65rem;
     padding: 1.35rem;
-    background: #6b5857 !important;
-    background-color: #6b5857 !important;
+    background: #63504f !important;
+    background-color: #63504f !important;
     border: 1px solid var(--ui-border) !important;
     border-radius: 12px;
     margin: 0;
@@ -329,7 +329,7 @@
 
     &--housing {
       background-color: #f4e6ce !important;
-      color: #6b4512 !important;
+      color: #623e0d !important;
     }
 
     &--social {
@@ -374,16 +374,16 @@ html.user-theme-active .ncs-profile {
   input.ocs__input.ncs-profile__input,
   textarea.ocs__input.ncs-profile__textarea,
   .ocs__grid-cell.ncs-profile__event-item {
-    background: #6b5857 !important;
-    background-color: #6b5857 !important;
+    background: #63504f !important;
+    background-color: #63504f !important;
   }
 
   #profileSettingsForm input.ocs__input.ncs-profile__input:-webkit-autofill,
   #profileSettingsForm input.ocs__input.ncs-profile__input:-webkit-autofill:hover,
   #profileSettingsForm input.ocs__input.ncs-profile__input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px #6b5857 inset !important;
-    box-shadow: 0 0 0 1000px #6b5857 inset !important;
-    background-color: #6b5857 !important;
+    -webkit-box-shadow: 0 0 0 1000px #63504f inset !important;
+    box-shadow: 0 0 0 1000px #63504f inset !important;
+    background-color: #63504f !important;
   }
 
   :is(a, button).ocs__btn.ncs-profile__white-btn {
@@ -399,7 +399,7 @@ html.user-theme-active .ncs-profile {
 
   span.ncs-profile__category-pill--housing {
     background-color: #f4e6ce !important;
-    color: #6b4512 !important;
+    color: #623e0d !important;
   }
 
   span.ncs-profile__category-pill--social {

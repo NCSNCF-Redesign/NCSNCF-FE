@@ -214,10 +214,11 @@
           opacity: 0.85;
         }
 
-        &:focus {
-          outline: none;
+        &:focus-visible {
+          outline: 3px solid $event-ink-bright !important;
+          outline-offset: 2px !important;
           border-color: $event-accent;
-          box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+          box-shadow: 0 0 0 5px $event-card-bg;
         }
       }
     }

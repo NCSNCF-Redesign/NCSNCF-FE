@@ -222,7 +222,7 @@ button.ocs__btn,
   text-decoration: none !important;
   cursor: pointer;
   background-color: var(--pref-accent-color, #ffffff);
-  color: var(--pref-bg-color, #5b4241) !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
   border: 2px solid var(--pref-accent-color, #ffffff);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 
@@ -477,7 +477,7 @@ body.cms-editing-active img[data-cms-img] {
 
 html.user-theme-active .ncsncf-hero,
 .ncsncf-hero {
-  h2, p, .hero-org-name, .ocs_description {
+  h1, h2, p, .hero-org-name, .ocs_description {
     color: #ffffff !important;
   }
 
@@ -489,9 +489,9 @@ html.user-theme-active .ncsncf-hero,
 }
 
 html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline) {
-  background-color: var(--pref-accent-color, #e8dfdf) !important;
-  color: var(--pref-bg-color, #3d2827) !important;
-  border-color: var(--pref-accent-color, #e8dfdf) !important;
+  background-color: var(--pref-accent-color, #fbf7f7) !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
+  border-color: var(--pref-accent-color, #fbf7f7) !important;
 }
 
 .ncsncf-hero__desc {

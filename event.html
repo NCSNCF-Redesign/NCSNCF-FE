@@ -62,7 +62,7 @@ show_reading_time: false
         <h2 id="heading-cal-ics">Save to Calendar</h2>
         <p >Download an iCalendar (.ics) file to add this gathering to your Apple Calendar, Google Calendar, or Microsoft Outlook.</p>
         <button type="button" id="event-download-ics" class="ocs__btn ncs-btn">
-          📅 Download .ICS Event File
+          <span aria-hidden="true">📅 </span>Download .ICS Event File
         </button>
       </section>
     </div>
@@ -112,7 +112,7 @@ show_reading_time: false
         <div id="external-rsvp-box" class="ncs-event-detail__external-rsvp" style="display: none;">
           <p id="external-rsvp-note">This event also supports direct external registration or ticket purchase:</p>
           <a id="external-rsvp-anchor" href="#" target="_blank" rel="noopener noreferrer" class="ocs__btn ncs-btn">
-            External Registration / Tickets &rarr;
+            External Registration / Tickets &rarr;<span class="sr-only"> (opens in new tab)</span>
           </a>
         </div>
       </div>

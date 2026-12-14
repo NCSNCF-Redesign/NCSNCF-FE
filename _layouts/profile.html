@@ -499,6 +499,7 @@ active_tab: profile
         const eventId = encodeURIComponent(ev.id || '');
         const eventTitle = encodeURIComponent(ev.title || '');
         link.href = `${baseurl}/event/?id=${eventId}&title=${eventTitle}`;
+        link.setAttribute('aria-label', `Event Details and RSVP for ${ev.title || 'Community Event'}`);
         link.textContent = 'Event Details & RSVP →';
 
         item.append(badge, title, meta, link);

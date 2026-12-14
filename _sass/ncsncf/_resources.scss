@@ -146,10 +146,11 @@
           opacity: 0.85;
         }
 
-        &:focus {
-          outline: none;
+        &:focus-visible {
+          outline: 3px solid $res-ink-bright !important;
+          outline-offset: 2px !important;
           border-color: $res-link;
-          box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+          box-shadow: 0 0 0 5px $res-bg-dark;
         }
       }
 
@@ -353,7 +354,6 @@
     border: 2px solid $res-border-strong !important;
     border-radius: 999px !important;
     box-sizing: border-box;
-    outline: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 
     &::placeholder {
@@ -361,8 +361,11 @@
       font-size: 1.15rem;
     }
 
-    &:focus {
+    &:focus-visible {
       border-color: $res-ink-cream !important;
+      outline: 3px solid $res-ink-bright !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px $res-bg-dark;
     }
   }
 

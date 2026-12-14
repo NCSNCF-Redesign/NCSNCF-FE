@@ -14,19 +14,26 @@ show_reading_time: false
       <h1>Sign Up</h1>
       <form id="signupForm" class="ncs-auth__form" onsubmit="handleSignup(event); return false;">
         <div class="ncs-auth__group form-group">
-          <input type="text" id="name" placeholder="Name" required autocomplete="name">
+          <label for="name" class="ncs-auth__label">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required autocomplete="name">
         </div>
         <div class="ncs-auth__group form-group">
-          <input type="text" id="uid" placeholder="Username" required autocomplete="username">
+          <label for="uid" class="ncs-auth__label">Username</label>
+          <input type="text" id="uid" placeholder="Choose a username" required autocomplete="username">
         </div>
         <div class="ncs-auth__group form-group">
-          <input type="email" id="email" placeholder="Email" required autocomplete="email">
+          <label for="email" class="ncs-auth__label">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
         </div>
         <div class="ncs-auth__group form-group">
-          <input type="password" id="password" placeholder="Password" required autocomplete="new-password">
+          <label for="password" class="ncs-auth__label">Password</label>
+          <div class="ncs-auth__password-wrap">
+            <input type="password" id="password" placeholder="Create a password" required autocomplete="new-password">
+            <button type="button" id="toggleSignupPassword" class="ncs-auth__toggle-pw" aria-pressed="false" aria-controls="password">Show</button>
+          </div>
         </div>
         <button type="submit" id="signupSubmitBtn" class="ncs-auth__submit-btn submit-button">Sign Up</button>
-        <p id="signupMessage" class="ncs-auth__message"></p>
+        <p id="signupMessage" class="ncs-auth__message" role="status" aria-live="polite"></p>
       </form>
       <p class="ncs-auth__toggle auth-toggle">
         Already have an account? <a href="{{ '/login' | relative_url }}">Log in here</a>
@@ -36,7 +43,7 @@ show_reading_time: false
 
   <!-- Right Side: The Image Showcase -->
   <div class="ncs-auth__showcase-side showcase-side">
-    <img src="{{site.baseurl}}/images/NCSNCF.jpg" alt="NCSNCF Showcase">
+    <img src="{{site.baseurl}}/images/NCSNCF.jpg" alt="North County Special Needs Community Foundation members gathered together">
   </div>
 </section>
 
@@ -46,6 +53,17 @@ show_reading_time: false
   // Read the URL for a redirect parameter and set fallback destination
   const urlParams = new URLSearchParams(window.location.search);
   const redirectTarget = urlParams.get('redirect') || '{{ site.baseurl }}/login';
+
+  const toggleSignupPwBtn = document.getElementById('toggleSignupPassword');
+  const signupPwInput = document.getElementById('password');
+  if (toggleSignupPwBtn && signupPwInput) {
+    toggleSignupPwBtn.addEventListener('click', () => {
+      const showing = signupPwInput.type === 'password';
+      signupPwInput.type = showing ? 'text' : 'password';
+      toggleSignupPwBtn.textContent = showing ? 'Hide' : 'Show';
+      toggleSignupPwBtn.setAttribute('aria-pressed', String(showing));
+    });
+  }
 
   window.handleSignup = async function(event) {
     if (event) {

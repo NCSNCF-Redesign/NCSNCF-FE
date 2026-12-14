@@ -19,12 +19,12 @@ show_reading_time: false
 
   <!-- Live Search Bar -->
   <div class="ncs-resources_search-wrap">
+    <label for="resource-search" class="sr-only">Search community resources</label>
     <input
       type="search"
       id="resource-search"
       class="ncs-resources_search-input"
       placeholder="Search resources by name, category, or keyword (e.g., Housing, IHSS, Autism)..."
-      aria-label="Search community resources"
     >
   </div>
 
@@ -74,9 +74,9 @@ show_reading_time: false
   </div>
 
   <!-- Main 3-Column Resource Content -->
-  <main id="resources-columns" class="ncs-resources_columns" aria-label="Community Resources Directory">
+  <section id="resources-columns" class="ncs-resources_columns" aria-label="Community Resources Directory" aria-live="polite">
     <div class="ncs-resources_empty">Loading community resources...</div>
-  </main>
+  </section>
 </div>
 
 <footer class="ncsncf-footer">
@@ -382,12 +382,12 @@ show_reading_time: false
         catHTML += `
           <li class="ncs-resources_item">
             ${item.url
-              ? `<a href="${escapeHTML(href)}" ${targetAttr}>${escapeHTML(item.title)}</a>`
+              ? `<a href="${escapeHTML(href)}" ${targetAttr}>${escapeHTML(item.title)}${isExternal ? '<span class="sr-only"> (opens in new tab)</span>' : ''}</a>`
               : `<strong>${escapeHTML(item.title)}</strong>`}
             ${item.phone ? `<span class="ncs-res-phone">${escapeHTML(item.phone)}</span>` : ''}
             ${item.email && !item.url ? `<a href="mailto:${escapeHTML(item.email)}">${escapeHTML(item.email)}</a>` : ''}
             ${item.description ? `<span class="ncs-res-details">${escapeHTML(item.description)}</span>` : ''}
-            ${isAdminUser ? `<button type="button" class="ncs-resources_delete-btn" title="Delete item" data-del-item="${escapeHTML(item.title)}" data-cat="${escapeHTML(cat.category)}">&times;</button>` : ''}
+            ${isAdminUser ? `<button type="button" class="ncs-resources_delete-btn" title="Delete ${escapeHTML(item.title)}" aria-label="Delete ${escapeHTML(item.title)}" data-del-item="${escapeHTML(item.title)}" data-cat="${escapeHTML(cat.category)}">&times;</button>` : ''}
           </li>
         `;
       });

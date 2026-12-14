@@ -1,19 +1,21 @@
 /* ---------- User theme: plain color (no gradients) ---------- */
 
 :root {
-  --pref-bg-color: #6b5857;
+  --pref-bg-color: #63504f;
   --pref-text-color: #ffffff;
   --pref-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   --pref-font-size: 16px;
-  --pref-accent-color: #e8dfdf;
+  --pref-accent-color: #fbf7f7;
+  --pref-btn-ink: #3e2b2a;
   --pref-success-color: #22c55e;
-  --text-muted: #e8dfdf;
+  --text-muted: #fbf7f7;
 
-  /* Derived UI variables (NCSNCF default palette) */
+  /* Derived UI variables (NCSNCF WCAG AAA default palette) */
   --panel: #5b4241;
   --panel-mid: #5b4241;
   --ui-bg: rgba(91, 66, 65, 0.35);
-  --ui-border: rgba(232,223,223,0.28);
+  --ui-border: rgba(255, 255, 255, 0.54);
+  --field-border: rgba(255, 255, 255, 0.62);
   --emoji-bg: rgba(255,255,255,0.9);
   --glass-tint: color-mix(in srgb, var(--panel) 68%, transparent);
   --navbar-surface: color-mix(in srgb, var(--panel) 96%, var(--pref-text-color) 4%);
@@ -280,13 +282,13 @@
   #save-theme-btn,
   .ocs__tabs--cards .ocs__tabs-btn.active {
     background-color: var(--pref-accent-color) !important;
-    color: var(--pref-bg-color) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
     border-color: var(--pref-accent-color) !important;
   }
 
   .submit-button {
     background-color: var(--pref-accent-color) !important;
-    color: var(--pref-bg-color) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
     border-color: var(--pref-accent-color) !important;
   }
 
@@ -331,7 +333,7 @@
   .pillar-btn,
   .ocs_btn--primary {
     background-color: var(--pref-accent-color) !important;
-    color: var(--pref-bg-color) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
     border-color: var(--pref-accent-color) !important;
   }
 
@@ -387,16 +389,19 @@ html.user-theme-active textarea::placeholder {
 }
 
 html.user-theme-active .ocs__tabs--cards a.ocs__tabs-btn.active,
+html.user-theme-active .ocs__tabs--cards button.ocs__tabs-btn.active,
 html.user-theme-active .ocs__tabs--cards .ocs__tabs-btn.active,
 html.user-theme-active a.tab-btn.active.ocs__tabs-btn,
+html.user-theme-active button.tab-btn.active.ocs__tabs-btn,
 .ocs__tabs--cards .ocs__tabs-btn.active {
-  background-color: var(--pref-accent-color, #e8dfdf) !important;
-  color: var(--pref-bg-color, #6b5857) !important;
-  border-color: var(--pref-accent-color, #e8dfdf) !important;
+  background-color: var(--pref-accent-color, #fbf7f7) !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
+  border-color: var(--pref-accent-color, #fbf7f7) !important;
   font-weight: 700 !important;
 }
 
 html.user-theme-active .ocs__tabs--cards a.ocs__tabs-btn:not(.active),
+html.user-theme-active .ocs__tabs--cards button.ocs__tabs-btn:not(.active),
 html.user-theme-active .ocs__tabs--cards .ocs__tabs-btn:not(.active),
 .ocs__tabs--cards .ocs__tabs-btn:not(.active) {
   background-color: var(--panel, #5b4241) !important;

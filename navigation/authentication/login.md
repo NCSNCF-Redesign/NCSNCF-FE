@@ -14,13 +14,18 @@ show_reading_time: false
       <h1>Welcome Back</h1>
       <form id="pythonForm" class="ncs-auth__form" onsubmit="loginBoth(); return false;">
         <div class="ncs-auth__group form-group">
-          <input type="text" id="uid" placeholder="Username" required>
+          <label for="uid" class="ncs-auth__label">Username</label>
+          <input type="text" id="uid" placeholder="Enter your username" autocomplete="username" required>
         </div>
         <div class="ncs-auth__group form-group">
-          <input type="password" id="password" placeholder="Password" required>
+          <label for="password" class="ncs-auth__label">Password</label>
+          <div class="ncs-auth__password-wrap">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" id="toggleLoginPassword" class="ncs-auth__toggle-pw" aria-pressed="false" aria-controls="password">Show</button>
+          </div>
         </div>
         <button type="submit" class="ncs-auth__submit-btn submit-button">Sign In</button>
-        <p id="message" class="ncs-auth__message"></p>
+        <p id="message" class="ncs-auth__message" role="status" aria-live="polite"></p>
       </form>
       <p class="ncs-auth__toggle auth-toggle">
         Don't have an account? <a href="{{ '/signup' | relative_url }}">Sign up here!</a>
@@ -30,7 +35,7 @@ show_reading_time: false
 
   <!-- Right Side: The Image Showcase -->
   <div class="ncs-auth__showcase-side showcase-side">
-    <img src="{{site.baseurl}}/images/NCSNCF.jpg" alt="NCSNCF Showcase">
+    <img src="{{site.baseurl}}/images/NCSNCF.jpg" alt="North County Special Needs Community Foundation members gathered together">
   </div>
 </section>
 
@@ -40,6 +45,17 @@ show_reading_time: false
   // Read the URL for a redirect parameter and set fallback destination
   const urlParams = new URLSearchParams(window.location.search);
   const redirectTarget = urlParams.get('redirect') || '{{site.baseurl}}/profile';
+
+  const toggleLoginPwBtn = document.getElementById('toggleLoginPassword');
+  const loginPwInput = document.getElementById('password');
+  if (toggleLoginPwBtn && loginPwInput) {
+    toggleLoginPwBtn.addEventListener('click', () => {
+      const showing = loginPwInput.type === 'password';
+      loginPwInput.type = showing ? 'text' : 'password';
+      toggleLoginPwBtn.textContent = showing ? 'Hide' : 'Show';
+      toggleLoginPwBtn.setAttribute('aria-pressed', String(showing));
+    });
+  }
 
   window.loginBoth = function () {
     if (springEnabled) {

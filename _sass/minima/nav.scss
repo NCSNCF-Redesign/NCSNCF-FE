@@ -27,7 +27,7 @@
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.4rem;
     padding: 0;
     border-radius: 0;
     background: none;
@@ -46,6 +46,14 @@
     top: auto !important;
     right: auto !important;
   }
+
+  .site-nav label[for="nav-trigger"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 #loginArea.page-link {
@@ -53,7 +61,7 @@
 }
 
 #site-logo {
-  height: 52px;
+  height: 44px;
   width: auto;
   display: block;
   vertical-align: middle;

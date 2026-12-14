@@ -112,10 +112,11 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    min-height: 44px;
     padding: 0.75rem 1.5rem;
     border-radius: 6px;
     background: var(--ncs-accent) !important;
-    color: var(--ncs-bg) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
     border: 2px solid var(--ncs-accent) !important;
     font-weight: 700;
     text-decoration: none !important;
@@ -176,7 +177,7 @@
 
         .ocs__btn {
           background-color: var(--ncs-accent) !important;
-          color: var(--ncs-bg) !important;
+          color: var(--pref-btn-ink, #3e2b2a) !important;
           border: 2px solid var(--ncs-accent) !important;
           padding: 0.75rem 1.75rem;
           border-radius: 6px;
@@ -287,7 +288,11 @@
     font-size: 1.15rem;
 
     &--error {
-      color: #fca5a5;
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      background-color: #7f1d1d;
+      color: #ffffff !important;
     }
   }
 
@@ -322,7 +327,7 @@
 
     button[type="submit"] {
       background: var(--ncs-accent);
-      color: var(--ncs-bg);
+      color: var(--pref-btn-ink, #3e2b2a);
       border: none;
       padding: 0.6rem 1.5rem;
       border-radius: 6px;
