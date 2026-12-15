@@ -6,25 +6,23 @@ show_reading_time: false
 ---
 
 <!-- Asymmetric Scrapbook / Collage Split Hero -->
-<section class="ncsncf-hero" aria-labelledby="hero-welcome-heading">
+<section class="ncsncf-hero" aria-labelledby="hero-org-heading">
   <div class="ncsncf-hero__inner">
     <div class="ncsncf-hero__content">
-      <p data-cms-key="org_subtitle" class="ncsncf-hero__eyebrow hero-org-name">
+      <h1 id="hero-org-heading" data-cms-key="org_subtitle" class="hero-org-name">
         North County Special Needs Community Foundation
-      </p>
-      <h1 id="hero-welcome-heading" data-cms-key="hero_headline" class="ncsncf-hero__headline">
-        Where Friendship, Belonging, and Independence Thrive
       </h1>
+      <p data-cms-key="hero_headline" class="ncsncf-hero__tagline">
+        Where Friendship, Belonging, and Independence Thrive
+      </p>
       <p data-cms-key="hero_desc" class="ocs_description ncsncf-hero__desc">
         Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
       </p>
       <div class="ocs_links ncsncf-hero__actions">
-        <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn ocs_btn--pill" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
-        <a data-cms-key="hero_btn1" data-cms-link="true" class="ocs_btn ocs_btn--outline" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
+        <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn ncsncf-hero__btn" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
+        <a data-cms-key="hero_btn1" data-cms-link="true" class="ocs_btn ncsncf-hero__btn" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
+        <a data-cms-key="hero_btn3" data-cms-link="true" class="ocs_btn ncsncf-hero__btn" href="{{ site.baseurl }}/survey">Community Survey</a>
       </div>
-      <p class="ncsncf-hero__secondary-link">
-        <a data-cms-key="hero_btn3" data-cms-link="true" class="ncsncf-hero__text-link" href="{{ site.baseurl }}/survey">Share your voice in our Community Survey &rarr;</a>
-      </p>
     </div>
 
     <div class="ncsncf-hero__collage" aria-label="Community photo collage">
