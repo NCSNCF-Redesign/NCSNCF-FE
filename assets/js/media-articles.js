@@ -1,0 +1,1099 @@
+// assets/js/media-articles.js
+import { pythonURI, fetchOptions } from './api/config.js';
+
+const ALLOWED_EDITOR_UIDS = new Set(['tonyrubino', 'trubino']);
+
+export function getFallbackMedia(baseurl = '') {
+  return [
+    {
+      id: 'fallback-1',
+      title: 'Poway Padres Softball Team Celebrates Gold Medal Season',
+      date: '2026-10-15',
+      category: 'Article',
+      source: 'San Diego Union-Tribune',
+      url: 'https://sandiegouniontribune.com',
+      summary: 'Athletes with special needs and volunteer coaches from Poway finish an undefeated season, inspiring community members across North County.',
+      thumbnail: `${baseurl}/images/gallery/poway-padres-gold-medal.jpg`,
+      author: 'Sports Desk',
+      featured: false
+    },
+    {
+      id: 'fallback-2',
+      title: 'Monte Vista Independent Living Housing Project Groundbreaking',
+      date: '2026-09-22',
+      category: 'Article',
+      source: 'Poway News Chieftain',
+      url: 'https://sandiegouniontribune.com',
+      summary: 'Foundation President Tony Rubino and local civic leaders unveil blueprints for affordable, supported independent housing in North County.',
+      thumbnail: `${baseurl}/images/gallery/community-fundrasing-event.jpg`,
+      author: 'Local News Staff',
+      featured: false
+    },
+    {
+      id: 'fallback-3',
+      title: 'FOX 5 San Diego Feature: Building Community for Special Needs Families',
+      date: '2026-08-10',
+      category: 'Video',
+      source: 'FOX 5 San Diego',
+      url: 'https://fox5sandiego.com',
+      summary: "Special broadcast highlighting NCSNCF's recreational tournaments, weekend socials, and life-skills workshops for adults with disabilities.",
+      thumbnail: `${baseurl}/images/NCSNCF.jpg`,
+      author: 'Community News',
+      featured: false
+    },
+    {
+      id: 'fallback-4',
+      title: 'Two Decades of Inclusion: Celebrating 20 Years of NCSNCF',
+      date: '2026-06-04',
+      category: 'Press Release',
+      source: 'NCSNCF Official Press',
+      url: `${baseurl}/about/`,
+      summary: 'Official foundation statement marking 20 years of humanitarian service, athletic programs, and caregiver retreat weekends across Poway and Ramona.',
+      thumbnail: `${baseurl}/images/gallery/celebrating-20-years.jpg`,
+      author: 'Tony Rubino',
+      featured: true
+    },
+    {
+      id: 'fallback-5',
+      title: 'Annual Caregiver Retreat in Julian Offers Rest and Respite',
+      date: '2026-05-18',
+      category: 'Photo Gallery',
+      source: 'North County Community Voice',
+      url: `${baseurl}/media/`,
+      summary: 'Photographic retrospective of the annual mountain retreat providing respite, friendship, and collaborative circles for family caregivers.',
+      thumbnail: `${baseurl}/images/gallery/group-photo.jpg`,
+      author: 'Staff Reporter',
+      featured: false
+    },
+    {
+      id: 'fallback-6',
+      title: 'NBC 7 San Diego: Softball League Connects Neurodivergent Youth',
+      date: '2026-03-12',
+      category: 'Video',
+      source: 'NBC 7 San Diego',
+      url: 'https://nbcsandiego.com',
+      summary: 'Inspiring video interview with athletes, parents, and community volunteers highlighting the transformative impact of inclusive sports.',
+      thumbnail: `${baseurl}/images/gallery/bowling-party-1.jpg`,
+      author: 'NBC 7 Spotlight',
+      featured: false
+    }
+  ];
+}
+
+export function initMediaHub(baseurl = '') {
+  const FALLBACK_MEDIA = getFallbackMedia(baseurl);
+
+  let mediaItems = [];
+  let pendingItems = [];
+  let customUrls = [];
+  let hiddenItems = [];
+  let currentCategory = 'all';
+  let currentSort = 'date_desc';
+  let currentSearch = '';
+  let isAuthorizedEditor = false;
+  let lastFocusedElement = null;
+  let toastTimer = null;
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function sanitizeUrl(url, fallback = '#') {
+    if (!url || typeof url !== 'string') return fallback;
+    const trimmed = url.trim();
+    if (!trimmed) return fallback;
+    if (trimmed.startsWith('/')) return trimmed;
+    try {
+      const parsed = new URL(trimmed, window.location.origin);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.href;
+      }
+    } catch (_) {
+      return fallback;
+    }
+    return fallback;
+  }
+
+  function isExternalUrl(url) {
+    if (!url || url === '#' || url.startsWith('/')) return false;
+    try {
+      return new URL(url, window.location.origin).origin !== window.location.origin;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getVideoEmbedUrl(url) {
+    if (!url) return null;
+    try {
+      const parsed = new URL(url, window.location.origin);
+      const host = parsed.hostname.replace(/^www\./, '');
+      if (host === 'youtube.com' || host === 'm.youtube.com') {
+        if (parsed.pathname.startsWith('/embed/')) return parsed.href;
+        const v = parsed.searchParams.get('v');
+        if (v) return `https://www.youtube.com/embed/${encodeURIComponent(v)}`;
+        const shorts = parsed.pathname.match(/^\/shorts\/([a-zA-Z0-9_-]+)/);
+        if (shorts) return `https://www.youtube.com/embed/${encodeURIComponent(shorts[1])}`;
+      }
+      if (host === 'youtu.be') {
+        const id = parsed.pathname.slice(1).split('/')[0];
+        if (id) return `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
+      }
+      if (host === 'vimeo.com') {
+        const id = parsed.pathname.replace(/^\//, '').split('/')[0];
+        if (/^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}`;
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  function isFallbackItem(item) {
+    return String(item?.id || '').startsWith('fallback-');
+  }
+
+  function formatDate(isoStr) {
+    if (!isoStr) return 'Date TBD';
+    const parts = String(isoStr).split('-');
+    if (parts.length === 3) {
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      if (!Number.isNaN(d.getTime())) {
+        return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+    }
+    return isoStr;
+  }
+
+  function getCtaLabel(category) {
+    switch (category) {
+      case 'Video':
+        return 'Watch Video';
+      case 'Photo Gallery':
+        return 'View Photos';
+      case 'Press Release':
+        return 'Read Release';
+      default:
+        return 'Read Article';
+    }
+  }
+
+  function showToast(message, type = 'info') {
+    const toast = document.getElementById('media-toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.dataset.type = type;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3800);
+  }
+
+  async function checkPermissions() {
+    try {
+      const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
+      if (!res.ok) return;
+      const user = await res.json();
+      const uid = (user.uid || '').toLowerCase().trim();
+      const role = (user.role || '').toLowerCase().trim();
+
+      if (
+        Boolean(user.is_admin) ||
+        ['admin', 'teacher', 'staff'].includes(role) ||
+        ALLOWED_EDITOR_UIDS.has(uid)
+      ) {
+        isAuthorizedEditor = true;
+        const adminBar = document.getElementById('media-admin-bar');
+        if (adminBar) adminBar.style.display = 'flex';
+        await loadScraperState();
+      }
+    } catch (err) {
+      console.warn('Could not verify permissions for media hub:', err);
+    }
+  }
+
+  async function loadScraperState() {
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/scraper`, fetchOptions);
+      if (!res.ok) return;
+      const data = await res.json();
+      const toggle = document.getElementById('scraper-enabled-toggle');
+      if (toggle && data.config) {
+        toggle.checked = Boolean(data.config.enabled);
+      }
+      customUrls = Array.isArray(data.config?.custom_urls) ? data.config.custom_urls : [];
+      hiddenItems = Array.isArray(data.config?.hidden_items) ? data.config.hidden_items : [];
+      pendingItems = Array.isArray(data.pending) ? data.pending : [];
+      renderCustomSources();
+      renderHiddenItems();
+      renderSuggestions();
+    } catch (err) {
+      console.warn('Could not load scraper configuration:', err);
+    }
+  }
+
+  function renderCustomSources() {
+    const list = document.getElementById('custom-sources-list');
+    if (!list) return;
+
+    list.innerHTML = '';
+    if (customUrls.length === 0) {
+      list.innerHTML = '<p style="margin: 0; font-size: 0.9rem; opacity: 0.75;">No custom recurring source URLs saved yet.</p>';
+      return;
+    }
+
+    customUrls.forEach((url) => {
+      const row = document.createElement('div');
+      row.className = 'ocs__card';
+      row.style.cssText = 'padding: 0.6rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;';
+
+      const safeHref = sanitizeUrl(url, '');
+      row.innerHTML = `
+        <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="word-break: break-all; font-size: 0.92rem;">
+          ${escapeHtml(url)}
+        </a>
+        <button type="button" class="ocs__btn ncs-btn-danger btn-remove-custom-source" style="padding: 0.3rem 0.65rem; font-size: 0.85rem;">
+          Remove
+        </button>
+      `;
+
+      row.querySelector('.btn-remove-custom-source')?.addEventListener('click', (e) => {
+        handleRemoveCustomSource(url, e.currentTarget);
+      });
+
+      list.appendChild(row);
+    });
+  }
+
+  function renderHiddenItems() {
+    const list = document.getElementById('hidden-items-list');
+    if (!list) return;
+
+    list.innerHTML = '';
+    if (hiddenItems.length === 0) {
+      list.innerHTML = '<p style="margin: 0; font-size: 0.9rem; opacity: 0.75;">No permanently hidden posts.</p>';
+      return;
+    }
+
+    hiddenItems.forEach((entry) => {
+      const row = document.createElement('div');
+      row.className = 'ocs__card';
+      row.style.cssText = 'padding: 0.6rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;';
+
+      const label = entry.title || entry.key;
+      const safeHref = entry.url ? sanitizeUrl(entry.url, '') : '';
+      row.innerHTML = `
+        <div style="flex: 1; min-width: 200px; font-size: 0.92rem;">
+          <strong>${escapeHtml(label)}</strong>
+          ${safeHref ? ` &mdash; <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="word-break: break-all;">View link</a>` : ''}
+        </div>
+        <button type="button" class="ocs__btn ncs-btn-secondary btn-unhide-item" style="padding: 0.3rem 0.65rem; font-size: 0.85rem;">
+          Unhide
+        </button>
+      `;
+
+      row.querySelector('.btn-unhide-item')?.addEventListener('click', (e) => {
+        handleUnhideItem(entry.key, e.currentTarget);
+      });
+
+      list.appendChild(row);
+    });
+  }
+
+  async function handleUnhideItem(key, btnEl) {
+    if (btnEl) btnEl.disabled = true;
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/suggestions`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ action: 'unhide', key })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+      hiddenItems = Array.isArray(data.config?.hidden_items)
+        ? data.config.hidden_items
+        : hiddenItems.filter((h) => h.key !== key);
+      renderHiddenItems();
+      showToast('Post unhidden — it will reappear on the next scan.', 'success');
+    } catch (err) {
+      if (btnEl) btnEl.disabled = false;
+      showToast(`Could not unhide post: ${err.message}`, 'error');
+    }
+  }
+
+  async function handleQuickScrapeUrl(e) {
+    e.preventDefault();
+    const input = document.getElementById('scrape-single-url-input');
+    const btn = document.getElementById('scrape-single-url-btn');
+    if (!input) return;
+
+    const rawUrl = input.value.trim();
+    if (!rawUrl || sanitizeUrl(rawUrl, '') === '') {
+      showToast('Please enter a valid http:// or https:// URL.', 'error');
+      return;
+    }
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Fetching...';
+    }
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/scraper`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ scrape_url: rawUrl })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+      pendingItems = Array.isArray(data.pending) ? data.pending : pendingItems;
+      renderSuggestions();
+      input.value = '';
+      showToast(data.message || 'Link scraped and added to pending queue!', 'success');
+
+      document.getElementById('media-suggestions-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      showToast(`Could not scrape link: ${err.message}`, 'error');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Fetch Link to Queue';
+      }
+    }
+  }
+
+  async function handleAddCustomSource(e) {
+    e.preventDefault();
+    const input = document.getElementById('custom-source-url-input');
+    const btn = document.getElementById('add-custom-source-btn');
+    if (!input) return;
+
+    const rawUrl = input.value.trim();
+    if (!rawUrl || sanitizeUrl(rawUrl, '') === '') {
+      showToast('Please enter a valid http:// or https:// source URL.', 'error');
+      return;
+    }
+    if (customUrls.includes(rawUrl)) {
+      showToast('That source URL is already saved.', 'info');
+      return;
+    }
+
+    const updated = [...customUrls, rawUrl];
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+    }
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/scraper`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ custom_urls: updated })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+      customUrls = Array.isArray(data.config?.custom_urls) ? data.config.custom_urls : updated;
+      renderCustomSources();
+      input.value = '';
+      showToast('Recurring news source saved.', 'success');
+    } catch (err) {
+      showToast(`Could not save source URL: ${err.message}`, 'error');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '+ Save Source URL';
+      }
+    }
+  }
+
+  async function handleRemoveCustomSource(urlToRemove, btnEl) {
+    if (btnEl) btnEl.disabled = true;
+    const updated = customUrls.filter((u) => u !== urlToRemove);
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/scraper`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ custom_urls: updated })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+      customUrls = Array.isArray(data.config?.custom_urls) ? data.config.custom_urls : updated;
+      renderCustomSources();
+      showToast('Source URL removed.', 'info');
+    } catch (err) {
+      if (btnEl) btnEl.disabled = false;
+      showToast(`Could not remove source URL: ${err.message}`, 'error');
+    }
+  }
+
+  function renderSuggestions() {
+    const panel = document.getElementById('media-suggestions-panel');
+    const list = document.getElementById('media-suggestions-list');
+    const countEl = document.getElementById('pending-count');
+    if (!panel || !list || !countEl) return;
+
+    countEl.textContent = pendingItems.length;
+    panel.style.display = pendingItems.length > 0 ? 'block' : 'none';
+    list.innerHTML = '';
+
+    pendingItems.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'ocs__card';
+      card.style.cssText = 'padding: 1rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap;';
+
+      const previewUrl = sanitizeUrl(item.url, '');
+      card.innerHTML = `
+        <div style="flex: 1; min-width: 240px;">
+          <strong>${escapeHtml(item.title)}</strong>
+          <span style="opacity: 0.75;">(${escapeHtml(item.category || 'Article')} &bull; ${escapeHtml(formatDate(item.date))})</span>
+          <p style="margin: 0.35rem 0; font-size: 0.9rem;">${escapeHtml(item.summary || '')}</p>
+          ${previewUrl ? `<a href="${escapeHtml(previewUrl)}" target="_blank" rel="noopener noreferrer">Preview Source &rarr;</a>` : ''}
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-shrink: 0; flex-wrap: wrap;">
+          <button type="button" class="ocs__btn ncs-btn btn-approve-suggestion">Approve &amp; Publish</button>
+          <button type="button" class="ocs__btn ncs-btn-secondary btn-dismiss-suggestion">Dismiss</button>
+          <button type="button" class="ocs__btn ncs-btn-danger btn-hide-suggestion">Permanently Hide</button>
+        </div>
+      `;
+
+      card.querySelector('.btn-approve-suggestion')?.addEventListener('click', (e) => {
+        handleSuggestionAction(item.id, 'approve', e.currentTarget);
+      });
+      card.querySelector('.btn-dismiss-suggestion')?.addEventListener('click', (e) => {
+        handleSuggestionAction(item.id, 'dismiss', e.currentTarget);
+      });
+      card.querySelector('.btn-hide-suggestion')?.addEventListener('click', (e) => {
+        handleSuggestionAction(item.id, 'hide', e.currentTarget);
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  async function handleSuggestionAction(itemId, action, btnEl) {
+    if (btnEl) btnEl.disabled = true;
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/suggestions`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ id: itemId, action })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+      pendingItems = Array.isArray(data.pending)
+        ? data.pending
+        : pendingItems.filter((p) => p.id !== itemId);
+      renderSuggestions();
+
+      if (action === 'approve') {
+        if (Array.isArray(data.articles)) {
+          mediaItems = data.articles;
+          renderMediaGrid();
+        } else {
+          await fetchMedia();
+        }
+        showToast('Suggested media item published!', 'success');
+      } else if (action === 'hide') {
+        if (Array.isArray(data.config?.hidden_items)) {
+          hiddenItems = data.config.hidden_items;
+          renderHiddenItems();
+        }
+        showToast('Post permanently hidden from future scans.', 'info');
+      } else {
+        showToast('Suggestion dismissed until next scan.', 'info');
+      }
+    } catch (err) {
+      if (btnEl) btnEl.disabled = false;
+      showToast(`Error updating suggestion: ${err.message}`, 'error');
+    }
+  }
+
+  async function handleDismissAllSuggestions(btnEl) {
+    if (btnEl) btnEl.disabled = true;
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub/suggestions`, {
+        ...fetchOptions,
+        method: 'POST',
+        body: JSON.stringify({ action: 'dismiss_all' })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+      pendingItems = [];
+      renderSuggestions();
+      showToast('All suggestions dismissed until next scan.', 'info');
+    } catch (err) {
+      showToast(`Could not dismiss suggestions: ${err.message}`, 'error');
+    } finally {
+      if (btnEl) btnEl.disabled = false;
+    }
+  }
+
+  async function fetchMedia() {
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub`, fetchOptions);
+      if (res.ok) {
+        const data = await res.json();
+        mediaItems = Array.isArray(data) ? data : [];
+      } else {
+        mediaItems = [...FALLBACK_MEDIA];
+      }
+    } catch (_) {
+      mediaItems = [...FALLBACK_MEDIA];
+    }
+    renderMediaGrid();
+  }
+
+  function filterAndSortLocal(items) {
+    let list = [...items];
+
+    if (currentCategory && currentCategory !== 'all') {
+      list = list.filter(
+        (item) => (item.category || '').toLowerCase() === currentCategory.toLowerCase()
+      );
+    }
+
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      list = list.filter((item) => {
+        const haystack = [item.title, item.summary, item.source, item.author, item.category]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    list.sort((a, b) => {
+      if (currentSort === 'date_asc') return (a.date || '').localeCompare(b.date || '');
+      if (currentSort === 'title_asc') return (a.title || '').localeCompare(b.title || '');
+      if (currentSort === 'title_desc') return (b.title || '').localeCompare(a.title || '');
+      return (b.date || '').localeCompare(a.date || '');
+    });
+
+    return list;
+  }
+
+  function buildCardElement(item, isFeatured = false) {
+    const card = document.createElement('article');
+    card.className = isFeatured
+      ? 'ocs__card ncs-media__card ncs-media__card--featured'
+      : 'ocs__card ncs-media__card';
+
+    const catText = item.category || 'Article';
+    const catLower = catText.toLowerCase().replace(/\s+/g, '-');
+    const badgeClass = `ncs-media__badge--${catLower}`;
+    const placeholderImg = `https://placehold.co/600x340/fdf3e7/604140?text=${encodeURIComponent(catText)}`;
+    const thumbUrl = sanitizeUrl(item.thumbnail, placeholderImg);
+    const linkUrl = sanitizeUrl(item.url, '#');
+    const external = isExternalUrl(linkUrl);
+    const embedUrl = catText === 'Video' ? getVideoEmbedUrl(linkUrl) : null;
+    const opensModal = Boolean(embedUrl) || catText === 'Photo Gallery';
+    const formattedDate = formatDate(item.date);
+    const ctaText = getCtaLabel(catText);
+    const canModify = isAuthorizedEditor && !isFallbackItem(item);
+
+    const primaryActionHtml = opensModal
+      ? `<button type="button" class="ocs__btn ncs-btn btn-open-modal">${escapeHtml(ctaText)} &rarr;</button>`
+      : `<a
+           href="${escapeHtml(linkUrl)}"
+           class="ocs__btn ncs-btn"
+           ${external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+         >
+           ${escapeHtml(ctaText)} ${external ? '<span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span>' : '&rarr;'}
+         </a>`;
+
+    card.innerHTML = `
+      <div class="ncs-media__card-media">
+        <img class="ncs-media__card-img" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <span class="ncs-media__badge ${escapeHtml(badgeClass)}">${escapeHtml(catText)}</span>
+      </div>
+      <div class="ncs-media__card-body">
+        ${isFeatured ? '<span class="ncs-media__spotlight-tag">Featured Spotlight</span>' : ''}
+        <div class="ncs-media__card-meta">
+          <span>${escapeHtml(formattedDate)}</span>
+          ${item.source ? `<span>&bull; ${escapeHtml(item.source)}</span>` : ''}
+          ${item.author ? `<span>&bull; ${escapeHtml(item.author)}</span>` : ''}
+        </div>
+        <h2 class="ncs-media__card-title">${escapeHtml(item.title)}</h2>
+        <p class="ncs-media__card-desc">${escapeHtml(item.summary || 'Select below to view full coverage.')}</p>
+        <div class="ncs-media__card-footer">
+          <div class="ncs-media__card-actions-row">
+            ${primaryActionHtml}
+            <button type="button" class="ocs__btn ncs-btn-secondary btn-share-media" aria-label="Copy link to ${escapeHtml(item.title)}">
+              Share
+            </button>
+          </div>
+          ${
+            canModify
+              ? `<div class="ncs-media__card-admin-actions">
+                   <button type="button" class="ocs__btn ncs-btn-secondary btn-edit-media">Edit</button>
+                   <button type="button" class="ocs__btn ncs-btn-danger btn-delete-media">Delete</button>
+                 </div>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+
+    const imgEl = card.querySelector('.ncs-media__card-img');
+    if (imgEl) {
+      imgEl.addEventListener('error', () => { imgEl.src = placeholderImg; }, { once: true });
+    }
+
+    card.querySelector('.btn-open-modal')?.addEventListener('click', () => {
+      openMediaLightbox(item, embedUrl, thumbUrl, linkUrl);
+    });
+
+    card.querySelector('.btn-share-media')?.addEventListener('click', () => {
+      handleShareItem(item, linkUrl);
+    });
+
+    if (canModify) {
+      card.querySelector('.btn-edit-media')?.addEventListener('click', (e) => {
+        openEditPanel(item, e.currentTarget);
+      });
+
+      const delBtn = card.querySelector('.btn-delete-media');
+      if (delBtn) {
+        let confirmTimer = null;
+        delBtn.addEventListener('click', () => {
+          if (delBtn.dataset.confirming === 'true') {
+            clearTimeout(confirmTimer);
+            delBtn.disabled = true;
+            delBtn.textContent = 'Deleting...';
+            handleDeleteItem(item.id, delBtn);
+          } else {
+            delBtn.dataset.confirming = 'true';
+            delBtn.classList.add('is-confirming');
+            delBtn.textContent = 'Confirm Delete?';
+            confirmTimer = setTimeout(() => {
+              delBtn.dataset.confirming = 'false';
+              delBtn.classList.remove('is-confirming');
+              delBtn.textContent = 'Delete';
+            }, 4000);
+          }
+        });
+      }
+    }
+
+    return card;
+  }
+
+  function renderMediaGrid() {
+    const grid = document.getElementById('media-grid');
+    const spotlight = document.getElementById('media-spotlight');
+    const countEl = document.getElementById('media-results-count');
+    if (!grid) return;
+
+    const displayed = filterAndSortLocal(mediaItems);
+    if (countEl) {
+      countEl.textContent = `Showing ${displayed.length} of ${mediaItems.length} item${mediaItems.length === 1 ? '' : 's'}`;
+    }
+
+    grid.innerHTML = '';
+    if (spotlight) {
+      spotlight.innerHTML = '';
+      spotlight.hidden = true;
+    }
+
+    if (displayed.length === 0) {
+      grid.innerHTML = `
+        <div class="ncs-media__empty">
+          <h3>No Media Coverage Found</h3>
+          <p>Try selecting another category or clearing your search keywords.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const featuredItem = displayed.find((item) => Boolean(item.featured));
+    const remainingItems = featuredItem
+      ? displayed.filter((item) => item.id !== featuredItem.id)
+      : displayed;
+
+    if (featuredItem && spotlight) {
+      spotlight.appendChild(buildCardElement(featuredItem, true));
+      spotlight.hidden = false;
+    }
+
+    remainingItems.forEach((item) => grid.appendChild(buildCardElement(item, false)));
+  }
+
+  function openMediaLightbox(item, embedUrl, thumbUrl, linkUrl) {
+    const dialog = document.getElementById('media-lightbox');
+    const titleEl = document.getElementById('media-lightbox-title');
+    const bodyEl = document.getElementById('media-lightbox-body');
+    if (!dialog || !titleEl || !bodyEl) return;
+
+    titleEl.textContent = item.title || 'Media Preview';
+    bodyEl.innerHTML = '';
+
+    if (embedUrl) {
+      bodyEl.innerHTML = `
+        <div class="ncs-media__video-frame">
+          <iframe
+            src="${escapeHtml(embedUrl)}"
+            title="${escapeHtml(item.title)}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `;
+    } else {
+      bodyEl.innerHTML = `
+        <img class="ncs-media__photo-preview" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}">
+        <p class="ncs-media__modal-caption">
+          <strong>${escapeHtml(formatDate(item.date))}</strong>
+          ${item.source ? ` &bull; ${escapeHtml(item.source)}` : ''}<br>
+          ${escapeHtml(item.summary || '')}
+        </p>
+        ${
+          linkUrl !== '#'
+            ? `<a href="${escapeHtml(linkUrl)}" class="ocs__btn ncs-btn" ${isExternalUrl(linkUrl) ? 'target="_blank" rel="noopener noreferrer"' : ''}>Open Full Page</a>`
+            : ''
+        }
+      `;
+    }
+
+    dialog.showModal();
+  }
+
+  function closeMediaLightbox() {
+    const dialog = document.getElementById('media-lightbox');
+    const bodyEl = document.getElementById('media-lightbox-body');
+    if (bodyEl) bodyEl.innerHTML = '';
+    if (dialog && dialog.open) dialog.close();
+  }
+
+  async function handleShareItem(item, linkUrl) {
+    const shareTarget =
+      linkUrl && linkUrl !== '#'
+        ? new URL(linkUrl, window.location.origin).href
+        : window.location.href;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareTarget);
+      } else {
+        const temp = document.createElement('input');
+        temp.value = shareTarget;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+      showToast(`Link copied for "${item.title}"`, 'success');
+    } catch (_) {
+      showToast('Could not copy link automatically.', 'error');
+    }
+  }
+
+  function updateThumbnailPreview(url) {
+    const wrap = document.getElementById('media-thumb-preview');
+    const img = document.getElementById('media-thumb-preview-img');
+    const status = document.getElementById('media-thumb-preview-status');
+    if (!wrap || !img || !status) return;
+
+    const clean = sanitizeUrl(url, '');
+    if (!clean) {
+      wrap.classList.remove('is-visible');
+      img.removeAttribute('src');
+      status.textContent = '';
+      return;
+    }
+
+    wrap.classList.add('is-visible');
+    status.textContent = 'Loading preview...';
+    img.onload = () => { status.textContent = 'Image preview loaded.'; };
+    img.onerror = () => { status.textContent = 'Could not load image from this URL. A placeholder will be used instead.'; };
+    img.src = clean;
+  }
+
+  function setAdminPanelVisibility(isOpen) {
+    const panel = document.getElementById('media-admin-panel');
+    const toggleBtn = document.getElementById('toggle-add-media-btn');
+    if (!panel) return;
+    panel.style.display = isOpen ? 'block' : 'none';
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  function closeEditPanel() {
+    setAdminPanelVisibility(false);
+    document.getElementById('media-item-form')?.reset();
+    updateThumbnailPreview('');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
+  }
+
+  function openEditPanel(item, triggerEl = null) {
+    const panel = document.getElementById('media-admin-panel');
+    const heading = document.getElementById('media-panel-heading');
+    const saveBtn = document.getElementById('save-media-btn');
+    const titleInput = document.getElementById('media-input-title');
+    if (!panel) return;
+
+    lastFocusedElement = triggerEl || document.activeElement;
+    setAdminPanelVisibility(true);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    if (item) {
+      heading.textContent = `Edit Press Item: ${item.title}`;
+      saveBtn.textContent = 'Save Changes';
+      document.getElementById('media-edit-id').value = item.id || '';
+      titleInput.value = item.title || '';
+      document.getElementById('media-input-date').value = item.date || '';
+      document.getElementById('media-input-category').value = item.category || 'Article';
+      document.getElementById('media-input-source').value = item.source || '';
+      document.getElementById('media-input-url').value = item.url || '';
+      document.getElementById('media-input-thumbnail').value = item.thumbnail || '';
+      document.getElementById('media-input-author').value = item.author || '';
+      document.getElementById('media-input-featured').checked = Boolean(item.featured);
+      document.getElementById('media-input-summary').value = item.summary || '';
+      updateThumbnailPreview(item.thumbnail || '');
+    } else {
+      heading.textContent = 'Add Press Coverage or Media Item';
+      saveBtn.textContent = 'Publish Media Item';
+      document.getElementById('media-item-form').reset();
+      document.getElementById('media-edit-id').value = '';
+      updateThumbnailPreview('');
+    }
+
+    titleInput?.focus();
+  }
+
+  async function handleSaveItem(e) {
+    e.preventDefault();
+    const saveBtn = document.getElementById('save-media-btn');
+    const id = document.getElementById('media-edit-id').value;
+    const isEdit = Boolean(id);
+    const originalLabel = isEdit ? 'Save Changes' : 'Publish Media Item';
+
+    const rawUrl = document.getElementById('media-input-url').value.trim();
+    const rawThumb = document.getElementById('media-input-thumbnail').value.trim();
+
+    if (rawUrl && sanitizeUrl(rawUrl, '') === '') {
+      showToast('Please enter a valid http:// or https:// link URL.', 'error');
+      return;
+    }
+    if (rawThumb && sanitizeUrl(rawThumb, '') === '') {
+      showToast('Please enter a valid http:// or https:// thumbnail URL.', 'error');
+      return;
+    }
+
+    const payload = {
+      id: id || undefined,
+      title: document.getElementById('media-input-title').value.trim(),
+      date: document.getElementById('media-input-date').value,
+      category: document.getElementById('media-input-category').value,
+      source: document.getElementById('media-input-source').value.trim(),
+      url: rawUrl,
+      thumbnail: rawThumb,
+      author: document.getElementById('media-input-author').value.trim(),
+      featured: document.getElementById('media-input-featured').checked,
+      summary: document.getElementById('media-input-summary').value.trim()
+    };
+
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+    }
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub`, {
+        ...fetchOptions,
+        method: isEdit ? 'PUT' : 'POST',
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Server returned ${res.status}`);
+      }
+
+      const resData = await res.json();
+      if (Array.isArray(resData.articles)) {
+        mediaItems = resData.articles;
+        renderMediaGrid();
+      } else {
+        await fetchMedia();
+      }
+
+      closeEditPanel();
+      showToast(`Media item ${isEdit ? 'updated' : 'published'} successfully!`, 'success');
+    } catch (err) {
+      showToast(`Error saving media item: ${err.message}`, 'error');
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = originalLabel;
+      }
+    }
+  }
+
+  async function handleDeleteItem(itemId, btnEl) {
+    try {
+      const res = await fetch(`${pythonURI}/api/media-hub?id=${encodeURIComponent(itemId)}`, {
+        ...fetchOptions,
+        method: 'DELETE'
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Server returned ${res.status}`);
+      }
+
+      const resData = await res.json().catch(() => ({}));
+      if (Array.isArray(resData.articles)) {
+        mediaItems = resData.articles;
+      } else {
+        mediaItems = mediaItems.filter((m) => m.id !== itemId);
+      }
+
+      renderMediaGrid();
+      showToast('Media item removed.', 'success');
+    } catch (err) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.dataset.confirming = 'false';
+        btnEl.classList.remove('is-confirming');
+        btnEl.textContent = 'Delete';
+      }
+      showToast(`Error deleting item: ${err.message}`, 'error');
+    }
+  }
+
+  (async () => {
+    await checkPermissions();
+    await fetchMedia();
+
+    document.getElementById('scraper-enabled-toggle')?.addEventListener('change', async (e) => {
+      const enabled = e.target.checked;
+      try {
+        const res = await fetch(`${pythonURI}/api/media-hub/scraper`, {
+          ...fetchOptions,
+          method: 'POST',
+          body: JSON.stringify({ enabled })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+        showToast(`Auto-scraper turned ${enabled ? 'ON' : 'OFF'}.`, 'success');
+      } catch (err) {
+        e.target.checked = !enabled;
+        showToast(`Could not update scraper setting: ${err.message}`, 'error');
+      }
+    });
+
+    document.getElementById('run-scraper-now-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+      try {
+        const res = await fetch(`${pythonURI}/api/media-hub/scraper`, {
+          ...fetchOptions,
+          method: 'POST',
+          body: JSON.stringify({ run_now: true })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || `Server returned ${res.status}`);
+
+        pendingItems = Array.isArray(data.pending) ? data.pending : pendingItems;
+        renderSuggestions();
+        showToast(data.message || `Scan complete. ${data.suggested || 0} new suggestion(s).`, 'success');
+      } catch (err) {
+        showToast(`Scan failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Scan NCSNCF Media';
+      }
+    });
+
+    document.getElementById('dismiss-all-suggestions-btn')?.addEventListener('click', (e) => {
+      handleDismissAllSuggestions(e.currentTarget);
+    });
+
+    const toggleCustomBtn = document.getElementById('toggle-custom-sources-btn');
+    toggleCustomBtn?.addEventListener('click', () => {
+      const panel = document.getElementById('media-custom-sources-panel');
+      if (!panel) return;
+      const isOpen = panel.style.display === 'block';
+      panel.style.display = isOpen ? 'none' : 'block';
+      toggleCustomBtn.setAttribute('aria-expanded', String(!isOpen));
+      if (!isOpen) {
+        document.getElementById('scrape-single-url-input')?.focus();
+      }
+    });
+
+    document.getElementById('scrape-single-url-form')?.addEventListener('submit', handleQuickScrapeUrl);
+    document.getElementById('add-custom-source-form')?.addEventListener('submit', handleAddCustomSource);
+
+    const filterBtns = document.querySelectorAll('.ncs-media__filter-btn');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+        currentCategory = btn.getAttribute('data-cat') || 'all';
+        renderMediaGrid();
+      });
+    });
+
+    document.getElementById('media-sort-select')?.addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderMediaGrid();
+    });
+
+    document.getElementById('media-search-input')?.addEventListener('input', (e) => {
+      currentSearch = e.target.value.trim();
+      renderMediaGrid();
+    });
+
+    const toggleAddBtn = document.getElementById('toggle-add-media-btn');
+    if (toggleAddBtn) {
+      toggleAddBtn.addEventListener('click', () => {
+        const panel = document.getElementById('media-admin-panel');
+        if (panel && panel.style.display === 'block') {
+          closeEditPanel();
+        } else {
+          openEditPanel(null, toggleAddBtn);
+        }
+      });
+    }
+
+    document.getElementById('cancel-media-btn')?.addEventListener('click', closeEditPanel);
+    document.getElementById('media-input-thumbnail')?.addEventListener('input', (e) => {
+      updateThumbnailPreview(e.target.value);
+    });
+    document.getElementById('media-item-form')?.addEventListener('submit', handleSaveItem);
+
+    const lightbox = document.getElementById('media-lightbox');
+    document.getElementById('media-lightbox-close')?.addEventListener('click', closeMediaLightbox);
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeMediaLightbox();
+      });
+      lightbox.addEventListener('cancel', () => {
+        const bodyEl = document.getElementById('media-lightbox-body');
+        if (bodyEl) bodyEl.innerHTML = '';
+      });
+    }
+  })();
+}
