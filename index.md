@@ -16,8 +16,8 @@ show_reading_time: false
         Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
       </p>
       <div class="ocs_links ncsncf-hero__actions">
-        <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn ncsncf-hero__btn" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
         <a data-cms-key="hero_btn1" data-cms-link="true" class="ocs_btn ncsncf-hero__btn" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
+        <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn ncsncf-hero__btn" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
       </div>
     </div>
 
@@ -133,7 +133,9 @@ show_reading_time: false
         <p data-cms-key="callout2_desc">
           From softball tournament victories and bowling parties to community fundraisers, see our athletes, families, and volunteers in action.
         </p>
-        <div></div>
+        <div>
+          <a data-cms-key="callout2_btn" data-cms-link="true" class="ocs_btn ocs_btn--pill pillar-btn" href="{{ site.baseurl }}/media/">Explore Media Hub &rarr;</a>
+        </div>
       </div>
     </div>
   </div>

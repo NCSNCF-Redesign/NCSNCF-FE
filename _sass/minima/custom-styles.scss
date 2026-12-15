@@ -279,3 +279,39 @@ select.ocs__input {
 .post-header h3 {
   color: var(--pref-text-color, #ffffff) !important;
 }
+
+// Consistent, slightly softer outline on every dark brown box across the site
+.ocs_grid-cell,
+.ocs_card,
+.ocs__card,
+.ocs__grid-cell,
+.ncsncf-hero__photo,
+.ncs-about .ncs-card,
+.ncs-calendar .ncs-howto-box,
+.ncs-calendar .ncs-sidebar,
+.ncs-calendar .ncs-panel,
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card,
+#calendar-event-preview,
+#event-details-dialog,
+.ncs-media__admin-bar,
+.ncs-media__admin-panel,
+.ncs-media__toolbar,
+.ncs-media__card,
+.ncs-media__press-kit,
+.ncs-media__empty,
+.ncs-resources_admin-bar,
+.ncs-resources_admin-panel,
+.ncs-resources_section,
+.ncs-profile__banner,
+.ncs-profile__card,
+.ncs-survey__card,
+.ncs-event-detail__card,
+.ncs-event-detail__details {
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
+}
+
+// Keep full-bleed Important Figure tribute band on About page borderless
+.ncs-about > .ocs__card,
+html.user-theme-active .ncs-about > .ocs__card {
+  border: none !important;
+}

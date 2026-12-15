@@ -17959,6 +17959,7 @@ body {
   --panel-mid: #5b4241;
   --ui-bg: rgba(91, 66, 65, 0.35);
   --ui-border: rgba(255, 255, 255, 0.54);
+  --box-border: rgba(255, 255, 255, 0.24);
   --field-border: rgba(255, 255, 255, 0.62);
   --emoji-bg: rgba(255,255,255,0.9);
   --glass-tint: color-mix(in srgb, var(--panel) 68%, transparent);
@@ -18273,7 +18274,7 @@ body {
 .user-theme-active .ocs_grid-cell {
   background-color: var(--panel) !important;
   color: var(--pref-text-color) !important;
-  border-color: var(--ui-border) !important;
+  border-color: var(--box-border, rgba(255, 255, 255, 0.24)) !important;
 }
 .user-theme-active .ocs__btn--primary,
 .user-theme-active .pillar-btn,
@@ -37426,6 +37427,12 @@ html.user-theme-active .ncs-about #our-story {
 }
 
 /* NCSNCF Community Event Calendar — Scoped SCSS with OCS utility hooks */
+.post:has(.ncs-calendar) > .post-header {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0.75rem !important;
+}
+
 .ncs-calendar {
   --ncs-surface: var(--panel, #5b4241);
   --ncs-surface-mid: var(--pref-bg-color, #6b5857);
@@ -37460,6 +37467,8 @@ html.user-theme-active .ncs-about #our-story {
 .ncs-calendar #ncs-calendar-title {
   font-size: 2.3rem !important;
   margin: 0 0 1rem 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
   color: var(--pref-text-color, #ffffff) !important;
   text-shadow: none !important;
 }
@@ -37476,6 +37485,7 @@ html.user-theme-active .ncs-about #our-story {
 }
 .ncs-calendar .ncs-heading {
   font-size: 2rem !important;
+  font-weight: 700 !important;
   margin: 0 !important;
   color: var(--pref-text-color, #ffffff) !important;
   border-bottom: none !important;
@@ -37787,7 +37797,7 @@ html.user-theme-active .ncs-about #our-story {
 }
 .ncs-calendar #calendar .fc-event-title {
   font-size: 0.92rem !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   white-space: normal !important;
 }
 .ncs-calendar #calendar .fc-daygrid-more-link {
@@ -37852,7 +37862,10 @@ html.user-theme-active .ncs-about #our-story {
   padding-right: 0.65rem !important;
 }
 .ncs-calendar #calendar .fc-list-event-title,
-.ncs-calendar #calendar .fc-list-event-title a,
+.ncs-calendar #calendar .fc-list-event-title a {
+  color: var(--ncs-text-light) !important;
+  font-weight: 700 !important;
+}
 .ncs-calendar #calendar .fc-list-event-time {
   color: var(--ncs-text-light) !important;
   font-weight: 600 !important;
@@ -37955,6 +37968,7 @@ html.user-theme-active .ncs-about #our-story {
 .ncs-calendar #event-grid.ncs-events article.ncs-event-card .ncs-event-card__title {
   color: var(--ncs-text-light) !important;
   font-size: 1.2rem !important;
+  font-weight: 700 !important;
   line-height: 1.28 !important;
   margin: 0.15rem 0 0.5rem 0 !important;
   padding: 0 !important;
@@ -39673,6 +39687,42 @@ html.user-theme-active #event-details-dialog span.ncs-category-pill--other {
   font-size: 0.9rem;
   font-weight: 700;
 }
+.ncs-media__card-footer--admin, .ncs-media__card-footer:has(.ncs-media__card-admin-actions) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 0.45rem !important;
+}
+.ncs-media__card-footer--admin .ncs-media__card-actions-row,
+.ncs-media__card-footer--admin .ncs-media__card-admin-actions, .ncs-media__card-footer:has(.ncs-media__card-admin-actions) .ncs-media__card-actions-row,
+.ncs-media__card-footer:has(.ncs-media__card-admin-actions) .ncs-media__card-admin-actions {
+  display: contents !important;
+}
+.ncs-media__card-footer--admin .ocs__btn, .ncs-media__card-footer--admin .iridescent,
+.ncs-media__card-footer--admin a.ocs__btn,
+.ncs-media__card-footer--admin button.ocs__btn, .ncs-media__card-footer:has(.ncs-media__card-admin-actions) .ocs__btn, .ncs-media__card-footer:has(.ncs-media__card-admin-actions) .iridescent,
+.ncs-media__card-footer:has(.ncs-media__card-admin-actions) a.ocs__btn,
+.ncs-media__card-footer:has(.ncs-media__card-admin-actions) button.ocs__btn {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 2.25rem !important;
+  padding: 0.35rem 0.35rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  border-radius: 6px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 480px) {
+  .ncs-media__card-footer--admin, .ncs-media__card-footer:has(.ncs-media__card-admin-actions) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
 .ncs-media__card-admin-actions {
   display: flex;
   gap: 0.5rem;
@@ -39861,6 +39911,7 @@ html.user-theme-active #event-details-dialog span.ncs-category-pill--other {
 .ncs-media__press-kit h2,
 .ncs-media__press-kit #press-kit-heading {
   color: var(--pref-text-color, #ffffff) !important;
+  font-weight: 700 !important;
   border-bottom: none !important;
   padding-bottom: 0 !important;
   margin-top: 0 !important;
@@ -40568,7 +40619,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
   padding: 0.45rem;
   border-radius: 22px;
   background-color: var(--panel, #5b4241);
-  border: none;
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24));
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
   overflow: hidden;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
@@ -40661,6 +40712,11 @@ body.ncsncf[data-reduce-motion=true] *::after {
   margin-right: -50vw;
   color: var(--pref-text-color, #ffffff);
 }
+.ncs-home-band h2,
+.ncs-home-band h3 {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
 
 .ncs-home-wrap {
   width: 100%;
@@ -40673,6 +40729,9 @@ body.ncsncf[data-reduce-motion=true] *::after {
 .ncs-home-h2 {
   color: var(--pref-accent-color, #ffffff);
   font-size: 2.25rem;
+  font-weight: 700 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
   margin: 0 0 2.5rem;
 }
 
@@ -40687,6 +40746,9 @@ body.ncsncf[data-reduce-motion=true] *::after {
 .ncs-home-row-head h2 {
   color: var(--pref-accent-color, #ffffff);
   font-size: 2.25rem;
+  font-weight: 700 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
   margin: 0;
 }
 .ncs-home-row-head a {
@@ -40725,7 +40787,7 @@ body.ncsncf[data-reduce-motion=true] *::after {
   flex-direction: column;
   background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
-  border: none !important;
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
 }
 .ocs_grid-cell--alt,
@@ -40734,23 +40796,30 @@ body.ncsncf[data-reduce-motion=true] *::after {
 }
 .ocs_grid-cell--callout,
 .ocs_card--callout {
-  text-align: center;
-  padding: 4rem 2rem;
-  justify-content: center;
+  text-align: left;
+  align-items: flex-start;
+  padding: 3.25rem 2.25rem;
+  justify-content: space-between;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 .ocs_grid-cell--callout h2,
 .ocs_card--callout h2 {
   color: var(--pref-accent-color, #ffffff);
   margin-top: 0;
-  font-size: 2.25rem;
+  margin-bottom: 1rem;
+  font-size: 2.15rem;
+  font-weight: 700 !important;
+  text-align: left;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
 }
 .ocs_grid-cell--callout p,
 .ocs_card--callout p {
   color: var(--pref-text-color, #ffffff);
-  margin: 0 auto 2rem;
-  font-size: 1.2rem;
+  margin: 0 0 2rem;
+  font-size: 1.15rem;
   line-height: 1.7;
+  text-align: left;
 }
 .ocs_grid-cell--status,
 .ocs_card--status {
@@ -41107,7 +41176,7 @@ html.user-theme-active .ncsncf-hero a.ocs_btn--outline,
 
 html.user-theme-active .ncs-home-band .ocs_grid-cell,
 html.user-theme-active .ncs-home-band .ocs_card {
-  border: none !important;
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
 }
 
 html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline),
@@ -42250,4 +42319,38 @@ select.ocs__input {
 
 .post-header h3 {
   color: var(--pref-text-color, #ffffff) !important;
+}
+
+.ocs_grid-cell,
+.ocs_card,
+.ocs__card,
+.ocs__grid-cell,
+.ncsncf-hero__photo,
+.ncs-about .ncs-card,
+.ncs-calendar .ncs-howto-box,
+.ncs-calendar .ncs-sidebar,
+.ncs-calendar .ncs-panel,
+.ncs-calendar #event-grid.ncs-events article.ncs-event-card,
+#calendar-event-preview,
+#event-details-dialog,
+.ncs-media__admin-bar,
+.ncs-media__admin-panel,
+.ncs-media__toolbar,
+.ncs-media__card,
+.ncs-media__press-kit,
+.ncs-media__empty,
+.ncs-resources_admin-bar,
+.ncs-resources_admin-panel,
+.ncs-resources_section,
+.ncs-profile__banner,
+.ncs-profile__card,
+.ncs-survey__card,
+.ncs-event-detail__card,
+.ncs-event-detail__details {
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
+}
+
+.ncs-about > .ocs__card,
+html.user-theme-active .ncs-about > .ocs__card {
+  border: none !important;
 }

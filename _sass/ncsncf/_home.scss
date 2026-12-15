@@ -118,7 +118,7 @@
     padding: 0.45rem;
     border-radius: 22px;
     background-color: var(--panel, #5b4241);
-    border: none;
+    border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24));
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
     overflow: hidden;
     transition: transform 0.28s ease, box-shadow 0.28s ease;
@@ -232,6 +232,12 @@
   margin-left: -50vw;
   margin-right: -50vw;
   color: var(--pref-text-color, #ffffff);
+
+  h2,
+  h3 {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
 }
 
 .ncs-home-wrap {
@@ -245,6 +251,9 @@
 .ncs-home-h2 {
   color: var(--pref-accent-color, #ffffff);
   font-size: 2.25rem;
+  font-weight: 700 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
   margin: 0 0 2.5rem;
 }
 
@@ -259,6 +268,9 @@
   h2 {
     color: var(--pref-accent-color, #ffffff);
     font-size: 2.25rem;
+    font-weight: 700 !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
     margin: 0;
   }
 
@@ -302,7 +314,7 @@
   flex-direction: column;
   background-color: var(--panel, #5b4241);
   color: var(--pref-text-color, #ffffff);
-  border: none !important;
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
 
   &--alt {
@@ -310,22 +322,29 @@
   }
 
   &--callout {
-    text-align: center;
-    padding: 4rem 2rem;
-    justify-content: center;
+    text-align: left;
+    align-items: flex-start;
+    padding: 3.25rem 2.25rem;
+    justify-content: space-between;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 
     h2 {
       color: var(--pref-accent-color, #ffffff);
       margin-top: 0;
-      font-size: 2.25rem;
+      margin-bottom: 1rem;
+      font-size: 2.15rem;
+      font-weight: 700 !important;
+      text-align: left;
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
     }
 
     p {
       color: var(--pref-text-color, #ffffff);
-      margin: 0 auto 2rem;
-      font-size: 1.2rem;
+      margin: 0 0 2rem;
+      font-size: 1.15rem;
       line-height: 1.7;
+      text-align: left;
     }
   }
 
@@ -688,7 +707,7 @@ html.user-theme-active .ncsncf-hero,
 
 html.user-theme-active .ncs-home-band .ocs_grid-cell,
 html.user-theme-active .ncs-home-band .ocs_card {
-  border: none !important;
+  border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
 }
 
 html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline),

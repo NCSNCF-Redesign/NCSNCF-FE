@@ -503,6 +503,7 @@
       const uiBg = ColorUtils.adjustColor(bg, 20 * dir);
       // Keep UI borders at >= 3:1 non-text contrast (WCAG 1.4.11) on both panel and page
       const uiBorder = ColorUtils.fadeWithin(text, panel, [panel, bg], 3.1, 0.72);
+      const boxBorder = ColorUtils.mix(text, panel, 0.24);
 
       // High-contrast button ink on accent-filled buttons (WCAG AAA >= 7:1)
       let btnInk = '#3e2b2a';
@@ -516,6 +517,7 @@
       set('--panel-mid', panelMid);
       set('--ui-bg', uiBg);
       set('--ui-border', uiBorder);
+      set('--box-border', boxBorder);
       set('--pref-btn-ink', btnInk);
 
       // Muted text: keep >= 7:1 (WCAG AAA) across every surface muted text sits on.
@@ -591,7 +593,7 @@
         '--pref-cursor-style', '--background',
         '--bg-0', '--bg-1', '--bg-2', '--bg-3',
         '--text', '--text-strong', '--text-muted', '--white1',
-        '--panel', '--panel-mid', '--ui-bg', '--ui-border', '--field-border',
+        '--panel', '--panel-mid', '--ui-bg', '--ui-border', '--box-border', '--field-border',
         '--ocs-game-panel-bg', '--ocs-game-accent', '--ocs-game-text',
         '--ocs-game-muted', '--ocs-game-surface-alt', '--ocs-game-surface-contrast',
         '--ocs-game-overlay', '--ocs-game-panel-selected-bg', '--ocs-game-selected-border',

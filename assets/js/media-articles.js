@@ -210,6 +210,7 @@ export function initMediaHub(baseurl = '') {
         ALLOWED_EDITOR_UIDS.has(uid)
       ) {
         isAuthorizedEditor = true;
+        document.querySelector('.ncs-media')?.classList.add('ncs-media--admin');
         const adminBar = document.getElementById('media-admin-bar');
         if (adminBar) adminBar.style.display = 'flex';
         await loadScraperState();
@@ -630,7 +631,7 @@ export function initMediaHub(baseurl = '') {
         </div>
         <h2 class="ncs-media__card-title">${escapeHtml(item.title)}</h2>
         <p class="ncs-media__card-desc">${escapeHtml(item.summary || 'Select below to view full coverage.')}</p>
-        <div class="ncs-media__card-footer">
+        <div class="ncs-media__card-footer${canModify ? ' ncs-media__card-footer--admin' : ''}">
           <div class="ncs-media__card-actions-row">
             ${primaryActionHtml}
             <button type="button" class="ocs__btn ncs-btn-secondary btn-share-media" aria-label="Copy link to ${escapeHtml(item.title)}">

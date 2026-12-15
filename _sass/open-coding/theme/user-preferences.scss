@@ -15,6 +15,7 @@
   --panel-mid: #5b4241;
   --ui-bg: rgba(91, 66, 65, 0.35);
   --ui-border: rgba(255, 255, 255, 0.54);
+  --box-border: rgba(255, 255, 255, 0.24);
   --field-border: rgba(255, 255, 255, 0.62);
   --emoji-bg: rgba(255,255,255,0.9);
   --glass-tint: color-mix(in srgb, var(--panel) 68%, transparent);
@@ -326,7 +327,7 @@
   .ocs_grid-cell {
     background-color: var(--panel) !important;
     color: var(--pref-text-color) !important;
-    border-color: var(--ui-border) !important;
+    border-color: var(--box-border, rgba(255, 255, 255, 0.24)) !important;
   }
 
   .ocs__btn--primary,
