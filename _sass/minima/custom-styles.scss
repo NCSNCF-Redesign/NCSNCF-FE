@@ -264,7 +264,14 @@ button,
 input,
 select,
 textarea,
-table {
+table,
+.ocs__btn,
+.ocs_btn,
+.iridescent,
+.ocs__input,
+input.ocs__input,
+textarea.ocs__input,
+select.ocs__input {
   font-family: var(--pref-font-family, Verdana, Geneva, sans-serif);
 }
 

@@ -134,6 +134,13 @@
     valentines: { label: "Valentine's", bg: '#fff0f5', text: '#5a1030', accent: '#b41655', decor: ['💕', '💘', '🌹'] },
   };
 
+  const RETIRED_DEFAULT_FONTS = [
+    "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+    "Inter, system-ui, sans-serif",
+  ];
+  const FONT_MIGRATION_KEY = 'ncsncfFontDefaultVersion';
+  const FONT_MIGRATION_VERSION = 'verdana-v1';
+
   // Previous site default palettes that have been superseded by the current SITE_DEFAULT.
   // Any account/localStorage still storing an old default palette is seamlessly drawn with the new one.
   const RETIRED_THEME_COLORS = [
@@ -228,12 +235,13 @@
   // RESPONSIBILITY: Draw a theme saved with retired colors in its current ones
   // ============================================
   class RetiredThemeColors {
-    /** prefs, with retired default colors upgraded to the current palette */
+    /** prefs, with retired default colors (and retired default font) upgraded to the current palette */
     static upgrade(prefs) {
       if (!prefs) return prefs;
       const same = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase();
       const match = RETIRED_THEME_COLORS.find(({ was }) => ['bg', 'text', 'accent'].every(k => same(was[k], prefs[k])));
       if (!match) return prefs;
+      const hasRetiredFont = !prefs.font || RETIRED_DEFAULT_FONTS.some(f => same(f, prefs.font));
       return {
         ...prefs,
         bg: match.now.bg,
@@ -241,7 +249,26 @@
         panelMid: match.now.panelMid,
         text: match.now.text,
         accent: match.now.accent,
+        font: hasRetiredFont ? match.now.font : prefs.font,
       };
+    }
+
+    /** One-time migration for browsers that cached the old Inter default font in localStorage */
+    static migrateDefaultFont(prefs) {
+      try {
+        if (window.localStorage.getItem(FONT_MIGRATION_KEY) === FONT_MIGRATION_VERSION) {
+          return prefs;
+        }
+        window.localStorage.setItem(FONT_MIGRATION_KEY, FONT_MIGRATION_VERSION);
+        if (!prefs) return prefs;
+        const same = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase();
+        if (!prefs.font || RETIRED_DEFAULT_FONTS.some(f => same(f, prefs.font))) {
+          const updated = { ...prefs, font: SITE_DEFAULT.font };
+          window.localStorage.setItem(LocalStoragePreferencesStore.KEY, JSON.stringify(updated));
+          return updated;
+        }
+      } catch (_) {}
+      return prefs;
     }
   }
 
@@ -1202,7 +1229,7 @@ class GlobalNodCursor {
     //     selection color, button shape, language, emoji wallpaper, etc.).
     //     No-op for guests with none.
     if (wasReset) return;
-    const prefs = LocalStoragePreferencesStore.get();
+    const prefs = RetiredThemeColors.migrateDefaultFont(LocalStoragePreferencesStore.get());
     if (prefs) ThemePreferencesEngine.apply(prefs);
 
     // (4) Restart head-tracking on every navigation if the user has it enabled,
