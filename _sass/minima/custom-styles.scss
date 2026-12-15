@@ -246,3 +246,29 @@ button:not(.fc-event),
   padding-inline: 1.5rem !important;
   box-sizing: border-box !important;
 }
+
+// Site-wide default typography: Verdana (respects user-selected --pref-font-family)
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+li,
+label,
+button,
+input,
+select,
+textarea,
+table {
+  font-family: var(--pref-font-family, Verdana, Geneva, sans-serif);
+}
+
+// Neutralize unscoped green glow/color leaks from documentation.scss on page headings
+.post-header h3 {
+  color: var(--pref-text-color, #ffffff) !important;
+}

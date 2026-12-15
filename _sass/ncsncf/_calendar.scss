@@ -37,6 +37,12 @@
   #ncs-calendar-title {
     font-size: 2.3rem !important;
     margin: 0 0 1rem 0 !important;
+    color: var(--pref-text-color, #ffffff) !important;
+    text-shadow: none !important;
+
+    abbr {
+      color: inherit !important;
+    }
   }
 
   .ncs-heading-row {
@@ -51,6 +57,9 @@
   .ncs-heading {
     font-size: 2rem !important;
     margin: 0 !important;
+    color: var(--pref-text-color, #ffffff) !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
   }
 
   .ncs-note {

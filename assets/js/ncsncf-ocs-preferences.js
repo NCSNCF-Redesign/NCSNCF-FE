@@ -52,7 +52,7 @@
   const defaults = {
     enabled: false,
     ...PRESETS['NCSNCF Default'],
-    font: 'system-ui, sans-serif',
+    font: 'Verdana, Arial, sans-serif',
     size: 17,
     buttonStyle: 'default',
     language: '',

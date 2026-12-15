@@ -37,10 +37,10 @@
   &__title {
     font-size: clamp(2.2rem, 4vw, 3.4rem);
     font-weight: 800;
-    color: $res-ink-bright !important;
+    color: var(--pref-text-color, #ffffff) !important;
     letter-spacing: -0.02em;
     margin: 0 0 0.75rem;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    text-shadow: none !important;
   }
 
   &__subtitle {
@@ -324,11 +324,12 @@
   }
 
   &_title {
-    color: $res-ink-bright !important;
+    color: var(--pref-text-color, #ffffff) !important;
     font-size: 2.6rem;
     font-weight: 700;
     line-height: 1.15;
     margin: 0 0 0.75rem;
+    text-shadow: none !important;
   }
 
   &_subtitle {

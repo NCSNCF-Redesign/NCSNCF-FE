@@ -79,7 +79,7 @@
     panel: '#5b4241',
     panelMid: '#5b4241',
     text: '#ffffff',
-    font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+    font: "Verdana, Geneva, sans-serif",
     size: 16,
     accent: '#fbf7f7',
   };

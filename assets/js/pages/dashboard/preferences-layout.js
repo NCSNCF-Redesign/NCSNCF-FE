@@ -47,7 +47,7 @@ export function initPreferencesLayout() {
             text: readColor('pref-text-color', '#ffffff'),
             accent: readColor('pref-accent-color', '#e8dfdf'),
             selectionColor: readColor('pref-selection-color', '#e8dfdf'),
-            font: document.getElementById('pref-font-family')?.value || 'Inter, system-ui, sans-serif',
+            font: document.getElementById('pref-font-family')?.value || 'Verdana, Geneva, sans-serif',
             size: Number(document.getElementById('pref-font-size')?.value || 16),
             buttonStyle: document.getElementById('pref-button-style')?.value || 'default'
         };
