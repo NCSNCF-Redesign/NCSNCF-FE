@@ -5,24 +5,55 @@ hide: true
 show_reading_time: false
 ---
 
-<!-- Hero Section with Header Image and Slogan -->
-<div class="ncsncf-hero" data-cms-bg="hero_banner_img">
+<!-- Asymmetric Scrapbook / Collage Split Hero -->
+<section class="ncsncf-hero" aria-labelledby="hero-welcome-heading">
   <div class="ncsncf-hero__inner">
-    <div class="ncsncf-hero__title-row">
-      <h1 data-cms-key="org_subtitle" class="hero-org-name">
+    <div class="ncsncf-hero__content">
+      <p data-cms-key="org_subtitle" class="ncsncf-hero__eyebrow hero-org-name">
         North County Special Needs Community Foundation
+      </p>
+      <h1 id="hero-welcome-heading" data-cms-key="hero_headline" class="ncsncf-hero__headline">
+        Where Friendship, Belonging, and Independence Thrive
       </h1>
+      <p data-cms-key="hero_desc" class="ocs_description ncsncf-hero__desc">
+        Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
+      </p>
+      <div class="ocs_links ncsncf-hero__actions">
+        <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn ocs_btn--pill" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
+        <a data-cms-key="hero_btn1" data-cms-link="true" class="ocs_btn ocs_btn--outline" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
+      </div>
+      <p class="ncsncf-hero__secondary-link">
+        <a data-cms-key="hero_btn3" data-cms-link="true" class="ncsncf-hero__text-link" href="{{ site.baseurl }}/survey">Share your voice in our Community Survey &rarr;</a>
+      </p>
     </div>
-    <p data-cms-key="hero_desc" class="ocs_description ncsncf-hero__desc">
-      Empowering adults with developmental disabilities in Poway and surrounding communities through heartfelt human connection, social inclusion, lifelong education, and independent housing opportunities.
-    </p>
-    <div class="ocs_links ncsncf-hero__actions">
-      <a data-cms-key="hero_btn1" data-cms-link="true" class="ocs_btn" href="{{ site.baseurl }}/about/">Our Story &amp; Mission</a>
-      <a data-cms-key="hero_btn2" data-cms-link="true" class="ocs_btn ocs_btn--outline" href="{{ site.baseurl }}/calendar/">View Event Calendar</a>
-      <a data-cms-key="hero_btn3" data-cms-link="true" class="ocs_btn" href="{{ site.baseurl }}/survey">Community Survey</a>
+
+    <div class="ncsncf-hero__collage" aria-label="Community photo collage">
+      <figure class="ncsncf-hero__photo ncsncf-hero__photo--main">
+        <img
+          data-cms-img="hero_main_img"
+          src="{{ site.baseurl }}/images/NCSNCF%20header.jpg"
+          alt="Poway Padres Special Olympics softball athletes and coaches smiling together on the field"
+        >
+      </figure>
+      <div class="ncsncf-hero__collage-sub">
+        <figure class="ncsncf-hero__photo ncsncf-hero__photo--sub1">
+          <img
+            data-cms-img="hero_collage_img1"
+            src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg"
+            alt="Poway Padres community members smiling with local firefighters in front of a Poway fire engine"
+          >
+        </figure>
+        <figure class="ncsncf-hero__photo ncsncf-hero__photo--sub2">
+          <img
+            data-cms-img="hero_collage_img2"
+            src="{{ site.baseurl }}/images/gallery/5df5d6_3ae712405c224fe8986339a0c89fb469~mv2.jpg"
+            alt="Smiling Poway Padres athlete enjoying the community bowling social"
+          >
+        </figure>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Full-width wrapper for the lower sections -->
 <div class="ncs-home-band">
