@@ -5,9 +5,12 @@
   flex-direction: column;
   position: absolute;
   right: 0;
-  top: 60px; /* adjust as needed */
-  width: 200px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  top: 64px;
+  width: 220px;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background-color: var(--panel, #5b4241);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   z-index: 1000;
 }
 
@@ -21,19 +24,47 @@
     display: flex !important;
     position: static;
     flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    padding: 0;
+    border-radius: 0;
     background: none;
     box-shadow: none;
     width: auto;
   }
 }
 
+@media (max-width: 599px) {
+  .site-header .wrapper {
+    justify-content: space-between !important;
+  }
+
+  .site-nav {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+  }
+
+  .site-nav label[for="nav-trigger"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 #loginArea.page-link {
-  /* Add any custom login link styles here */
   opacity: 1;
 }
 
 #site-logo {
-  height: 40px;
+  height: 44px;
+  width: auto;
+  display: block;
   vertical-align: middle;
-  margin-right: 10px;
+  margin: 0;
+  background: transparent;
 }

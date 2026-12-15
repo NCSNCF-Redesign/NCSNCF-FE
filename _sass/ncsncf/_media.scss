@@ -44,7 +44,7 @@
   &__subtitle {
     font-size: 1.15rem;
     color: $media-ink-cream !important;
-    max-width: 820px;
+    max-width: 1120px;
     margin: 0 auto;
     line-height: 1.7;
   }
@@ -126,10 +126,11 @@
           opacity: 0.85;
         }
 
-        &:focus {
-          outline: none;
+        &:focus-visible {
+          outline: 3px solid $media-ink-bright !important;
+          outline-offset: 2px !important;
           border-color: $media-accent;
-          box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+          box-shadow: 0 0 0 5px $media-panel-bg;
         }
       }
 
@@ -186,7 +187,7 @@
 
     &.is-active {
       background: $media-accent !important;
-      color: $media-bg !important;
+      color: var(--pref-btn-ink, #3e2b2a) !important;
       border-color: $media-accent !important;
       font-weight: 700;
     }
@@ -214,8 +215,9 @@
       font-weight: 600;
       cursor: pointer;
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 3px solid $media-ink-bright !important;
+        outline-offset: 2px !important;
         border-color: $media-accent;
       }
     }
@@ -543,7 +545,7 @@
 
   .ncs-btn {
     background-color: $media-accent !important;
-    color: $media-bg !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
     border: 1px solid $media-accent !important;
     text-decoration: none !important;
   }
@@ -583,6 +585,42 @@
     align-items: center;
     justify-content: flex-start;
     gap: 1.25rem;
+  }
+
+  &__transcript {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid $media-border-strong;
+    background-color: $media-bg;
+    color: $media-ink-bright;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: $media-ink-bright;
+    }
+  }
+
+  &__transcript-body {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $media-border;
+    line-height: 1.75;
+    font-size: 1rem;
+    max-width: 72ch;
+    color: $media-ink-bright;
+  }
+
+  &__transcript-note {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: $media-ink-cream;
   }
 
 }

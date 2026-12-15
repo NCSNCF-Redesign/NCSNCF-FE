@@ -2,24 +2,50 @@
 
 .site-header {
     @extend .tintedGlass;
-    border-top: 0px solid;
-    border-bottom: 1px solid var(--navbar-border);
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    min-height: 68px !important;
+    line-height: normal !important;
+    padding: 0.45rem 1.5rem !important;
+    display: flex;
+    align-items: center;
     font-weight: 400;
     z-index: 999999999;
 }
 
 .site-nav {
     background-color: transparent;
+    float: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: normal !important;
+    border: none !important;
 }
 
 .site-nav .page-link {
-    line-height: 1.5;
-    padding: 5px 10px;
-    margin-left: 20px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.35;
+    font-size: 1.12rem;
+    padding: 0.4rem 0.65rem;
+    margin-left: 0;
+    white-space: nowrap;
 }
 
 .site-title {
     color: var(--pref-text-color) !important;
+    float: none !important;
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
 }
 
 .site-nav .page-link:not(:last-child) {
@@ -27,7 +53,7 @@
 }
 
 #loginArea {
-    margin-left: 20px;
+    margin-left: 0;
 }
 
 .site-title,
@@ -37,14 +63,20 @@
     font-weight: 400;
 }
 
-@media screen and (max-width: fit-content) {
-    .site-title {
-        padding-right: 45px;
-    }
+.site-header .wrapper {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1.75rem !important;
+    box-sizing: border-box !important;
 }
 
-.site-header .wrapper {
-    max-width: fit-content !important;
+.site-header .wrapper::after {
+    display: none !important;
 }
 
 .project-tooltip-anchor {

@@ -139,6 +139,16 @@ active_tab: profile
         <!-- Persistent Inline Status Feedback -->
         <p id="profileStatus" class="ncs-profile__status" role="status" aria-live="polite" hidden></p>
 
+        <!-- Inline Confirmation before Account Sign-Out Changes (WCAG 3.3.6 AAA) -->
+        <div id="profileConfirmBox" class="ncs-profile__confirm" role="region" aria-labelledby="profileConfirmHeading" hidden>
+          <p id="profileConfirmHeading" class="ncs-profile__confirm-title">Confirm Account Security Change</p>
+          <p id="profileConfirmText" class="ncs-profile__confirm-text"></p>
+          <div class="ocs__links">
+            <button type="button" id="profileConfirmProceedBtn" class="ocs__btn accent fill medium">Yes, Save &amp; Sign Out</button>
+            <button type="button" id="profileConfirmCancelBtn" class="ocs__btn medium ncs-profile__white-btn">Cancel</button>
+          </div>
+        </div>
+
         <!-- Primary Form Actions -->
         <div class="ocs__links ocs__links--wide ncs-profile__actions">
           <button
@@ -200,6 +210,10 @@ active_tab: profile
   const togglePasswordBtn = document.getElementById('togglePasswordBtn');
   const logoutBtn = document.getElementById('profileLogoutBtn');
   const statusEl = document.getElementById('profileStatus');
+  const confirmBoxEl = document.getElementById('profileConfirmBox');
+  const confirmTextEl = document.getElementById('profileConfirmText');
+  const confirmProceedBtn = document.getElementById('profileConfirmProceedBtn');
+  const confirmCancelBtn = document.getElementById('profileConfirmCancelBtn');
   const authNoticeEl = document.getElementById('profileAuthNotice');
   const greetingEl = document.getElementById('ncsProfileGreeting');
   const avatarEl = document.getElementById('ncsProfileAvatar');
@@ -330,10 +344,27 @@ active_tab: profile
     }
 
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showStatus('Please enter a valid email address before saving.', 'error');
+      emailInput.setAttribute('aria-invalid', 'true');
+      emailInput.setAttribute('aria-describedby', 'profileStatus');
+      showStatus('Please enter a valid email address (for example, name@example.com) before saving.', 'error');
       emailInput.focus();
       return;
     }
+    emailInput.removeAttribute('aria-invalid');
+    emailInput.removeAttribute('aria-describedby');
+
+    const willSignOut = (uid && uid !== originalValues.uid) || password.length > 0;
+    const confirmedAlready = Boolean(event && event.detail && event.detail.confirmed);
+    if (willSignOut && !confirmedAlready && confirmBoxEl && confirmTextEl) {
+      const changed = [];
+      if (uid && uid !== originalValues.uid) changed.push('username');
+      if (password.length > 0) changed.push('password');
+      confirmTextEl.textContent = `You are updating your ${changed.join(' and ')}. For your security, saving will sign you out and take you to the sign-in page. Do you want to continue?`;
+      confirmBoxEl.hidden = false;
+      confirmProceedBtn?.focus();
+      return;
+    }
+    if (confirmBoxEl) confirmBoxEl.hidden = true;
 
     saveBtn.disabled = true;
     saveBtn.textContent = 'Saving...';
@@ -499,6 +530,7 @@ active_tab: profile
         const eventId = encodeURIComponent(ev.id || '');
         const eventTitle = encodeURIComponent(ev.title || '');
         link.href = `${baseurl}/event/?id=${eventId}&title=${eventTitle}`;
+        link.setAttribute('aria-label', `Event Details and RSVP for ${ev.title || 'Community Event'}`);
         link.textContent = 'Event Details & RSVP →';
 
         item.append(badge, title, meta, link);
@@ -517,12 +549,24 @@ active_tab: profile
   // Real-time form change tracking on input
   [nameInput, uidInput, emailInput, passwordInput, noteInput].forEach(el => {
     el.addEventListener('input', () => {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+      if (confirmBoxEl) confirmBoxEl.hidden = true;
       clearStatus();
       syncActionButtons();
     });
   });
 
   form.addEventListener('submit', saveChanges);
+
+  confirmProceedBtn?.addEventListener('click', () => {
+    saveChanges({ preventDefault() {}, detail: { confirmed: true } });
+  });
+
+  confirmCancelBtn?.addEventListener('click', () => {
+    if (confirmBoxEl) confirmBoxEl.hidden = true;
+    saveBtn.focus();
+  });
 
   resetBtn.addEventListener('click', () => {
     nameInput.value = originalValues.name;

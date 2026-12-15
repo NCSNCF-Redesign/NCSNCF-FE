@@ -7,19 +7,13 @@ active_tab: dashboard
 <div class="ocs__dashboard-page">
     <div class="ocs__stack ocs__stack--wide">
         <div class="ocs__tabs ocs__tabs--cards">
-            <ul class="ocs__tabs-list" id="tab-bar">
-                <li>
-                    <a href="#" id="tab-appearance" class="tab-btn active ocs__tabs-btn">Appearance</a>
-                </li>
-                <li>
-                    <a href="#" id="tab-voice" class="tab-btn ocs__tabs-btn">Language &amp; voice</a>
-                </li>
-                <li>
-                    <a href="#" id="tab-tracking" class="tab-btn ocs__tabs-btn">Head tracking</a>
-                </li>
-            </ul>
+            <div class="ocs__tabs-list" id="tab-bar" role="tablist" aria-label="Accessibility and display preferences">
+                <button type="button" id="tab-appearance" role="tab" aria-selected="true" aria-controls="tab-content-appearance" class="tab-btn active ocs__tabs-btn">Appearance</button>
+                <button type="button" id="tab-voice" role="tab" aria-selected="false" aria-controls="tab-content-voice" tabindex="-1" class="tab-btn ocs__tabs-btn">Language &amp; voice</button>
+                <button type="button" id="tab-tracking" role="tab" aria-selected="false" aria-controls="tab-content-tracking" tabindex="-1" class="tab-btn ocs__tabs-btn">Head tracking</button>
+            </div>
             <!-- sliding underline indicator -->
-            <div id="tab-underline" class="ocs__tabs-underline">
+            <div id="tab-underline" class="ocs__tabs-underline" aria-hidden="true">
             </div>
         </div>
 
@@ -58,7 +52,7 @@ active_tab: dashboard
             <div id="tab-content-preferences" class="ocs__prefs">
 
                 <!-- ===== Appearance ===== -->
-                <div id="tab-content-appearance" class="tab-content block ocs__tabs-panel ocs__dashboard-tab-content">
+                <div id="tab-content-appearance" role="tabpanel" aria-labelledby="tab-appearance" class="tab-content block ocs__tabs-panel ocs__dashboard-tab-content">
                     <div class="ocs__prefs-layout">
                         <div class="ocs__prefs-main">
 
@@ -194,17 +188,13 @@ active_tab: dashboard
                             <div id="prefs-preview" class="ocs__prefs-preview">
                                 <div class="ocs__prefs-preview-bar"></div>
                                 <div class="ocs__prefs-preview-body">
-                                    <h4>Unit 3: Loops</h4>
-                                    <p>A <span data-preview="selection">for loop</span> repeats a block of code. See the <span data-preview="link">lesson notes</span> before the quiz.</p>
+                                    <h4>Poway Community Social</h4>
+                                    <p>Join us for our <span data-preview="selection">Saturday gathering</span> at Old Poway Park. View <span data-preview="link">accessibility details</span> before you RSVP.</p>
                                     <div class="ocs__prefs-preview-buttons">
-                                        <span data-preview="button">Run code</span>
-                                        <span data-preview="ghost">Next lesson</span>
+                                        <span data-preview="button">RSVP Now</span>
+                                        <span data-preview="ghost">Event Calendar</span>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="ocs__prefs-checks">
-                                <div class="ocs__prefs-check"><span>Text is readable</span><strong id="prefs-check-text"></strong></div>
-                                <div class="ocs__prefs-check"><span>Links and buttons stand out</span><strong id="prefs-check-accent"></strong></div>
                             </div>
                             <div class="ocs__prefs-actions">
                                 <button id="save-preferences" type="button" class="ocs__btn accent fill medium ocs__prefs-grow">Save</button>
@@ -216,15 +206,15 @@ active_tab: dashboard
                 </div>
 
                 <!-- ===== Language & voice ===== -->
-                <div id="tab-content-voice" class="tab-content hidden ocs__tabs-panel ocs__dashboard-tab-content">
+                <div id="tab-content-voice" role="tabpanel" aria-labelledby="tab-voice" class="tab-content hidden ocs__tabs-panel ocs__dashboard-tab-content">
                     <!-- Language/Translation Section -->
                     <div class="ocs__card">
                         <div class="ocs__card-header">
-                            <h3 class="ocs__dashboard-card-title">🌐 Language Translation</h3>
+                            <h3 class="ocs__dashboard-card-title"><span aria-hidden="true">🌐 </span>Language Translation</h3>
                         </div>
                         <div class="ocs__dashboard-column">
                             <div>
-                                <label class="ocs__label">Site Language</label>
+                                <label for="pref-language" class="ocs__label">Site Language</label>
                                 <select id="pref-language" class="ocs__input ocs__dashboard-full-width">
                                     <option value="">Default (English - No Translation)</option>
                                     <option value="es">🇪🇸 Spanish (Español)</option>
@@ -262,26 +252,26 @@ active_tab: dashboard
                         </div>
                         <div class="ocs__grid--col2">
                             <div>
-                                <label class="ocs__label">Voice</label>
+                                <label for="pref-tts-voice" class="ocs__label">Voice</label>
                                 <select id="pref-tts-voice" class="ocs__input ocs__dashboard-full-width">
                                     <option value="">Loading voices...</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="ocs__label">Speed: <span id="tts-rate-label">1.0</span>x</label>
+                                <label for="pref-tts-rate" class="ocs__label">Speed: <span id="tts-rate-label">1.0</span>x</label>
                                 <input type="range" id="pref-tts-rate" min="0.5" max="2" step="0.1" value="1" class="ocs__dashboard-full-width" />
                             </div>
                             <div>
-                                <label class="ocs__label">Pitch: <span id="tts-pitch-label">1.0</span></label>
+                                <label for="pref-tts-pitch" class="ocs__label">Pitch: <span id="tts-pitch-label">1.0</span></label>
                                 <input type="range" id="pref-tts-pitch" min="0.5" max="2" step="0.1" value="1" class="ocs__dashboard-full-width" />
                             </div>
                             <div>
-                                <label class="ocs__label">Volume: <span id="tts-volume-label">100</span>%</label>
+                                <label for="pref-tts-volume" class="ocs__label">Volume: <span id="tts-volume-label">100</span>%</label>
                                 <input type="range" id="pref-tts-volume" min="0" max="1" step="0.1" value="1" class="ocs__dashboard-full-width" />
                             </div>
                         </div>
                         <div class="ocs__dashboard-card-spaced">
-                            <label class="ocs__label">Test Text</label>
+                            <label for="tts-test-text" class="ocs__label">Test Text</label>
                             <input type="text" id="tts-test-text" class="ocs__input ocs__dashboard-full-width" value="Hello! This is a test of the text-to-speech feature." placeholder="Enter text to test..." />
                         </div>
                         <p class="ocs__text ocs__dashboard-fineprint ocs__dashboard-card-spaced-sm">Uses your browser's built-in speech synthesis. Available voices depend on your operating system.</p>
@@ -292,7 +282,7 @@ active_tab: dashboard
                 </div>
 
                 <!-- ===== Head tracking ===== -->
-                <div id="tab-content-tracking" class="tab-content hidden ocs__tabs-panel ocs__dashboard-tab-content">
+                <div id="tab-content-tracking" role="tabpanel" aria-labelledby="tab-tracking" class="tab-content hidden ocs__tabs-panel ocs__dashboard-tab-content">
                     <!-- Head Tracking Cursor Section -->
                     <div class="ocs__card">
                         <div class="ocs__card-header">
@@ -306,10 +296,10 @@ active_tab: dashboard
                             </label>
                         </div>
 
-                        <p class="ocs__text ocs__dashboard-card-desc">Use your webcam and head movement to drive an on-screen cursor, from <a href="https://aadibhat09.github.io/NodCursor/" target="_blank" rel="noopener noreferrer" class="ocs__dashboard-link">NodCursor</a>. This uses MediaPipe from CDN.</p>
+                        <p class="ocs__text ocs__dashboard-card-desc">Use your webcam and head movement to drive an on-screen cursor, from <a href="https://aadibhat09.github.io/NodCursor/" target="_blank" rel="noopener noreferrer" class="ocs__dashboard-link">NodCursor<span class="sr-only"> (opens in new tab)</span></a>. This uses MediaPipe from CDN.</p>
 
                         <div>
-                            <label class="ocs__label">Sensitivity: <span id="head-tracking-sensitivity-label">0.45</span></label>
+                            <label for="pref-head-tracking-sensitivity" class="ocs__label">Sensitivity: <span id="head-tracking-sensitivity-label">0.45</span></label>
                             <input type="range" id="pref-head-tracking-sensitivity" min="0.10" max="0.90" step="0.05" value="0.45" class="ocs__dashboard-full-width" />
                         </div>
 
@@ -355,33 +345,57 @@ active_tab: dashboard
 
 
 <script type="module">
-    const tabs = document.querySelectorAll('.tab-btn');
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
     const tabContents = document.querySelectorAll('.tab-content');
     const underline = document.getElementById('tab-underline');
 
     function setUnderline(el) {
-        if (!el || !underline) return;
+        if (!el || !underline || !el.parentElement) return;
         const rect = el.getBoundingClientRect();
-        const parentRect = el.parentElement.parentElement.getBoundingClientRect();
+        const parentRect = el.parentElement.getBoundingClientRect();
         underline.style.width = `${rect.width}px`;
         underline.style.left = `${rect.left - parentRect.left}px`;
     }
 
-    tabs.forEach((tab) => {
+    function activateTab(tab, moveFocus = false) {
+        tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.classList.toggle('active', isSelected);
+            t.setAttribute('aria-selected', String(isSelected));
+            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+        tabContents.forEach((c) => {
+            c.classList.add('hidden');
+            c.classList.remove('block');
+        });
+        const target = document.getElementById(`tab-content-${tab.id.replace('tab-', '')}`);
+        if (target) {
+            target.classList.remove('hidden');
+            target.classList.add('block');
+        }
+        setUnderline(tab);
+        if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, idx) => {
         tab.addEventListener('click', (e) => {
             e.preventDefault();
-            tabs.forEach((t) => t.classList.remove('active'));
-            tabContents.forEach((c) => {
-                c.classList.add('hidden');
-                c.classList.remove('block');
-            });
-            const target = document.getElementById(`tab-content-${tab.id.replace('tab-', '')}`);
-            if (target) {
-                target.classList.remove('hidden');
-                target.classList.add('block');
+            activateTab(tab, false);
+        });
+        tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                activateTab(tabs[(idx + 1) % tabs.length], true);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                activateTab(tabs[0], true);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                activateTab(tabs[tabs.length - 1], true);
             }
-            tab.classList.add('active');
-            setUnderline(tab);
         });
     });
 

@@ -222,7 +222,7 @@ button.ocs__btn,
   text-decoration: none !important;
   cursor: pointer;
   background-color: var(--pref-accent-color, #ffffff);
-  color: var(--pref-bg-color, #5b4241) !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
   border: 2px solid var(--pref-accent-color, #ffffff);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 
@@ -297,11 +297,13 @@ button.ocs__btn,
   &__title {
     color: var(--pref-accent-color, #ffffff);
     margin-top: 0;
-    font-size: 2rem;
+    font-size: 2.4rem !important;
+    font-weight: 700;
+    line-height: 1.25;
     margin-bottom: 1rem;
 
     span {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 400;
       color: var(--text-muted, #e8dfdf);
     }
@@ -312,6 +314,16 @@ button.ocs__btn,
     line-height: 1.8;
     font-size: 1.25rem;
     margin-bottom: 0;
+  }
+}
+
+.ocs_card .ncs-milestone-row__title {
+  font-size: 2.4rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+
+  span {
+    font-size: 1.45rem;
   }
 }
 
@@ -394,7 +406,8 @@ body.cms-editing-active img[data-cms-img] {
 .ncsncf-footer {
   background-color: var(--panel, #5b4241) !important;
   color: var(--pref-text-color, #ffffff) !important;
-  border-top: 1px solid var(--ui-border, rgba(255, 255, 255, 0.18));
+  border: none !important;
+  border-top: none !important;
   width: 100vw;
   position: relative;
   left: 50%;
@@ -464,7 +477,7 @@ body.cms-editing-active img[data-cms-img] {
 
 html.user-theme-active .ncsncf-hero,
 .ncsncf-hero {
-  h2, p, .hero-org-name, .ocs_description {
+  h1, h2, p, .hero-org-name, .ocs_description {
     color: #ffffff !important;
   }
 
@@ -476,9 +489,9 @@ html.user-theme-active .ncsncf-hero,
 }
 
 html.user-theme-active .ncsncf-hero :is(a, button).ocs_btn:not(.ocs_btn--outline) {
-  background-color: var(--pref-accent-color, #e8dfdf) !important;
-  color: var(--pref-bg-color, #3d2827) !important;
-  border-color: var(--pref-accent-color, #e8dfdf) !important;
+  background-color: var(--pref-accent-color, #fbf7f7) !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
+  border-color: var(--pref-accent-color, #fbf7f7) !important;
 }
 
 .ncsncf-hero__desc {

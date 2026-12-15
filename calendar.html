@@ -8,7 +8,7 @@ show_reading_time: false
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.5/main.min.css">
 
 <section class="ncs-calendar" aria-labelledby="ncs-calendar-title">
-  <h1 id="ncs-calendar-title">NCSNCF Community Event Calendar</h1>
+  <h1 id="ncs-calendar-title"><abbr title="North County Special Needs Community Foundation">NCSNCF</abbr> Community Event Calendar</h1>
 
   <div class="ncs-howto-box">
     <strong>How to use this calendar</strong>
@@ -67,14 +67,14 @@ show_reading_time: false
   </div>
 </aside>
 
-<dialog id="event-details-dialog" aria-labelledby="detail-title">
-  <div class="ncs-dialog-header">
+<dialog id="event-details-dialog" class="ocs__card ocs__modal-card" aria-labelledby="detail-title">
+  <div class="ocs__modal-header ncs-dialog-header">
     <div>
       <div class="ncs-pill-row">
         <span id="detail-category" class="ncs-category-pill"></span>
         <span id="detail-past-badge" class="ncs-past-badge" hidden>Past Event</span>
       </div>
-      <h2 id="detail-title" tabindex="-1"></h2>
+      <h2 id="detail-title" class="ocs__modal-title" tabindex="-1"></h2>
     </div>
     <button type="button" id="close-details-top" class="ocs__btn ncs-btn ncs-btn-secondary" aria-label="Close event details">Close</button>
   </div>
@@ -87,12 +87,12 @@ show_reading_time: false
     <p id="detail-cost-row" hidden><strong>Cost / RSVP:</strong> <span id="detail-cost"></span></p>
   </div>
 
-  <p id="detail-description"></p>
+  <p id="detail-description" class="ocs__description"></p>
 
-  <div class="ncs-dialog-actions">
+  <div class="ocs__links ocs__modal-actions ncs-dialog-actions">
     <button type="button" id="download-ics" class="ocs__btn ncs-btn" hidden>Add to Calendar (.ics)</button>
     <a id="detail-rsvp-page-link" class="ocs__btn ncs-btn" href="{{ '/event/' | relative_url }}">RSVP / Event Details &rarr;</a>
-    <a id="detail-rsvp-link" class="ocs__btn ncs-btn ncs-btn-surface" href="#" target="_blank" rel="noopener noreferrer" hidden>External Registration</a>
+    <a id="detail-rsvp-link" class="ocs__btn ncs-btn ncs-btn-surface" href="#" target="_blank" rel="noopener noreferrer" hidden>External Registration<span class="sr-only"> (opens in new tab)</span></a>
     <button type="button" id="close-details-bottom" class="ocs__btn ncs-btn ncs-btn-secondary">Close Details</button>
   </div>
 </dialog>
@@ -113,7 +113,7 @@ show_reading_time: false
 
     const categoryColors = {
       Athletics: { bg: '#dceee5', text: '#1b513b' },
-      Housing:   { bg: '#f4e6ce', text: '#6b4512' },
+      Housing:   { bg: '#f4e6ce', text: '#623e0d' },
       Social:    { bg: '#e8e0f5', text: '#4e3675' },
       Education: { bg: '#dcebf8', text: '#1d4c6e' },
       Other:     { bg: '#eae6e3', text: '#423e3b' }
@@ -530,8 +530,19 @@ show_reading_time: false
 
       const categoryName = item.category || 'Other';
       const palette = getPalette(categoryName);
+      const lowerCat = String(categoryName).toLowerCase();
+      const catSlug = lowerCat.includes('athletic')
+        ? 'athletics'
+        : lowerCat.includes('hous')
+          ? 'housing'
+          : lowerCat.includes('social')
+            ? 'social'
+            : lowerCat.includes('educat')
+              ? 'education'
+              : 'other';
 
       const catEl = document.getElementById('detail-category');
+      catEl.className = `ncs-category-pill ncs-category-pill--${catSlug}`;
       catEl.textContent = categoryName;
       catEl.style.backgroundColor = palette.bg;
       catEl.style.color = palette.text;
@@ -564,8 +575,9 @@ show_reading_time: false
 
       downloadIcsBtn.hidden = !eventDates(item);
 
+      dialog.classList.remove('is-closing');
       if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
+        if (!dialog.open) dialog.showModal();
       } else {
         dialog.setAttribute('open', '');
       }
@@ -573,14 +585,43 @@ show_reading_time: false
     }
 
     function closeDetails() {
-      if (dialog.open) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
+      if (!dialog.open && !dialog.hasAttribute('open')) return;
+      if (dialog.classList.contains('is-closing')) return;
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finishClose = () => {
+        dialog.classList.remove('is-closing');
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      };
+
+      if (reduceMotion) {
+        finishClose();
+        return;
       }
+
+      dialog.classList.add('is-closing');
+      let done = false;
+      const onEnd = () => {
+        if (done) return;
+        done = true;
+        dialog.removeEventListener('animationend', onEnd);
+        finishClose();
+      };
+      dialog.addEventListener('animationend', onEnd, { once: true });
+      setTimeout(onEnd, 200);
     }
 
+    dialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      closeDetails();
+    });
+
     dialog.addEventListener('close', function () {
+      dialog.classList.remove('is-closing');
       activeDialogEvent = null;
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
@@ -681,6 +722,7 @@ show_reading_time: false
       const eventId = item.id || '';
       const eventTitle = encodeURIComponent(item.title || '');
       rsvpBtn.href = `{{ '/event/' | relative_url }}?id=${encodeURIComponent(eventId)}&title=${eventTitle}`;
+      rsvpBtn.setAttribute('aria-label', `RSVP and event page for ${item.title || 'event'}`);
       rsvpBtn.textContent = 'RSVP / Event Page →';
 
       actionsRow.append(button, rsvpBtn);
@@ -942,6 +984,33 @@ show_reading_time: false
         info.el.setAttribute('aria-label', info.event.title);
         info.el.setAttribute('tabindex', '0');
         info.el.setAttribute('role', 'button');
+
+        if (info.view && info.view.type === 'listMonth' && !info.el.querySelector('.fc-list-event-date')) {
+          const dateCell = document.createElement('td');
+          dateCell.className = 'fc-list-event-date';
+          let dateText = '';
+          let prev = info.el.previousElementSibling;
+          while (prev) {
+            if (prev.classList && prev.classList.contains('fc-list-day')) {
+              const dayText = prev.querySelector('.fc-list-day-text')?.textContent?.trim();
+              const sideText = prev.querySelector('.fc-list-day-side-text')?.textContent?.trim();
+              dateText = sideText ? `${sideText}, ${dayText}` : (dayText || '');
+              break;
+            }
+            prev = prev.previousElementSibling;
+          }
+          if (!dateText && info.event.start) {
+            dateText = info.event.start.toLocaleDateString('en-US', {
+              weekday: 'short',
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric'
+            });
+          }
+          dateCell.textContent = dateText;
+          info.el.insertBefore(dateCell, info.el.firstChild);
+        }
+
         info.el.addEventListener('focus', function () {
           if (info.event.extendedProps.original) {
             showEventPreview(info.event.extendedProps.original, info.el);

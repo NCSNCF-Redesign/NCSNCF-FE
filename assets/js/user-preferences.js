@@ -75,13 +75,13 @@
   };
 
   const SITE_DEFAULT = {
-    bg: '#6b5857',
+    bg: '#63504f',
     panel: '#5b4241',
     panelMid: '#5b4241',
     text: '#ffffff',
     font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
     size: 16,
-    accent: '#e8dfdf',
+    accent: '#fbf7f7',
   };
 
   // Every preset keeps 4.5:1 (WCAG AA) for its text and its accent on the page and on --panel,
@@ -142,6 +142,7 @@
     { was: { bg: '#6e5555', text: '#ffffff', accent: '#f4e6ce' }, now: SITE_DEFAULT },
     { was: { bg: '#6e5555', text: '#ffffff', accent: '#e8dfdf' }, now: SITE_DEFAULT },
     { was: { bg: '#6f5757', text: '#ffffff', accent: '#e8dfdf' }, now: SITE_DEFAULT },
+    { was: { bg: '#6b5857', text: '#ffffff', accent: '#e8dfdf' }, now: SITE_DEFAULT },
   ];
 
   // ============================================
@@ -351,8 +352,9 @@
         html.user-theme-active select:focus-visible,
         html.user-theme-active textarea:focus-visible {
           border-color: ${accent} !important;
-          outline: 2px solid ${accent};
-          outline-offset: 2px;
+          outline: 3px solid ${text} !important;
+          outline-offset: 2px !important;
+          box-shadow: 0 0 0 5px ${panel} !important;
         }
         html.user-theme-active .lesson-player {
           background-color: ${bg} !important;
@@ -472,22 +474,30 @@
       const panel = prefs?.panel || (isSiteDefaultBg ? SITE_DEFAULT.panel : ColorUtils.adjustColor(bg, 25 * dir));
       const panelMid = prefs?.panelMid || (isSiteDefaultBg ? SITE_DEFAULT.panelMid : ColorUtils.adjustColor(bg, 35 * dir));
       const uiBg = ColorUtils.adjustColor(bg, 20 * dir);
-      const uiBorder = ColorUtils.adjustColor(bg, 45 * dir);
+      // Keep UI borders at >= 3:1 non-text contrast (WCAG 1.4.11) on both panel and page
+      const uiBorder = ColorUtils.fadeWithin(text, panel, [panel, bg], 3.1, 0.72);
+
+      // High-contrast button ink on accent-filled buttons (WCAG AAA >= 7:1)
+      let btnInk = '#3e2b2a';
+      if (ColorUtils.contrastRatio(btnInk, accent) < 7) {
+        btnInk = ColorUtils.contrastRatio('#111111', accent) >= ColorUtils.contrastRatio('#ffffff', accent)
+          ? '#111111'
+          : '#ffffff';
+      }
 
       set('--panel', panel);
       set('--panel-mid', panelMid);
       set('--ui-bg', uiBg);
       set('--ui-border', uiBorder);
+      set('--pref-btn-ink', btnInk);
 
-      // Muted text: the text faded toward the page color, as far as it keeps 4.5:1 (WCAG AA) on
-      // every surface muted text sits on, the accent tint of a selected card included.
+      // Muted text: keep >= 7:1 (WCAG AAA) across every surface muted text sits on.
       const textMuted = ColorUtils.fadeWithin(text, bg,
-        [bg, uiBg, panel, panelMid, ColorUtils.mix(accent, panel, 0.12)], 4.5, 0.25);
+        [bg, uiBg, panel, panelMid, ColorUtils.mix(accent, panel, 0.12)], 7.0, 0.25);
       set('--text-muted', textMuted);
 
-      // A field's frame: the text faded toward the panel, as far as it keeps 3:1 (WCAG non-text
-      // contrast) on the panel and on the page, so an empty field shows on both.
-      const fieldBorder = ColorUtils.fadeWithin(text, panel, [panel, bg], 3, 0.8);
+      // A field's frame: the text faded toward the panel, keeping >= 3.1:1 non-text contrast
+      const fieldBorder = ColorUtils.fadeWithin(text, panel, [panel, bg], 3.1, 0.72);
       set('--field-border', fieldBorder);
 
       // Priority / semantic colours

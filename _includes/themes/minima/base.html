@@ -5,6 +5,7 @@
     {%- include head.html -%}
 
     <body>
+        <a class="ncs-skip-link" href="#main-content">Skip to main content</a>
         {%- include themes/minima/header.html -%}
 
         {% if page.microblog %}
@@ -21,7 +22,7 @@
           {% include admin_foundation.html %}
         {% endif %}
 
-        <main class="page-content{% if page.url contains '/capstone/' or page.permalink contains '/capstone/' or page.categories contains 'Capstone' or page.full_width %} capstone-page{% endif %}" aria-label="Content">
+        <main id="main-content" tabindex="-1" class="page-content{% if page.url contains '/capstone/' or page.permalink contains '/capstone/' or page.categories contains 'Capstone' or page.full_width %} capstone-page{% endif %}" aria-label="Content">
             <div class="wrapper">
                                 <div class="opencs_root">
                                     {{ content }}
