@@ -79,6 +79,7 @@
 
     h2 {
       font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 700 !important;
       margin: 0 0 1rem;
       color: var(--ncs-accent) !important;
       line-height: 1.2;
@@ -129,11 +130,13 @@
     }
   }
 
-  // Tribute Card
+  // Tribute Card (Important Figure)
   > .ocs__card {
     background-color: var(--ncs-primary) !important;
     color: var(--ncs-ink) !important;
-    border: 1px solid var(--ncs-border) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     width: 100%;
     padding: 4.5rem 10%;
     margin-bottom: 4rem;
@@ -200,6 +203,12 @@
       margin: 0 auto 2rem;
       color: var(--ncs-accent) !important;
     }
+  }
+
+  #our-story {
+    background-color: var(--ncs-primary) !important;
+    padding: 4.5rem 10%;
+    margin-top: 2rem;
   }
 
   .ncs-lead {
@@ -350,4 +359,14 @@
     color: #ffffff;
     border-color: #f87171;
   }
+}
+
+html.user-theme-active .ncs-about > .ocs__card {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html.user-theme-active .ncs-about #our-story {
+  background-color: var(--panel, #5b4241) !important;
 }
