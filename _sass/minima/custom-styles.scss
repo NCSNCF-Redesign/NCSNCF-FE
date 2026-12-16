@@ -315,3 +315,14 @@ select.ocs__input {
 html.user-theme-active .ncs-about > .ocs__card {
   border: none !important;
 }
+
+// Prevent flash of old static text/images before Inline CMS hydrates
+html.ncs-cms-pending [data-cms-key],
+html.ncs-cms-pending [data-cms-img] {
+  opacity: 0 !important;
+}
+
+[data-cms-key],
+[data-cms-img] {
+  transition: opacity 0.16s ease;
+}

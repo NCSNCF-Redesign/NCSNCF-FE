@@ -5,6 +5,7 @@ comments: false
 show_reading_time: false
 ---
 
+<script>document.documentElement.classList.add('ncs-cms-pending');</script>
 <!-- Main Container: 100vw trick restored to fix the squished layout, background made transparent -->
 <div class="ncs-about">
 
@@ -27,7 +28,7 @@ show_reading_time: false
       </div>
     </div>
     <div>
-      <img data-cms-img="about_hero_img" src="https://placehold.co/600x450/5b4241/ffffff?text=Community+Social" alt="Hero Image Placeholder">
+      <img data-cms-img="about_hero_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/5b4241/ffffff?text=Community+Social" alt="North County Special Needs Community Foundation gathering">
     </div>
   </header>
 
@@ -36,7 +37,7 @@ show_reading_time: false
     <div>
       <!-- Image Left -->
       <div>
-        <img data-cms-img="tribute_img" src="{{ site.baseurl }}/images/tony-rubio-friend.png" alt="Mr. Tony Rubio with his beloved friend">
+        <img data-cms-img="tribute_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/tony-rubio-friend.png" alt="Mr. Tony Rubio with his beloved friend">
       </div>
       <!-- Text Right -->
       <div>
@@ -66,7 +67,7 @@ show_reading_time: false
           <a data-cms-key="service1_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/calendar/">Check Practice Schedule &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service1_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Poway+Padres+Softball" alt="Poway Padres Softball Placeholder">
+          <img data-cms-img="service1_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Poway+Padres+Softball" alt="Poway Padres Softball">
         </div>
       </article>
 
@@ -77,7 +78,7 @@ show_reading_time: false
           <a data-cms-key="service2_link" data-cms-link="true" class="ncs-card-link" href="#our-story">Learn About Housing Milestones &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service2_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Independent+Housing" alt="Housing Placeholder">
+          <img data-cms-img="service2_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Independent+Housing" alt="Independent Living Housing">
         </div>
       </article>
 
@@ -88,7 +89,7 @@ show_reading_time: false
           <a data-cms-key="service3_link" data-cms-link="true" class="ncs-card-link" href="mailto:info@ncspecialneedsfoundation.com">Inquire About Retreats &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service3_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Caregiver+Retreats" alt="Retreats Placeholder">
+          <img data-cms-img="service3_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Caregiver+Retreats" alt="Caregiver Retreats">
         </div>
       </article>
 
@@ -99,7 +100,7 @@ show_reading_time: false
           <a data-cms-key="service4_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/survey">Give Feedback on Needs &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service4_img" src="https://placehold.co/600x450/6a5656/ffffff?text=Life+Skills" alt="Life Skills Placeholder">
+          <img data-cms-img="service4_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Life+Skills" alt="Post-Secondary Life Skills">
         </div>
       </article>
     </div>
@@ -202,5 +203,6 @@ show_reading_time: false
   </div>
 </footer>
 
+{% include ncsncf/cms-hydrate.html page_key="about" %}
 <!-- Load Dedicated About Page Module Script -->
 <script type="module" src="{{ site.baseurl }}/assets/js/api/about.js"></script>

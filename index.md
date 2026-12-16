@@ -5,6 +5,7 @@ hide: true
 show_reading_time: false
 ---
 
+<script>document.documentElement.classList.add('ncs-cms-pending');</script>
 <!-- Asymmetric Scrapbook / Collage Split Hero -->
 <section class="ncsncf-hero" aria-labelledby="hero-org-heading">
   <div class="ncsncf-hero__inner">
@@ -60,7 +61,7 @@ show_reading_time: false
       <!-- Pillar 1 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent">
         <h3 data-cms-key="pillar1_title">Community &amp; Social</h3>
-        <img data-cms-img="pillar1_img" class="ncs-home-pillar-img" src="https://placehold.co/600x450/fdf3e7/604140?text=Community+Social" alt="Placeholder showing a community social gathering">
+        <img data-cms-img="pillar1_img" class="ncs-home-pillar-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/fdf3e7/604140?text=Community+Social" alt="Community social gathering">
         <p data-cms-key="pillar1_desc" class="ocs_description">
           Creating opportunities to bring families together and build lasting friendships through sports with the Poway Padres, community parades, picnics, and annual celebrations.
         </p>
@@ -72,7 +73,7 @@ show_reading_time: false
       <!-- Pillar 2 -->
       <div class="ocs_grid-cell ocs_grid-cell--alt">
         <h3 data-cms-key="pillar2_title">Independent Housing</h3>
-        <img data-cms-img="pillar2_img" class="ncs-home-pillar-img" src="https://placehold.co/600x450/fdf3e7/604140?text=Independent+Housing" alt="Placeholder showing independent housing concepts">
+        <img data-cms-img="pillar2_img" class="ncs-home-pillar-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/fdf3e7/604140?text=Independent+Housing" alt="Independent housing concepts">
         <p data-cms-key="pillar2_desc" class="ocs_description">
           Championing community housing developments and safe, supportive living solutions where adults with developmental disabilities can lead dignified, independent lives.
         </p>
@@ -84,7 +85,7 @@ show_reading_time: false
       <!-- Pillar 3 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent">
         <h3 data-cms-key="pillar3_title">Education &amp; Training</h3>
-        <img data-cms-img="pillar3_img" class="ncs-home-pillar-img" src="https://placehold.co/600x450/fdf3e7/604140?text=Education+Training" alt="Placeholder showing vocational training and education">
+        <img data-cms-img="pillar3_img" class="ncs-home-pillar-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/fdf3e7/604140?text=Education+Training" alt="Vocational training and education">
         <p data-cms-key="pillar3_desc" class="ocs_description">
           Collaborating with educators and civic leaders to create post-secondary practical learning, vocational training, and supportive pathways toward independence.
         </p>
@@ -171,5 +172,6 @@ show_reading_time: false
   </div>
 </footer>
 
+{% include ncsncf/cms-hydrate.html page_key="home" %}
 <!-- Load Dedicated Home Page Module Script -->
 <script type="module" src="{{ site.baseurl }}/assets/js/api/home.js"></script>

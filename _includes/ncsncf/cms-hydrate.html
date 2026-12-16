@@ -1,0 +1,99 @@
+<script>
+(function () {
+  var pageKey = {{ include.page_key | jsonify }};
+  var cacheKey = 'ncsncf_cms_cache_' + pageKey;
+  var TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  function applyData(data) {
+    if (!data || typeof data !== 'object') return false;
+    var applied = false;
+
+    document.querySelectorAll('[data-cms-key]').forEach(function (el) {
+      var key = el.getAttribute('data-cms-key');
+      var saved = data[key];
+      if (saved === undefined || saved === null) return;
+      applied = true;
+
+      if (el.dataset.cmsLink === 'true' && typeof saved === 'object') {
+        if (saved.text !== undefined) el.innerHTML = saved.text;
+        if (saved.href !== undefined) el.setAttribute('href', saved.href);
+        el.dataset.cmsHidden = saved.hidden ? 'true' : 'false';
+        if (saved.hidden) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.removeProperty('display');
+        }
+      } else if (typeof saved === 'string') {
+        el.innerHTML = saved;
+      }
+    });
+
+    document.querySelectorAll('[data-cms-img]').forEach(function (img) {
+      var key = img.getAttribute('data-cms-img');
+      var saved = data[key];
+      if (saved) {
+        applied = true;
+        var nextSrc = (typeof saved === 'object' && saved.src) ? saved.src : (typeof saved === 'string' ? saved : '');
+        if (nextSrc && img.getAttribute('src') !== nextSrc) {
+          img.setAttribute('src', nextSrc);
+        }
+        if (typeof saved === 'object' && saved.alt !== undefined) {
+          img.setAttribute('alt', saved.alt);
+        }
+      } else if (img.dataset.cmsFallbackSrc && img.getAttribute('src') === TRANSPARENT_PX) {
+        img.setAttribute('src', img.dataset.cmsFallbackSrc);
+      }
+    });
+
+    document.querySelectorAll('[data-cms-bg]').forEach(function (el) {
+      var key = el.getAttribute('data-cms-bg');
+      var saved = data[key];
+      if (!saved) return;
+      var url = typeof saved === 'object' ? saved.src : saved;
+      if (url) {
+        applied = true;
+        el.dataset.cmsBgUrl = url;
+        var overlay = el.dataset.cmsBgOverlay;
+        el.style.backgroundImage = overlay ? (overlay + ', url("' + url + '")') : ('url("' + url + '")');
+      }
+    });
+
+    return applied;
+  }
+
+  function applyFallbacks() {
+    document.querySelectorAll('img[data-cms-fallback-src]').forEach(function (img) {
+      var cur = img.getAttribute('src') || '';
+      if (!cur || cur === TRANSPARENT_PX) {
+        img.setAttribute('src', img.dataset.cmsFallbackSrc);
+      }
+    });
+  }
+
+  function reveal() {
+    applyFallbacks();
+    document.documentElement.classList.remove('ncs-cms-pending');
+  }
+
+  window.__ncsCmsReveal = reveal;
+  window.__ncsCmsCacheKey = cacheKey;
+
+  var hydratedFromCache = false;
+  try {
+    var raw = window.localStorage.getItem(cacheKey);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      hydratedFromCache = applyData(parsed);
+    }
+  } catch (e) {
+    hydratedFromCache = false;
+  }
+
+  if (hydratedFromCache) {
+    reveal();
+  } else {
+    // Safety net: never leave content hidden if the CMS backend is slow or offline
+    window.__ncsCmsFallbackTimer = window.setTimeout(reveal, 750);
+  }
+})();
+</script>

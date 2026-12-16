@@ -37248,6 +37248,7 @@ html.user-theme-active button.submit-button {
 .ncs-about > .ocs__card > div > div:last-child h2 {
   color: var(--ncs-accent) !important;
   font-size: 2.35rem;
+  font-weight: 700 !important;
   margin: 0 0 1rem;
 }
 .ncs-about > .ocs__card > div > div:last-child p {
@@ -37273,6 +37274,7 @@ html.user-theme-active button.submit-button {
   width: 100%;
   text-align: center;
   font-size: clamp(1.85rem, 3vw, 2.4rem);
+  font-weight: 700 !important;
   margin: 0 auto 2rem;
   color: var(--ncs-accent) !important;
 }
@@ -37333,6 +37335,7 @@ html.user-theme-active button.submit-button {
 }
 .ncs-about .ncs-card h3 {
   font-size: 1.5rem;
+  font-weight: 700 !important;
   color: var(--ncs-accent) !important;
   margin: 0 0 0.5rem;
 }
@@ -37437,8 +37440,8 @@ html.user-theme-active .ncs-about #our-story {
   --ncs-surface: var(--panel, #5b4241);
   --ncs-surface-mid: var(--pref-bg-color, #6b5857);
   --ncs-surface-hover: var(--panel-mid, #5b4241);
-  --ncs-surface-dark: var(--ui-bg, #4b3231);
-  --ncs-border-soft: var(--ui-border, rgba(255, 255, 255, 0.22));
+  --ncs-surface-dark: color-mix(in srgb, var(--panel, #5b4241) 76%, #000000 24%);
+  --ncs-border-soft: var(--box-border, rgba(255, 255, 255, 0.24));
   --ncs-text-light: var(--pref-text-color, #ffffff);
   --ncs-text-muted: var(--text-muted, #f5eded);
   --ncs-btn-bg: var(--pref-accent-color, #ffffff);
@@ -37727,7 +37730,38 @@ html.user-theme-active .ncs-about #our-story {
   color: var(--ncs-active-text) !important;
 }
 .ncs-calendar #calendar {
-  /* Month Grid */
+  /* Month Grid — neutralize Minima table zebra striping & bottom margin, and projects/calendar black fills */
+}
+.ncs-calendar #calendar table {
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-collapse: collapse !important;
+}
+.ncs-calendar #calendar thead,
+.ncs-calendar #calendar tbody,
+.ncs-calendar #calendar tr,
+.ncs-calendar #calendar tr:nth-child(even),
+.ncs-calendar #calendar tr:nth-child(odd) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.ncs-calendar #calendar.fc,
+.ncs-calendar #calendar .fc-view-harness,
+.ncs-calendar #calendar .fc-scrollgrid,
+.ncs-calendar #calendar .fc-scrollgrid-section,
+.ncs-calendar #calendar .fc-scrollgrid-section > td,
+.ncs-calendar #calendar .fc-scrollgrid-sync-table,
+.ncs-calendar #calendar .fc-daygrid-body,
+.ncs-calendar #calendar .fc-scroller,
+.ncs-calendar #calendar .fc-scroller-harness,
+.ncs-calendar #calendar .fc-theme-standard td,
+.ncs-calendar #calendar .fc-theme-standard th {
+  background: transparent !important;
+  background-color: transparent !important;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
 }
 .ncs-calendar #calendar .fc-scrollgrid,
 .ncs-calendar #calendar .fc-scrollgrid table {
@@ -37746,17 +37780,41 @@ html.user-theme-active .ncs-about #our-story {
 }
 .ncs-calendar #calendar .fc-daygrid-day {
   background: var(--ncs-surface-mid) !important;
+  background-color: var(--ncs-surface-mid) !important;
   border-color: var(--ncs-border-soft) !important;
 }
 .ncs-calendar #calendar .fc-daygrid-day.fc-day-other {
   background: var(--ncs-surface-dark) !important;
+  background-color: var(--ncs-surface-dark) !important;
 }
 .ncs-calendar #calendar .fc-daygrid-day.fc-day-other .fc-daygrid-day-number {
   color: var(--ncs-text-muted) !important;
   opacity: 0.65;
 }
+.ncs-calendar #calendar .fc-daygrid-day.ncs-holiday-day:not(.fc-day-other) {
+  background: var(--ncs-surface) !important;
+  background-color: var(--ncs-surface) !important;
+}
 .ncs-calendar #calendar .fc-daygrid-day.fc-day-today {
   background: var(--ncs-surface-hover) !important;
+  background-color: var(--ncs-surface-hover) !important;
+  box-shadow: inset 0 0 0 2px var(--ncs-focus-light) !important;
+}
+.ncs-calendar #calendar .fc-daygrid-day-top {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 0.25rem !important;
+}
+.ncs-calendar #calendar .ncs-holiday-label {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: var(--ncs-focus-light) !important;
+  padding: 0.5rem 0.2rem 0 0.45rem !important;
+  letter-spacing: 0.01em !important;
+  overflow-wrap: break-word !important;
 }
 .ncs-calendar #calendar .fc-daygrid-day-frame {
   min-height: 120px !important;
@@ -42353,4 +42411,14 @@ select.ocs__input {
 .ncs-about > .ocs__card,
 html.user-theme-active .ncs-about > .ocs__card {
   border: none !important;
+}
+
+html.ncs-cms-pending [data-cms-key],
+html.ncs-cms-pending [data-cms-img] {
+  opacity: 0 !important;
+}
+
+[data-cms-key],
+[data-cms-img] {
+  transition: opacity 0.16s ease;
 }

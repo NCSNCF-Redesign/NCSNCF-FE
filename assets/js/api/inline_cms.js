@@ -44,11 +44,52 @@ export function initInlineCMS(pageKey) {
   }
 
   // 2. Load Saved Content (Text, Links, Images, and Background Banners)
+  const CMS_CACHE_KEY = `ncsncf_cms_cache_${pageKey}`;
+  const TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  function revealCmsContent() {
+    if (window.__ncsCmsFallbackTimer) {
+      window.clearTimeout(window.__ncsCmsFallbackTimer);
+      window.__ncsCmsFallbackTimer = null;
+    }
+    document.querySelectorAll('img[data-cms-fallback-src]').forEach((img) => {
+      const cur = img.getAttribute('src') || '';
+      if (!cur || cur === TRANSPARENT_PX) {
+        img.setAttribute('src', img.dataset.cmsFallbackSrc);
+      }
+    });
+    document.documentElement.classList.remove('ncs-cms-pending');
+  }
+
+  function waitForCmsImages(imgs, maxMs = 280) {
+    const pending = imgs.filter((img) => img && !img.complete);
+    if (pending.length === 0) return Promise.resolve();
+    return Promise.race([
+      Promise.all(
+        pending.map(
+          (img) =>
+            new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+            })
+        )
+      ),
+      new Promise((resolve) => setTimeout(resolve, maxMs))
+    ]);
+  }
+
   async function loadPageContent() {
     try {
       const response = await fetch(`${pythonURI}/api/page-content/${pageKey}`, fetchOptions);
-      if (!response.ok) return;
+      if (!response.ok) {
+        revealCmsContent();
+        return;
+      }
       const data = await response.json();
+
+      try {
+        window.localStorage.setItem(CMS_CACHE_KEY, JSON.stringify(data));
+      } catch (_) {}
 
       document.querySelectorAll('[data-cms-key]').forEach((el) => {
         const key = el.getAttribute('data-cms-key');
@@ -69,16 +110,24 @@ export function initInlineCMS(pageKey) {
         }
       });
 
+      const updatedImgs = [];
       document.querySelectorAll('[data-cms-img]').forEach((img) => {
         const key = img.getAttribute('data-cms-img');
         const saved = data[key];
-        if (!saved) return;
-
-        if (typeof saved === 'object' && saved.src) {
-          img.setAttribute('src', saved.src);
-          if (saved.alt !== undefined) img.setAttribute('alt', saved.alt);
-        } else if (typeof saved === 'string') {
-          img.setAttribute('src', saved);
+        if (saved) {
+          const nextSrc = (typeof saved === 'object' && saved.src)
+            ? saved.src
+            : (typeof saved === 'string' ? saved : '');
+          if (nextSrc && img.getAttribute('src') !== nextSrc) {
+            img.setAttribute('src', nextSrc);
+            updatedImgs.push(img);
+          }
+          if (typeof saved === 'object' && saved.alt !== undefined) {
+            img.setAttribute('alt', saved.alt);
+          }
+        } else if (img.dataset.cmsFallbackSrc && img.getAttribute('src') === TRANSPARENT_PX) {
+          img.setAttribute('src', img.dataset.cmsFallbackSrc);
+          updatedImgs.push(img);
         }
       });
 
@@ -90,8 +139,14 @@ export function initInlineCMS(pageKey) {
         const url = typeof saved === 'object' ? saved.src : saved;
         if (url) applyBgImage(el, url);
       });
+
+      if (document.documentElement.classList.contains('ncs-cms-pending') && updatedImgs.length > 0) {
+        await waitForCmsImages(updatedImgs, 280);
+      }
+      revealCmsContent();
     } catch (err) {
       console.log(`Using default static layout for ${pageKey}.`);
+      revealCmsContent();
     }
   }
 
@@ -467,6 +522,10 @@ export function initInlineCMS(pageKey) {
         const errText = await res.text();
         throw new Error(`HTTP ${res.status}: ${errText}`);
       }
+
+      try {
+        window.localStorage.setItem(CMS_CACHE_KEY, JSON.stringify(payload));
+      } catch (_) {}
 
       setInlineEditMode(false);
       if (statusEl) {
