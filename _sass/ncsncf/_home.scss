@@ -257,14 +257,30 @@
   margin: 0 0 2.25rem;
 }
 
-// Founder's 25-Year Story & Track Record
+// Founder's 25-Year Story & Track Record (Full-Bleed Band)
 .ncs-home-story {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
   background-color: var(--panel, #5b4241) !important;
   color: var(--pref-text-color, #ffffff) !important;
-  border-radius: 16px;
-  padding: 2.75rem;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 3.75rem 0;
   margin-bottom: 4rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
+  box-sizing: border-box;
+
+  &__inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    box-sizing: border-box;
+  }
 
   &__grid {
     display: grid;
@@ -320,7 +336,11 @@
   }
 
   @media (max-width: 650px) {
-    padding: 1.75rem 1.35rem;
+    padding: 2.5rem 0;
+
+    &__inner {
+      padding: 0 1.25rem;
+    }
   }
 }
 

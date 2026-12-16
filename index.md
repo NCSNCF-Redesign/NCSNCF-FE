@@ -54,54 +54,56 @@ show_reading_time: false
 <div class="ncs-home-band">
   <div class="ncs-home-wrap">
 
-    <!-- Founder's 25-Year Story & Track Record -->
-    <section class="ocs__card ncs-home-story" aria-labelledby="home-story-heading">
-      <div class="ncs-home-story__grid">
-        <div class="ncs-home-story__media">
-          <img
-            data-cms-img="story_25yr_img"
-            src="{{ site.baseurl }}/images/tony-rubio-friend.png"
-            alt="Foundation founder Tony Rubino smiling with his close friend from the Poway community"
-            class="ncs-home-story__img"
-          >
-        </div>
-        <div class="ncs-home-story__body">
-          <p data-cms-key="story_25yr_kicker" class="ncs-home-story__kicker">25+ Years in the Poway Community</p>
-          <h2 id="home-story-heading" data-cms-key="story_25yr_heading" class="ncs-home-story__title">
-            How One Softball Team Grew Into a Lifelong Community
-          </h2>
-          <p data-cms-key="story_25yr_p1" class="ocs_description">
-            Back in 1998, I read a short article in the local paper about a brand-new special needs softball team in Poway—the <strong>Poway Padres</strong>—that needed a coach. Reaching out to organizers Nancy and Doug Greenwold, who had moved to Poway with their son David, started a journey that changed my life and laid the groundwork for everything we do today.
-          </p>
-          <p data-cms-key="story_25yr_p2" class="ocs_description">
-            Alongside dedicated neighbors like Gene Maienschein and Ron Hernandez, we saw what happens when adults with developmental disabilities and their families have a place to make friends and belong. What began on a neighborhood ballfield grew into a multi-division team, inspired the documentary film <em>Playing with Heart</em>, and became the North County Special Needs Community Foundation in 2011.
-          </p>
-          <p data-cms-key="story_25yr_p3" class="ocs_description">
-            Over the past 25+ years, we have worked side by side with families, educators, housing developers, and City of Poway leaders—helping champion the 54-unit <strong>Villa de Vida</strong> community and the approved 60-unit <strong>Monte Vista</strong> affordable housing project across from Pomerado Hospital.
-          </p>
-          <div class="ncs-home-story__actions">
-            <a data-cms-key="story_25yr_btn1" data-cms-link="true" class="ocs_btn" href="{{ site.baseurl }}/contact/">Talk with Tony &rarr;</a>
-            <a data-cms-key="story_25yr_btn2" data-cms-link="true" class="ocs_btn ocs_btn--outline" href="{{ site.baseurl }}/about/">Read Our Full History</a>
+    <!-- Founder's 25-Year Story & Track Record (Full-Bleed Band) -->
+    <section class="ncs-home-story" aria-labelledby="home-story-heading">
+      <div class="ncs-home-story__inner">
+        <div class="ncs-home-story__grid">
+          <div class="ncs-home-story__media">
+            <img
+              data-cms-img="story_25yr_img"
+              src="{{ site.baseurl }}/images/tony-rubio-friend.png"
+              alt="Foundation founder Tony Rubino smiling with his close friend from the Poway community"
+              class="ncs-home-story__img"
+            >
+          </div>
+          <div class="ncs-home-story__body">
+            <p data-cms-key="story_25yr_kicker" class="ncs-home-story__kicker">25+ Years in the Poway Community</p>
+            <h2 id="home-story-heading" data-cms-key="story_25yr_heading" class="ncs-home-story__title">
+              How One Softball Team Grew Into a Lifelong Community
+            </h2>
+            <p data-cms-key="story_25yr_p1" class="ocs_description">
+              Back in 1998, I read a short article in the local paper about a brand-new special needs softball team in Poway—the <strong>Poway Padres</strong>—that needed a coach. Reaching out to organizers Nancy and Doug Greenwold, who had moved to Poway with their son David, started a journey that changed my life and laid the groundwork for everything we do today.
+            </p>
+            <p data-cms-key="story_25yr_p2" class="ocs_description">
+              Alongside dedicated neighbors like Gene Maienschein and Ron Hernandez, we saw what happens when adults with developmental disabilities and their families have a place to make friends and belong. What began on a neighborhood ballfield grew into a multi-division team, inspired the documentary film <em>Playing with Heart</em>, and became the North County Special Needs Community Foundation in 2011.
+            </p>
+            <p data-cms-key="story_25yr_p3" class="ocs_description">
+              Over the past 25+ years, we have worked side by side with families, educators, housing developers, and City of Poway leaders—helping champion the 54-unit <strong>Villa de Vida</strong> community and the approved 60-unit <strong>Monte Vista</strong> affordable housing project across from Pomerado Hospital.
+            </p>
+            <div class="ncs-home-story__actions">
+              <a data-cms-key="story_25yr_btn1" data-cms-link="true" class="ocs_btn" href="{{ site.baseurl }}/contact/">Talk with Tony &rarr;</a>
+              <a data-cms-key="story_25yr_btn2" data-cms-link="true" class="ocs_btn ocs_btn--outline" href="{{ site.baseurl }}/about/">Read Our Full History</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="ocs__grid ncs-home-track" aria-label="25 years of community milestones">
-        <div class="ocs__grid-cell ncs-home-track__item">
-          <span class="ncs-home-track__year" data-cms-key="track1_year">1998</span>
-          <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team and bringing local families together.</p>
-        </div>
-        <div class="ocs__grid-cell ncs-home-track__item">
-          <span class="ncs-home-track__year" data-cms-key="track2_year">2011</span>
-          <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit and produced the documentary <em>Playing with Heart</em>.</p>
-        </div>
-        <div class="ocs__grid-cell ncs-home-track__item">
-          <span class="ncs-home-track__year" data-cms-key="track3_year">Villa de Vida</span>
-          <p data-cms-key="track3_text">Helped champion and secure local support for Poway's 54-unit independent living community.</p>
-        </div>
-        <div class="ocs__grid-cell ncs-home-track__item">
-          <span class="ncs-home-track__year" data-cms-key="track4_year">Monte Vista</span>
-          <p data-cms-key="track4_text">Advocated for the approved 60-unit housing community across from Pomerado Hospital (30 units for adults with IDD).</p>
+        <div class="ocs__grid ncs-home-track" aria-label="25 years of community milestones">
+          <div class="ocs__grid-cell ncs-home-track__item">
+            <span class="ncs-home-track__year" data-cms-key="track1_year">1998</span>
+            <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team and bringing local families together.</p>
+          </div>
+          <div class="ocs__grid-cell ncs-home-track__item">
+            <span class="ncs-home-track__year" data-cms-key="track2_year">2011</span>
+            <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit and produced the documentary <em>Playing with Heart</em>.</p>
+          </div>
+          <div class="ocs__grid-cell ncs-home-track__item">
+            <span class="ncs-home-track__year" data-cms-key="track3_year">Villa de Vida</span>
+            <p data-cms-key="track3_text">Helped champion and secure local support for Poway's 54-unit independent living community.</p>
+          </div>
+          <div class="ocs__grid-cell ncs-home-track__item">
+            <span class="ncs-home-track__year" data-cms-key="track4_year">Monte Vista</span>
+            <p data-cms-key="track4_text">Advocated for the approved 60-unit housing community across from Pomerado Hospital (30 units for adults with IDD).</p>
+          </div>
         </div>
       </div>
     </section>

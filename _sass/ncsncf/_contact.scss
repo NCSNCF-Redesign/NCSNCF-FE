@@ -78,7 +78,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--text-muted, #fbf7f7);
+      color: #ffffff !important;
       margin-bottom: 0.2rem;
     }
 
@@ -139,17 +139,25 @@
   }
 
   &__tab {
-    background-color: transparent !important;
-    color: var(--pref-text-color, #ffffff) !important;
-    border: 2px solid var(--pref-text-color, #ffffff) !important;
+    background-color: #ffffff !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    border: 2px solid #ffffff !important;
     padding: 0.55rem 1.2rem !important;
     border-radius: 8px !important;
     font-weight: 700 !important;
+    opacity: 0.78;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+    }
 
     &.is-active {
+      opacity: 1;
       background-color: var(--pref-accent-color, #fbf7f7) !important;
       color: var(--pref-btn-ink, #3e2b2a) !important;
       border-color: var(--pref-accent-color, #fbf7f7) !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
   }
 
@@ -190,9 +198,9 @@
   }
 
   &__unsub-btn {
-    background-color: transparent !important;
-    color: var(--pref-text-color, #ffffff) !important;
-    border: 2px solid var(--pref-text-color, #ffffff) !important;
+    background-color: #ffffff !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    border: 2px solid #ffffff !important;
     font-weight: 700 !important;
   }
 
@@ -204,6 +212,68 @@
 
     &:empty {
       display: none;
+    }
+  }
+}
+
+.ncs-donate {
+  &__header {
+    text-align: center !important;
+    max-width: 1080px !important;
+    margin: 0 auto 2.5rem !important;
+  }
+
+  &__subtitle {
+    text-align: center !important;
+    color: #ffffff !important;
+    max-width: 1060px !important;
+    margin: 0 auto 2rem !important;
+  }
+
+  &__cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  &__paypal-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 3.6rem !important;
+    padding: 0.95rem 2.5rem !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background-color: var(--pref-accent-color, #fbf7f7) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    border: 2px solid var(--pref-accent-color, #fbf7f7) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    text-decoration: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  &__mail-card {
+    max-width: 820px;
+    margin: 0 auto;
+
+    h2,
+    p,
+    strong,
+    address,
+    a,
+    abbr {
+      color: #ffffff !important;
+    }
+
+    a {
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
     }
   }
 }

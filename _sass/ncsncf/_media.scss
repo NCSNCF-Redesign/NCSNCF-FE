@@ -1,6 +1,12 @@
 // NCSNCF Media & Publicity Hub Stylesheet
 // Built strictly adhering to Open Coding Society (OCS) grammar and SASS tokens
 
+.post:has(.ncs-media) > .post-header {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0.75rem !important;
+}
+
 .ncs-media {
   $media-bg: var(--pref-bg-color, #6b5857);
   $media-panel-bg: var(--panel, #5b4241);
@@ -28,8 +34,8 @@
   &__header {
     text-align: center;
     margin-bottom: 2.5rem;
-    padding-bottom: 1.75rem;
-    border-bottom: 2px solid $media-border;
+    padding-bottom: 0;
+    border-bottom: none !important;
   }
 
   &__title {
@@ -38,6 +44,8 @@
     color: var(--pref-text-color, #ffffff) !important;
     letter-spacing: -0.02em;
     margin: 0 0 0.75rem;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
     text-shadow: none !important;
   }
 
@@ -670,7 +678,13 @@
 
 }
 
-html.user-theme-active .ncs-media {
+html.user-theme-active .post:has(.ncs-media) > .post-header {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.ncs-media {
   .ncs-media__card,
   .ncs-media__card--featured,
   .ncs-media__press-kit,

@@ -1,36 +1,46 @@
 // Disability-friendly "Listen to this page" TTS Bar (OCS grammar & theme tokens)
 
 .ncs-tts-bar {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto 1.25rem;
-  padding: 0 1rem;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-bottom: 1rem;
+  padding: 0 1.5rem;
   box-sizing: border-box;
 
   &__inner {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.65rem;
+    gap: 0.5rem;
   }
 
   &__btn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0.45rem !important;
-    min-height: 44px !important;
-    padding: 0.45rem 0.95rem !important;
+    gap: 0.4rem !important;
+    min-height: 36px !important;
+    height: auto !important;
+    padding: 0.32rem 0.78rem !important;
     border-radius: 999px !important;
-    font-size: 0.92rem !important;
-    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
     line-height: 1.2 !important;
     background-color: var(--panel, #5b4241) !important;
-    color: var(--pref-text-color, #ffffff) !important;
+    color: #ffffff !important;
     border: 1px solid var(--box-border, rgba(255, 255, 255, 0.28)) !important;
     cursor: pointer !important;
     transition: transform 0.15s ease, background-color 0.15s ease;
+
+    span {
+      color: #ffffff !important;
+    }
 
     &:hover {
       transform: translateY(-1px);
@@ -41,6 +51,10 @@
       background-color: var(--pref-accent-color, #fbf7f7) !important;
       color: var(--pref-btn-ink, #3e2b2a) !important;
       border-color: var(--pref-accent-color, #fbf7f7) !important;
+
+      span {
+        color: var(--pref-btn-ink, #3e2b2a) !important;
+      }
     }
 
     &[hidden] {
@@ -49,14 +63,14 @@
   }
 
   &__icon {
-    font-size: 1.05rem;
+    font-size: 0.92rem;
     line-height: 1;
   }
 
   &__status {
-    font-size: 0.88rem;
-    color: var(--text-muted, #fbf7f7);
-    margin-left: 0.25rem;
+    font-size: 0.82rem;
+    color: #ffffff !important;
+    margin-left: 0.2rem;
 
     &:empty {
       display: none;
@@ -64,10 +78,6 @@
   }
 
   @media (max-width: 650px) {
-    padding: 0 0.25rem;
-
-    &__inner {
-      justify-content: flex-start;
-    }
+    padding: 0 1rem;
   }
 }

@@ -8,49 +8,40 @@ show_reading_time: false
 
 <script>document.documentElement.classList.add('ncs-cms-pending');</script>
 <section class="ocs__container ocs__container--fill ncs-contact ncs-donate" aria-labelledby="ncs-donate-title">
-  <header class="ncs-contact__header">
+  <header class="ncs-contact__header ncs-donate__header">
     <h1 id="ncs-donate-title" data-cms-key="donate_title" class="ncs-contact__title">
       Support Our Special Needs Community
     </h1>
-    <p data-cms-key="donate_subtitle" class="ncs-contact__subtitle">
+    <p data-cms-key="donate_subtitle" class="ncs-contact__subtitle ncs-donate__subtitle">
       Every gift directly supports Poway Padres softball players, community social events, 2-night caregiver retreats, adult learning opportunities, and independent housing advocacy across North County San Diego.
     </p>
+    <div class="ncs-donate__cta-wrap">
+      <a
+        data-cms-key="donate_online_btn"
+        data-cms-link="true"
+        class="ocs__btn accent fill ncs-donate__paypal-btn"
+        href="https://www.ncspecialneedsfoundation.com/donate"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Donate Online via PayPal &#8599;<span class="sr-only"> (opens in new tab)</span>
+      </a>
+    </div>
   </header>
 
-  <div class="ocs__grid ncs-contact__grid">
-    <div class="ocs__card ncs-contact__card">
-      <h2 data-cms-key="donate_online_heading" class="ncs-contact__card-title">Donate Online</h2>
-      <p data-cms-key="donate_online_desc" class="ocs__description">
-        Make a secure one-time or recurring donation online through our official foundation giving page.
-      </p>
-      <div class="ocs__links">
-        <a
-          data-cms-key="donate_online_btn"
-          data-cms-link="true"
-          class="ocs__btn accent fill"
-          href="https://www.ncspecialneedsfoundation.com/donate"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Give Online via PayPal &#8599;<span class="sr-only"> (opens in new tab)</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="ocs__card ncs-contact__card">
-      <h2 data-cms-key="donate_mail_heading" class="ncs-contact__card-title">Give by Check or Mail</h2>
-      <p data-cms-key="donate_mail_desc" class="ocs__description">
-        Prefer to mail a check or ask about sponsoring a team or event? Make checks payable to <strong>North County Special Needs Community Foundation</strong> and mail to:
-      </p>
-      <address class="ncs-contact__address" data-cms-key="donate_mail_address">
-        North County Special Needs Community Foundation<br>
-        16459 Sombra Del Monte<br>
-        Ramona, CA 92065
-      </address>
-      <p class="ocs__description">
-        NCSNCF is a registered 501(c)(3) nonprofit organization (<abbr title="Employer Identification Number">EIN</abbr> # 45-3974276). Questions? Call Tony Rubino at <a href="tel:6196651335">619-665-1335</a> or email <a href="mailto:info@specialneedsfoundation.com">info@specialneedsfoundation.com</a>.
-      </p>
-    </div>
+  <div class="ocs__card ncs-contact__card ncs-donate__mail-card">
+    <h2 data-cms-key="donate_mail_heading" class="ncs-contact__card-title">Give by Check or Mail</h2>
+    <p data-cms-key="donate_mail_desc" class="ocs__description">
+      Prefer to mail a check or ask about sponsoring a team or event? Make checks payable to <strong>North County Special Needs Community Foundation</strong> and mail to:
+    </p>
+    <address class="ncs-contact__address" data-cms-key="donate_mail_address">
+      North County Special Needs Community Foundation<br>
+      16459 Sombra Del Monte<br>
+      Ramona, CA 92065
+    </address>
+    <p class="ocs__description">
+      NCSNCF is a registered 501(c)(3) nonprofit organization (<abbr title="Employer Identification Number">EIN</abbr> # 45-3974276). Questions? Call Tony Rubino at <a href="tel:6196651335">619-665-1335</a> or email <a href="mailto:info@specialneedsfoundation.com">info@specialneedsfoundation.com</a>.
+    </p>
   </div>
 </section>
 
