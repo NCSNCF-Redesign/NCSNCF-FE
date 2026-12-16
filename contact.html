@@ -1,0 +1,268 @@
+---
+layout: post
+title: Contact Us
+permalink: /contact/
+comments: false
+show_reading_time: false
+---
+
+<script>document.documentElement.classList.add('ncs-cms-pending');</script>
+<section class="ocs__container ocs__container--fill ncs-contact" aria-labelledby="ncs-contact-title">
+  <header class="ncs-contact__header">
+    <h1 id="ncs-contact-title" data-cms-key="contact_title" class="ncs-contact__title">
+      Get in Touch with Tony &amp; the Foundation
+    </h1>
+    <p data-cms-key="contact_subtitle" class="ncs-contact__subtitle">
+      Whether you are a parent looking for local friendships and programs, a community member who wants to volunteer, or a partner interested in housing and education initiatives, we would love to talk with you.
+    </p>
+  </header>
+
+  <div class="ocs__grid ncs-contact__grid">
+    <!-- Direct Contact Details -->
+    <aside class="ocs__card ncs-contact__card" aria-labelledby="contact-direct-heading">
+      <h2 id="contact-direct-heading" data-cms-key="contact_direct_heading" class="ncs-contact__card-title">
+        Reach Us Directly
+      </h2>
+      <p data-cms-key="contact_direct_intro" class="ocs__description">
+        We are a grassroots Poway &amp; North County foundation—when you call or write, you reach real people who care about this community.
+      </p>
+
+      <dl class="ncs-contact__details">
+        <div>
+          <dt>Founder &amp; President</dt>
+          <dd data-cms-key="contact_president">Tony Rubino</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd><a href="tel:6196651335">619-665-1335</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:info@specialneedsfoundation.com">info@specialneedsfoundation.com</a></dd>
+        </div>
+        <div>
+          <dt>Mailing Address</dt>
+          <dd data-cms-key="contact_address">
+            North County Special Needs Community Foundation<br>
+            16459 Sombra Del Monte<br>
+            Ramona, CA 92065
+          </dd>
+        </div>
+        <div>
+          <dt>Nonprofit Status</dt>
+          <dd>California 501(c)(3) Nonprofit &bull; <abbr title="Employer Identification Number">EIN</abbr> # 45-3974276</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <!-- Simple Message Form -->
+    <div class="ocs__card ncs-contact__card">
+      <h2 id="contact-form-heading" class="ncs-contact__card-title">Send a Message</h2>
+      <form id="ncsContactForm" class="ocs__stack ncs-contact__form" novalidate>
+        <div class="ocs__field">
+          <label for="contactName" class="ocs__label">Your Name *</label>
+          <input type="text" id="contactName" name="name" class="ocs__input" required autocomplete="name" placeholder="First and last name">
+        </div>
+        <div class="ocs__field">
+          <label for="contactEmail" class="ocs__label">Your Email *</label>
+          <input type="email" id="contactEmail" name="email" class="ocs__input" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="ocs__field">
+          <label for="contactTopic" class="ocs__label">What would you like to talk about?</label>
+          <select id="contactTopic" name="topic" class="ocs__input">
+            <option value="General Question">General Question / Saying Hello</option>
+            <option value="Poway Padres Softball & Social Events">Poway Padres Softball &amp; Social Events</option>
+            <option value="Independent Housing Information">Independent Housing Information</option>
+            <option value="Caregiver Retreats & Family Support">Caregiver Retreats &amp; Family Support</option>
+            <option value="Volunteering or Partnerships">Volunteering or Community Partnerships</option>
+            <option value="Donations & Sponsorships">Donations &amp; Sponsorships</option>
+          </select>
+        </div>
+        <div class="ocs__field">
+          <label for="contactMessage" class="ocs__label">Your Message *</label>
+          <textarea id="contactMessage" name="message" rows="5" class="ocs__input" required placeholder="Tell us a little about how we can help or connect..."></textarea>
+        </div>
+        <div class="ocs__links">
+          <button type="submit" class="ocs__btn accent fill">Send Message &rarr;</button>
+        </div>
+        <p id="contactFormStatus" class="ncs-contact__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Community Email Updates: Subscribe & Unsubscribe -->
+  <section class="ocs__card ncs-contact__newsletter" aria-labelledby="newsletter-heading">
+    <div class="ncs-contact__newsletter-head">
+      <h2 id="newsletter-heading" data-cms-key="newsletter_heading" class="ncs-contact__card-title">
+        Community Email Updates
+      </h2>
+      <p data-cms-key="newsletter_desc" class="ocs__description">
+        Join our email list to hear about upcoming Poway Padres games, community social gatherings, caregiver retreats, and housing updates. You can unsubscribe anytime in one step.
+      </p>
+    </div>
+
+    <div class="ncs-contact__newsletter-tabs" role="tablist" aria-label="Email list actions">
+      <button type="button" id="tabSubscribe" role="tab" aria-selected="true" aria-controls="panelSubscribe" class="ocs__btn ncs-contact__tab is-active">
+        Subscribe to Updates
+      </button>
+      <button type="button" id="tabUnsubscribe" role="tab" aria-selected="false" aria-controls="panelUnsubscribe" class="ocs__btn ncs-contact__tab">
+        Unsubscribe
+      </button>
+    </div>
+
+    <!-- Subscribe Panel -->
+    <form id="panelSubscribe" role="tabpanel" aria-labelledby="tabSubscribe" class="ncs-contact__sub-form" novalidate>
+      <div class="ncs-contact__sub-fields">
+        <div class="ocs__field">
+          <label for="subName" class="ocs__label">Name (Optional)</label>
+          <input type="text" id="subName" class="ocs__input" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="ocs__field">
+          <label for="subEmail" class="ocs__label">Email Address *</label>
+          <input type="email" id="subEmail" class="ocs__input" required autocomplete="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <button type="submit" class="ocs__btn accent fill">Join Email List</button>
+      <p id="subscribeStatus" class="ncs-contact__status" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- Unsubscribe Panel -->
+    <form id="panelUnsubscribe" role="tabpanel" aria-labelledby="tabUnsubscribe" class="ncs-contact__sub-form" hidden novalidate>
+      <div class="ncs-contact__sub-fields">
+        <div class="ocs__field">
+          <label for="unsubEmail" class="ocs__label">Email Address to Remove *</label>
+          <input type="email" id="unsubEmail" class="ocs__input" required autocomplete="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <button type="submit" class="ocs__btn ncs-contact__unsub-btn">Unsubscribe My Email</button>
+      <p id="unsubscribeStatus" class="ncs-contact__status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</section>
+
+<!-- Floating Inline Admin Toolbar -->
+<div id="inline-admin-bar" class="ocs_card">
+  <span id="inline-edit-status" class="ocs_description"></span>
+  <button type="button" id="inline-edit-toggle" class="ocs_btn ocs_btn--compact">Edit Page</button>
+  <button type="button" id="inline-save-btn" class="ocs_btn ocs_btn--compact" data-hook="save">Save Changes</button>
+  <button type="button" id="inline-cancel-btn" class="ocs_btn ocs_btn--outline ocs_btn--compact" data-hook="discard">Discard</button>
+</div>
+
+{% include ncsncf/site-footer.html %}
+{% include ncsncf/cms-hydrate.html page_key="contact" %}
+
+<script type="module">
+  import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+  import { initInlineCMS } from '{{ site.baseurl }}/assets/js/api/inline_cms.js';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initInlineCMS('contact');
+
+    const tabSub = document.getElementById('tabSubscribe');
+    const tabUnsub = document.getElementById('tabUnsubscribe');
+    const panelSub = document.getElementById('panelSubscribe');
+    const panelUnsub = document.getElementById('panelUnsubscribe');
+
+    function setTab(mode) {
+      const isSub = mode === 'subscribe';
+      tabSub.setAttribute('aria-selected', String(isSub));
+      tabUnsub.setAttribute('aria-selected', String(!isSub));
+      tabSub.classList.toggle('is-active', isSub);
+      tabUnsub.classList.toggle('is-active', !isSub);
+      panelSub.hidden = !isSub;
+      panelUnsub.hidden = isSub;
+    }
+
+    tabSub?.addEventListener('click', () => setTab('subscribe'));
+    tabUnsub?.addEventListener('click', () => setTab('unsubscribe'));
+
+    // Auto-select Unsubscribe tab if URL has ?unsubscribe=1 or #unsubscribe
+    if (window.location.search.includes('unsubscribe') || window.location.hash === '#unsubscribe') {
+      setTab('unsubscribe');
+    }
+
+    // Contact message form
+    const contactForm = document.getElementById('ncsContactForm');
+    const contactStatus = document.getElementById('contactFormStatus');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      const message = document.getElementById('contactMessage').value.trim();
+
+      if (!name || !email || !message) {
+        contactStatus.textContent = 'Please fill in your name, email address, and message before sending.';
+        return;
+      }
+
+      const subject = encodeURIComponent(`[NCSNCF Website] ${topic} — from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`);
+      contactStatus.textContent = 'Opening your email app to send your message to Tony Rubino (info@specialneedsfoundation.com)...';
+      window.location.href = `mailto:info@specialneedsfoundation.com?subject=${subject}&body=${body}`;
+    });
+
+    // Subscribe handler (tries backend API first, graceful mailto fallback if route not yet enabled)
+    const subStatus = document.getElementById('subscribeStatus');
+    panelSub?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('subName').value.trim();
+      const email = document.getElementById('subEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        subStatus.textContent = 'Please enter a valid email address to subscribe.';
+        document.getElementById('subEmail')?.focus();
+        return;
+      }
+
+      subStatus.textContent = 'Saving your subscription...';
+      try {
+        const res = await fetch(`${pythonURI}/api/newsletter/subscribe`, {
+          ...fetchOptions,
+          method: 'POST',
+          body: JSON.stringify({ name, email })
+        });
+        if (res.ok) {
+          panelSub.reset();
+          subStatus.textContent = 'Thank you! You are subscribed to NCSNCF community email updates.';
+          return;
+        }
+      } catch (_) {}
+
+      const subject = encodeURIComponent('Subscribe to NCSNCF Community Email Updates');
+      const body = encodeURIComponent(`Please add me to the NCSNCF community email list.\n\nName: ${name || 'Not provided'}\nEmail: ${email}`);
+      subStatus.textContent = 'Opening your email app to confirm your subscription request with info@specialneedsfoundation.com.';
+      window.location.href = `mailto:info@specialneedsfoundation.com?subject=${subject}&body=${body}`;
+    });
+
+    // Unsubscribe handler
+    const unsubStatus = document.getElementById('unsubscribeStatus');
+    panelUnsub?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('unsubEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        unsubStatus.textContent = 'Please enter the email address you would like removed.';
+        document.getElementById('unsubEmail')?.focus();
+        return;
+      }
+
+      unsubStatus.textContent = 'Processing your unsubscribe request...';
+      try {
+        const res = await fetch(`${pythonURI}/api/newsletter/unsubscribe`, {
+          ...fetchOptions,
+          method: 'POST',
+          body: JSON.stringify({ email })
+        });
+        if (res.ok) {
+          panelUnsub.reset();
+          unsubStatus.textContent = 'You have been unsubscribed from NCSNCF email updates.';
+          return;
+        }
+      } catch (_) {}
+
+      const subject = encodeURIComponent('Unsubscribe from NCSNCF Email Updates');
+      const body = encodeURIComponent(`Please remove this email address from the NCSNCF email list:\n\n${email}`);
+      unsubStatus.textContent = 'Opening your email app to send your unsubscribe request to info@specialneedsfoundation.com.';
+      window.location.href = `mailto:info@specialneedsfoundation.com?subject=${subject}&body=${body}`;
+    });
+  });
+</script>

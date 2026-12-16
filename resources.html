@@ -6,11 +6,12 @@ comments: false
 show_reading_time: false
 ---
 
+<script>document.documentElement.classList.add('ncs-cms-pending');</script>
 <div class="ncs-resources">
   <!-- Header -->
   <header class="ncs-resources_header">
-    <h1 class="ncs-resources_title">Community Resources</h1>
-    <p class="ncs-resources_subtitle">
+    <h1 class="ncs-resources_title" data-cms-key="resources_title">Community Resources</h1>
+    <p class="ncs-resources_subtitle" data-cms-key="resources_subtitle">
       Advocacy, support networks, independent housing, safety, and community services links for
       individuals with developmental disabilities and their families in North County San Diego and
       surrounding regions!
@@ -79,25 +80,24 @@ show_reading_time: false
   </section>
 </div>
 
-<footer class="ncsncf-footer">
-  <div class="ncsncf-footer-inner">
-    <div class="ncsncf-footer-org">
-      <h3>North County Special Needs Community Foundation</h3>
-      <p>501(c)(3) Nonprofit &bull; EIN #45-3974276</p>
-    </div>
-    <div class="ncsncf-footer-contact">
-      <p><strong>President:</strong> Tony Rubino</p>
-      <p><a href="mailto:info@specialneedsfoundation.com">info@specialneedsfoundation.com</a></p>
-      <p><a href="tel:6196651335">619-665-1335</a></p>
-    </div>
-  </div>
-</footer>
+<!-- Floating Inline Admin Toolbar (Hidden until Admin Role is verified) -->
+<div id="inline-admin-bar" class="ocs_card">
+  <span id="inline-edit-status" class="ocs_description"></span>
+  <button type="button" id="inline-edit-toggle" class="ocs_btn ocs_btn--compact">Edit Headings</button>
+  <button type="button" id="inline-save-btn" class="ocs_btn ocs_btn--compact" data-hook="save">Save Changes</button>
+  <button type="button" id="inline-cancel-btn" class="ocs_btn ocs_btn--outline ocs_btn--compact" data-hook="discard">Discard</button>
+</div>
+
+{% include ncsncf/site-footer.html %}
+{% include ncsncf/cms-hydrate.html page_key="resources" %}
 
 <script type="module">
   import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+  import { initInlineCMS } from '{{ site.baseurl }}/assets/js/api/inline_cms.js';
 
   let allResources = [];
   let isAdminUser = false;
+  let resourceHeadingOverrides = {};
   let lastColumnCount = getColumnCount();
 
   // Fallback initial data in case backend server is unreachable
@@ -358,13 +358,21 @@ show_reading_time: false
       ? [...filteredCategories].sort((a, b) => estimateCategoryWeight(b) - estimateCategoryWeight(a))
       : filteredCategories;
 
+    try {
+      const cachedRaw = window.localStorage.getItem('ncsncf_cms_cache_resources');
+      if (cachedRaw) resourceHeadingOverrides = JSON.parse(cachedRaw) || {};
+    } catch (_) {}
+
     orderedCategories.forEach(cat => {
       const section = document.createElement('section');
       section.className = 'ncs-resources_section';
+      const headingSlug = String(cat.category || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const cmsHeadingKey = `res_cat_${headingSlug}`;
+      const displayHeading = resourceHeadingOverrides[cmsHeadingKey] || cat.category;
 
       let catHTML = `
         <div class="ncs-resources_cat-title">
-          <span>${escapeHTML(cat.category)}</span>
+          <span data-cms-key="${escapeHTML(cmsHeadingKey)}">${escapeHTML(displayHeading)}</span>
           ${isAdminUser ? `<button type="button" class="ncs-resources_delete-btn" title="Delete entire category" data-del-cat="${escapeHTML(cat.category)}">&times;</button>` : ''}
         </div>
       `;
@@ -521,8 +529,14 @@ show_reading_time: false
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const cachedRaw = window.localStorage.getItem('ncsncf_cms_cache_resources');
+      if (cachedRaw) resourceHeadingOverrides = JSON.parse(cachedRaw) || {};
+    } catch (_) {}
+
     await checkAdminStatus();
     await loadResources();
+    initInlineCMS('resources');
 
     // Live Search Listener
     const searchInput = document.getElementById('resource-search');

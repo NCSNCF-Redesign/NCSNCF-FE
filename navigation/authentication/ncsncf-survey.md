@@ -1,8 +1,10 @@
 ---
-title: NCSNCF Survey
-layout: aesthetihawk
+title: Community Survey
+layout: post
 permalink: /survey
-active_tab: ncsncf-survey
+comments: false
+show_reading_time: false
 ---
 
 {% include ncsncf-survey.html %}
+{% include ncsncf/site-footer.html %}

@@ -1,17 +1,18 @@
+<script>document.documentElement.classList.add('ncs-cms-pending');</script>
 <!-- Community Survey Component (OCS Grammar) -->
 <section class="ocs__container ocs__container--fill ncs-survey" aria-labelledby="ncsncfSurveyTitle">
   <div class="ocs__card ncs-survey__card">
 
     <!-- Header Section -->
     <header class="ncs-survey__header">
-      <h2 id="ncsncfSurveyTitle" class="ocs__section-title ncs-survey__title">Community Interest &amp; Event Planning Survey</h2>
+      <h2 id="ncsncfSurveyTitle" data-cms-key="survey_title" class="ocs__section-title ncs-survey__title">Community Interest &amp; Event Planning Survey</h2>
     </header>
 
     <form id="ncsncfSurveyForm" class="ocs__stack ocs__stack--wide ncs-survey__form">
 
       <!-- 1. Community Connection -->
       <div class="ocs__field ncs-survey__question">
-        <label for="ncsncfConnection" class="ocs__label ncs-survey__label">
+        <label for="ncsncfConnection" data-cms-key="survey_q1" class="ocs__label ncs-survey__label">
           1. How are you connected to the special needs community?
         </label>
         <div class="ncs-survey__select-wrap">
@@ -27,45 +28,45 @@
 
       <!-- 2. Program & Activity Interests -->
       <fieldset class="ocs__field ncs-survey__question">
-        <legend class="ocs__label ncs-survey__label">
+        <legend data-cms-key="survey_q2" class="ocs__label ncs-survey__label">
           2. Which programs and activities are you most interested in?
         </legend>
-        <small>Select all that apply.</small>
+        <small data-cms-key="survey_q2_hint">Select all that apply.</small>
         <div class="ocs__grid ocs__grid--standard cols-2 ncs-survey__options">
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="interestedInfo" value="Poway Padres Softball & athletics" class="ncs-survey__checkbox">
-              <span>Poway Padres Softball &amp; athletics</span>
+              <span data-cms-key="survey_q2_opt1">Poway Padres Softball &amp; athletics</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="interestedInfo" value="Social gatherings, bowling & parties" class="ncs-survey__checkbox">
-              <span>Social gatherings, bowling &amp; parties</span>
+              <span data-cms-key="survey_q2_opt2">Social gatherings, bowling &amp; parties</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="interestedInfo" value="Independent living and housing resources" class="ncs-survey__checkbox">
-              <span>Independent living &amp; housing</span>
+              <span data-cms-key="survey_q2_opt3">Independent living &amp; housing</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="interestedInfo" value="Post-secondary life skills & education" class="ncs-survey__checkbox">
-              <span>Life skills &amp; vocational training</span>
+              <span data-cms-key="survey_q2_opt4">Life skills &amp; vocational training</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="interestedInfo" value="Caregiver retreats & family support" class="ncs-survey__checkbox">
-              <span>Caregiver retreats &amp; family support</span>
+              <span data-cms-key="survey_q2_opt5">Caregiver retreats &amp; family support</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="interestedInfo" value="Volunteer & fundraising events" class="ncs-survey__checkbox">
-              <span>Volunteer &amp; fundraising events</span>
+              <span data-cms-key="survey_q2_opt6">Volunteer &amp; fundraising events</span>
             </label>
           </div>
         </div>
@@ -73,33 +74,33 @@
 
       <!-- 3. Best Days & Times -->
       <fieldset class="ocs__field ncs-survey__question">
-        <legend class="ocs__label ncs-survey__label">
+        <legend data-cms-key="survey_q3" class="ocs__label ncs-survey__label">
           3. Which days and times are you most likely to attend events?
         </legend>
-        <small>Select all that apply.</small>
+        <small data-cms-key="survey_q3_hint">Select all that apply.</small>
         <div class="ocs__grid ocs__grid--standard cols-2 ncs-survey__options">
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="preferredSchedule" value="Weekday mornings" class="ncs-survey__checkbox">
-              <span>Weekday mornings</span>
+              <span data-cms-key="survey_q3_opt1">Weekday mornings</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="preferredSchedule" value="Weekday evenings" class="ncs-survey__checkbox">
-              <span>Weekday evenings</span>
+              <span data-cms-key="survey_q3_opt2">Weekday evenings</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="preferredSchedule" value="Saturday daytime" class="ncs-survey__checkbox">
-              <span>Saturday daytime</span>
+              <span data-cms-key="survey_q3_opt3">Saturday daytime</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="preferredSchedule" value="Sunday daytime" class="ncs-survey__checkbox">
-              <span>Sunday daytime</span>
+              <span data-cms-key="survey_q3_opt4">Sunday daytime</span>
             </label>
           </div>
         </div>
@@ -107,45 +108,45 @@
 
       <!-- 4. Barriers to Participation -->
       <fieldset class="ocs__field ncs-survey__question">
-        <legend class="ocs__label ncs-survey__label">
+        <legend data-cms-key="survey_q4" class="ocs__label ncs-survey__label">
           4. What makes it harder to attend or participate in events?
         </legend>
-        <small>Select all that apply.</small>
+        <small data-cms-key="survey_q4_hint">Select all that apply.</small>
         <div class="ocs__grid ocs__grid--standard cols-2 ncs-survey__options">
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="difficulties" value="I don't know what opportunities are available" class="ncs-survey__checkbox">
-              <span>Not knowing what events are happening</span>
+              <span data-cms-key="survey_q4_opt1">Not knowing what events are happening</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="difficulties" value="Scheduling conflicts" class="ncs-survey__checkbox">
-              <span>Scheduling conflicts</span>
+              <span data-cms-key="survey_q4_opt2">Scheduling conflicts</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="difficulties" value="Transportation or location" class="ncs-survey__checkbox">
-              <span>Transportation or location</span>
+              <span data-cms-key="survey_q4_opt3">Transportation or location</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="difficulties" value="Cost" class="ncs-survey__checkbox">
-              <span>Program cost</span>
+              <span data-cms-key="survey_q4_opt4">Program cost</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="difficulties" value="Accessibility or accommodation information is unclear" class="ncs-survey__checkbox">
-              <span>Unclear accessibility details</span>
+              <span data-cms-key="survey_q4_opt5">Unclear accessibility details</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="difficulties" value="I have not experienced any difficulties" class="ncs-survey__checkbox">
-              <span>No barriers</span>
+              <span data-cms-key="survey_q4_opt6">No barriers</span>
             </label>
           </div>
         </div>
@@ -153,33 +154,33 @@
 
       <!-- 5. Getting Involved -->
       <fieldset class="ocs__field ncs-survey__question">
-        <legend class="ocs__label ncs-survey__label">
+        <legend data-cms-key="survey_q5" class="ocs__label ncs-survey__label">
           5. How would you like to stay connected or get involved?
         </legend>
-        <small>Select all that apply.</small>
+        <small data-cms-key="survey_q5_hint">Select all that apply.</small>
         <div class="ocs__grid ocs__grid--standard cols-2 ncs-survey__options">
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="involvementDrivers" value="More community events" class="ncs-survey__checkbox">
-              <span>Attending community events</span>
+              <span data-cms-key="survey_q5_opt1">Attending community events</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="involvementDrivers" value="More information about volunteer opportunities" class="ncs-survey__checkbox">
-              <span>Volunteering at programs</span>
+              <span data-cms-key="survey_q5_opt2">Volunteering at programs</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="involvementDrivers" value="Opportunities to support individuals and families" class="ncs-survey__checkbox">
-              <span>Connecting with other families</span>
+              <span data-cms-key="survey_q5_opt3">Connecting with other families</span>
             </label>
           </div>
           <div class="ocs__grid-cell ncs-survey__option-cell">
             <label class="ncs-survey__option">
               <input type="checkbox" name="involvementDrivers" value="Updates about the foundation's impact" class="ncs-survey__checkbox">
-              <span>Receiving event &amp; housing updates</span>
+              <span data-cms-key="survey_q5_opt4">Receiving event &amp; housing updates</span>
             </label>
           </div>
         </div>
@@ -187,7 +188,7 @@
 
       <!-- 6. Open Event / Activity Ideas -->
       <div class="ocs__field ncs-survey__question">
-        <label for="ncsncfImprovements" class="ocs__label ncs-survey__label">
+        <label for="ncsncfImprovements" data-cms-key="survey_q6" class="ocs__label ncs-survey__label">
           6. What new event, activity, or resource would you love to see us offer next? (Optional)
         </label>
         <textarea
@@ -225,10 +226,22 @@
   </div>
 </section>
 
+<!-- Floating Inline Admin Toolbar (Hidden until Admin Role is verified) -->
+<div id="inline-admin-bar" class="ocs_card">
+  <span id="inline-edit-status" class="ocs_description"></span>
+  <button type="button" id="inline-edit-toggle" class="ocs_btn ocs_btn--compact">Edit Survey Questions</button>
+  <button type="button" id="inline-save-btn" class="ocs_btn ocs_btn--compact" data-hook="save">Save Changes</button>
+  <button type="button" id="inline-cancel-btn" class="ocs_btn ocs_btn--outline ocs_btn--compact" data-hook="discard">Discard</button>
+</div>
+
+{% include ncsncf/cms-hydrate.html page_key="survey" %}
+
 <script type="module">
   import { reviewNcsncfSurvey, saveNcsncfPreferences } from '{{ site.baseurl }}/assets/js/api/survey.js';
+  import { initInlineCMS } from '{{ site.baseurl }}/assets/js/api/inline_cms.js';
 
   document.addEventListener('DOMContentLoaded', () => {
+    initInlineCMS('survey');
     const reviewBtn = document.getElementById('saveNcsncfPreferencesBtn');
     const confirmBtn = document.getElementById('confirmSurveySubmitBtn');
     const editBtn = document.getElementById('editSurveyAnswersBtn');

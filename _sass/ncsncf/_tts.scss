@@ -1,0 +1,73 @@
+// Disability-friendly "Listen to this page" TTS Bar (OCS grammar & theme tokens)
+
+.ncs-tts-bar {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 1.25rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+  }
+
+  &__btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    min-height: 44px !important;
+    padding: 0.45rem 0.95rem !important;
+    border-radius: 999px !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    background-color: var(--panel, #5b4241) !important;
+    color: var(--pref-text-color, #ffffff) !important;
+    border: 1px solid var(--box-border, rgba(255, 255, 255, 0.28)) !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      border-color: var(--pref-accent-color, #fbf7f7) !important;
+    }
+
+    &[aria-pressed="true"] {
+      background-color: var(--pref-accent-color, #fbf7f7) !important;
+      color: var(--pref-btn-ink, #3e2b2a) !important;
+      border-color: var(--pref-accent-color, #fbf7f7) !important;
+    }
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  &__icon {
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  &__status {
+    font-size: 0.88rem;
+    color: var(--text-muted, #fbf7f7);
+    margin-left: 0.25rem;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  @media (max-width: 650px) {
+    padding: 0 0.25rem;
+
+    &__inner {
+      justify-content: flex-start;
+    }
+  }
+}

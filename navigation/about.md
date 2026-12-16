@@ -189,19 +189,7 @@ show_reading_time: false
   </button>
 </div>
 
-<footer class="ncsncf-footer">
-  <div class="ncsncf-footer-inner">
-    <div class="ncsncf-footer-org">
-      <h3>North County Special Needs Community Foundation</h3>
-      <p>501(c)(3) Nonprofit &bull; <abbr title="Employer Identification Number">EIN</abbr> # 45-3974276</p>
-    </div>
-    <div class="ncsncf-footer-contact">
-      <p><strong>President:</strong> Tony Rubino</p>
-      <p><a href="mailto:info@specialneedsfoundation.com">info@specialneedsfoundation.com</a></p>
-      <p><a href="tel:6196651335">619-665-1335</a></p>
-    </div>
-  </div>
-</footer>
+{% include ncsncf/site-footer.html %}
 
 {% include ncsncf/cms-hydrate.html page_key="about" %}
 <!-- Load Dedicated About Page Module Script -->

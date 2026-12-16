@@ -10,8 +10,8 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     <!-- User preferences CSS (must come after Tailwind to override) and JS -->
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <script src="{{ site.baseurl }}/assets/js/user-preferences.js"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script src="{{ site.baseurl }}/assets/js/user-preferences.js?v={{ site.time | date: '%s' }}"></script>
     <!--Keyboard Shortcuts (Alt+Shift+key navigation)-->
     <script>window.baseurl = "{{ site.baseurl }}";</script>
     <script src="{{ site.baseurl }}/assets/js/keyboard-shortcuts.js" defer></script>
@@ -37,6 +37,7 @@
 
         <!-- Main Content Area -->
         <main id="main-content" tabindex="-1" class="ml-64 p-8 lesson-main">
+            {%- include ncsncf/tts-bar.html -%}
             <div class="flex justify-between items-center mb-8">
                 <h1 class="text-2xl font-bold">{{page.title}}</h1>
             </div>

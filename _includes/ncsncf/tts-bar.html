@@ -1,0 +1,38 @@
+{%- assign skip_tts = false -%}
+{%- if page.url contains '/login' or page.url contains '/signup' or page.url contains '/logout' or page.permalink == '/login' or page.permalink == '/signup' or page.permalink == '/logout' -%}
+  {%- assign skip_tts = true -%}
+{%- endif -%}
+{%- unless skip_tts -%}
+<div class="ncs-tts-bar" role="region" aria-label="Read page aloud controls">
+  <div class="ncs-tts-bar__inner">
+    <button
+      type="button"
+      id="ncsTtsToggleBtn"
+      class="ocs__btn ncs-tts-bar__btn"
+      aria-pressed="false"
+    >
+      <span class="ncs-tts-bar__icon" aria-hidden="true">&#128266;</span>
+      <span id="ncsTtsToggleLabel">Listen to this page</span>
+    </button>
+    <button
+      type="button"
+      id="ncsTtsStopBtn"
+      class="ocs__btn ncs-tts-bar__btn ncs-tts-bar__btn--secondary"
+      hidden
+    >
+      Stop
+    </button>
+    <button
+      type="button"
+      id="ncsTtsSpeedBtn"
+      class="ocs__btn ncs-tts-bar__btn ncs-tts-bar__btn--secondary"
+      aria-pressed="false"
+      title="Switch between normal and slower reading speed"
+    >
+      Speed: Normal
+    </button>
+    <span id="ncsTtsStatus" class="ncs-tts-bar__status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+<script src="{{ site.baseurl }}/assets/js/ncsncf-tts.js?v={{ site.time | date: '%s' }}" defer></script>
+{%- endunless -%}

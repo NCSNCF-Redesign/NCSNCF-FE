@@ -48,6 +48,8 @@
 @import "ncsncf/rsvp_management";
 @import "ncsncf/survey";
 @import "ncsncf/profile";
+@import "ncsncf/tts";
+@import "ncsncf/contact";
 
 .site-header {
   background-color: var(--panel, #5b4241);
@@ -109,6 +111,27 @@
     align-items: center;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .ncs-nav-donate {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    padding: 0.45rem 1.05rem !important;
+    border-radius: 999px !important;
+    background-color: var(--pref-accent-color, #fbf7f7) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    border: 2px solid var(--pref-accent-color, #fbf7f7) !important;
+    font-size: 1.02rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+
+    &:hover {
+      transform: scale(1.03);
+      color: var(--pref-btn-ink, #3e2b2a) !important;
+    }
   }
 
   svg {
@@ -312,6 +335,10 @@ select.ocs__input {
 .ncs-profile__banner,
 .ncs-profile__card,
 .ncs-survey__card,
+.ncs-contact__card,
+.ncs-contact__newsletter,
+.ncs-home-story,
+.ncs-home-track__item,
 .ncs-event-detail__card,
 .ncs-event-detail__details {
   border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
