@@ -1,79 +1,126 @@
 import { baseurl, pythonURI, javaURI, fetchOptions, springEnabled } from './config.js';
 import { savedCourse, selectEntryCourse, courseEntryUrl } from '../course-entry.js';
+import { handleLogout } from './logout.js';
 
-console.log("login.js loaded");
+const AUTH_CACHE_KEY = 'ncsncf_auth_user';
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+    }[ch]));
+}
+
+function renderLoggedOut(loginArea) {
+    const isAuthPage = window.location.pathname.includes('/login') || window.location.pathname.includes('/signup');
+    loginArea.innerHTML = `<a class="page-link" href="${baseurl}/login"${isAuthPage ? ' aria-current="page"' : ''}>Login</a>`;
+    loginArea.style.opacity = '1';
+}
+
+function renderLoggedIn(loginArea, data) {
+    const roles = Array.isArray(data.roles) ? data.roles : [];
+    const rolesHtml = roles.length > 0
+        ? `<div class="roles-list" style="padding: 8px 16px; color: #888; font-size: 0.95em;">
+                Roles: ${roles.map(role => escapeHtml(typeof role === 'string' ? role : role?.name || '')).filter(Boolean).join(', ')}
+           </div>
+           <hr style="margin: 4px 0;">`
+        : '';
+
+    loginArea.innerHTML = `
+        <div class="dropdown">
+            <button type="button" class="dropbtn page-link" style="border:none; background:none; cursor:pointer; color:inherit; font-size:inherit; font-family:inherit;">${escapeHtml(data.name)}</button>
+            <div class="dropdown-content hidden">
+                ${rolesHtml}
+                <a href="${baseurl}/profile">Profile</a>
+                <a href="${baseurl}/logout" data-action="logout">Logout</a>
+            </div>
+        </div>
+    `;
+
+    const dropdownButton = loginArea.querySelector('.dropbtn');
+    const dropdownContent = loginArea.querySelector('.dropdown-content');
+    const logoutLink = loginArea.querySelector('a[data-action="logout"]');
+
+    if (dropdownButton && dropdownContent) {
+        dropdownButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            dropdownContent.classList.toggle('hidden');
+        });
+
+        if (!window._loginDropdownListener) {
+            document.addEventListener('click', (event) => {
+                const slot = document.getElementById('loginArea');
+                const content = slot?.querySelector('.dropdown-content');
+                if (content && slot && !slot.contains(event.target)) {
+                    content.classList.add('hidden');
+                }
+            });
+            window._loginDropdownListener = true;
+        }
+    }
+
+    if (logoutLink) {
+        logoutLink.addEventListener('click', async (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            window.user = null;
+            try {
+                window.localStorage.removeItem(AUTH_CACHE_KEY);
+            } catch (_) {}
+            renderLoggedOut(loginArea);
+            await handleLogout();
+            window.location.href = `${baseurl}/login`;
+        });
+    }
+
+    loginArea.style.opacity = '1';
+}
 
 document.addEventListener('DOMContentLoaded', function () {
-    console.log("Base URL:", baseurl); // Debugging line
+    // Do not race with handleLogout() while the logout page is actively signing out
+    if (/\/logout\/?$/.test(window.location.pathname)) {
+        try { window.localStorage.removeItem(AUTH_CACHE_KEY); } catch (_) {}
+        return;
+    }
+
     waitForElement('#loginArea', 20, 100).then(loginArea => {
         getCredentials(baseurl)
             .then(data => {
-                console.log("Credentials data:", data); // Debugging line
                 window.user = data;
-                if (data) { // Update the login area based on the data
-                    loginArea.innerHTML = `
-                        <div class="dropdown">
-                            <button class="dropbtn page-link" style="border:none; background:none; cursor:pointer; color:inherit; font-size:inherit; font-family:inherit; padding:0;">${data.name}</button>
-                            <div class="dropdown-content hidden">
-                                ${data.roles && Array.isArray(data.roles) && data.roles.length > 0
-                            ? `<div class="roles-list" style="padding: 8px 16px; color: #888; font-size: 0.95em;">
-                                            Roles: ${data.roles.map(role => role.name).join(", ")}
-                                           </div>
-                                           <hr style="margin: 4px 0;">`
-                            : ''
-                        }
-                                <a href="${baseurl}/profile">Profile</a>
-                                <a href="${baseurl}/dm">DMs</a>
-                                <a href="${baseurl}/logout">Logout</a>
-                            </div>
-                        </div>
-                    `;
+                if (data && data.name) {
+                    try {
+                        window.localStorage.setItem(AUTH_CACHE_KEY, JSON.stringify({
+                            name: data.name,
+                            roles: Array.isArray(data.roles) ? data.roles : [],
+                        }));
+                    } catch (_) {}
 
-                    // Add click event listener for dropdown toggle
-                    const dropdownButton = loginArea.querySelector('.dropbtn');
-                    const dropdownContent = loginArea.querySelector('.dropdown-content');
-
-                    if (dropdownButton && dropdownContent) {
-                        dropdownButton.addEventListener('click', (event) => {
-                            event.preventDefault(); // Prevent redirection
-                            dropdownContent.classList.toggle('hidden');
-                        });
-
-                        // Prevent multiple listeners by using a flag
-                        if (!window._loginDropdownListener) {
-                            document.addEventListener('click', (event) => {
-                                if (!dropdownButton.contains(event.target) && !dropdownContent.contains(event.target)) {
-                                    dropdownContent.classList.add('hidden'); // Hide dropdown
-                                }
-                            });
-                            window._loginDropdownListener = true;
-                        }
-                    }
-
+                    renderLoggedIn(loginArea, data);
                     warnIfSpringSignedOut(loginArea);
 
-                    // Update navigation AFTER dropdown is set up
                     waitForElement('.trigger', 20, 100).then(() => {
-                        updateNavigation(true); // User is logged in
+                        updateNavigation(true);
                     });
                 } else {
-                    // User is not authenticated, then "Login" link is shown
-                    loginArea.innerHTML = `<a href="${baseurl}/login">Login</a>`;
+                    try { window.localStorage.removeItem(AUTH_CACHE_KEY); } catch (_) {}
+                    renderLoggedOut(loginArea);
                     waitForElement('.trigger', 20, 100).then(() => {
-                        updateNavigation(false); // User is not logged in
+                        updateNavigation(false);
                     });
                 }
-                // Set loginArea opacity to 1
-                loginArea.style.opacity = "1";
             })
             .catch(err => {
                 console.error("Error fetching credentials: ", err);
-                // Show login link on error
+                try { window.localStorage.removeItem(AUTH_CACHE_KEY); } catch (_) {}
                 if (loginArea) {
-                    loginArea.innerHTML = `<a href="${baseurl}/login">Login</a>`;
+                    renderLoggedOut(loginArea);
                 }
                 waitForElement('.trigger', 20, 100).then(() => {
-                    updateNavigation(false); // Also update nav on error
+                    updateNavigation(false);
                 });
             });
     });
@@ -97,13 +144,13 @@ function waitForElement(selector, maxAttempts = 20, interval = 100) {
     });
 }
 
-// The name in the navbar only reflects the Flask login. DMs, calendar and announcements
+// The name in the navbar only reflects the Flask login. Calendar and announcements
 // need a separate Spring login, which can fail on its own (e.g. a different Spring
 // password), so flag that in the account menu instead of letting those features 401 silently.
 // A Flask-only site (spring: false in _config.yml) has no Spring login to check.
 function warnIfSpringSignedOut(loginArea) {
     if (!springEnabled) return;
-    fetch(`${javaURI}/api/person/get`, fetchOptions)
+    fetch(`${javaURI}/api/person/get`, { ...fetchOptions, cache: 'no-store' })
         .then(response => {
             if (response.ok) return;
             console.warn("Signed in to Flask but not Spring: HTTP " + response.status);
@@ -111,7 +158,7 @@ function warnIfSpringSignedOut(loginArea) {
             const menu = loginArea.querySelector('.dropdown-content');
             if (!button || !menu) return;
             button.textContent = `⚠️ ${button.textContent}`;
-            button.title = 'Not signed in to Spring: DMs, calendar and announcements will not load';
+            button.title = 'Not signed in to Spring: calendar and announcements will not load';
             const relogin = document.createElement('a');
             relogin.href = `${baseurl}/login`;
             relogin.textContent = '⚠️ Spring sign-in failed. Log in again';
@@ -122,7 +169,7 @@ function warnIfSpringSignedOut(loginArea) {
 
 function getCredentials(baseurl) {
     const URL = pythonURI + '/api/id';
-    return fetch(URL, fetchOptions)
+    return fetch(URL, { ...fetchOptions, cache: 'no-store' })
         .then(response => {
             if (!response.ok) {
                 console.warn("HTTP status code: " + response.status);
@@ -132,12 +179,10 @@ function getCredentials(baseurl) {
         })
         .then(data => {
             if (data === null) return null;
-            console.log("User data:", data);
             return data;
         })
         .catch(err => {
             console.error("Fetch error: ", err);
-            // Return null instead of throwing to handle the error gracefully
             return null;
         });
 }

@@ -382,15 +382,15 @@
         }
       }
 
+      &.fc-day-today {
+        background: var(--ncs-surface-mid) !important;
+        background-color: var(--ncs-surface-mid) !important;
+        box-shadow: none !important;
+      }
+
       &.ncs-holiday-day:not(.fc-day-other) {
         background: var(--ncs-surface) !important;
         background-color: var(--ncs-surface) !important;
-      }
-
-      &.fc-day-today {
-        background: var(--ncs-surface-hover) !important;
-        background-color: var(--ncs-surface-hover) !important;
-        box-shadow: inset 0 0 0 2px var(--ncs-focus-light) !important;
       }
     }
 

@@ -17,7 +17,7 @@ games/red-riding
 # Systems
 systems/blogs:dev
 systems/calendar
-systems/messages:dev
+# systems/messages:dev
 systems/profile:dev
 systems/topics:dev
 

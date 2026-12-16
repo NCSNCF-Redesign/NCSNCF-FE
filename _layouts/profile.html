@@ -587,7 +587,10 @@ active_tab: profile
   });
 
   logoutBtn.addEventListener('click', async () => {
-    try { window.localStorage.removeItem('ncsncfRsvpAdmin'); } catch (_) {}
+    try {
+      window.localStorage.removeItem('ncsncf_auth_user');
+      window.localStorage.removeItem('ncsncfRsvpAdmin');
+    } catch (_) {}
     if (typeof window.handleLogout === 'function') {
       await window.handleLogout();
     }

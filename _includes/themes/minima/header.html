@@ -37,21 +37,49 @@
                     {%- endif -%}
                     {%- endfor -%}
                     <a class="page-link" href="{{ "/dashboard" | relative_url }}"{% if page.url contains '/dashboard' or page.url contains '/profile' or page.url contains '/survey' or page.url contains '/rsvp-management' %} aria-current="page"{% endif %}><span aria-hidden="true">⚙&nbsp;</span>Settings</a>
-                    <a id="loginArea" class="page-link" href="{{ site.baseurl }}/login"{% if page.url contains '/login' or page.url contains '/signup' %} aria-current="page"{% endif %}>Login</a>
+                    <span id="loginArea" class="login-area-slot"><a class="page-link" href="{{ site.baseurl }}/login"{% if page.url contains '/login' or page.url contains '/signup' %} aria-current="page"{% endif %}>Login</a></span>
                 </div>
-
-                <a id="dmBell" class="dm-bell" href="{{ site.baseurl }}/dm" title="Direct messages" aria-label="Direct messages" hidden>
-                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-                    </svg>
-                    <span id="dmBellBadge" class="dm-bell-badge" aria-hidden="true" hidden></span>
-                </a>
             </nav>
             {%- endif -%}
         </div>
     </header>
 
-    <script type="module" src="{{ site.baseurl }}/assets/js/api/login.js"></script>
-    <script type="module" src="{{ site.baseurl }}/assets/js/api/dm-notifications.js"></script>
+    <script>
+    (function () {
+      try {
+        if (/\/logout\/?$/.test(window.location.pathname)) {
+          window.localStorage.removeItem('ncsncf_auth_user');
+          return;
+        }
+        var raw = window.localStorage.getItem('ncsncf_auth_user');
+        if (!raw) return;
+        var cached = JSON.parse(raw);
+        if (!cached || !cached.name) return;
+        var slot = document.getElementById('loginArea');
+        if (!slot) return;
+        var base = {{ site.baseurl | jsonify }};
+        var esc = function (s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+          });
+        };
+        var rolesHtml = (Array.isArray(cached.roles) && cached.roles.length > 0)
+          ? '<div class="roles-list" style="padding: 8px 16px; color: #888; font-size: 0.95em;">Roles: ' +
+            cached.roles.map(function (r) { return esc(typeof r === 'string' ? r : (r && r.name) || ''); }).filter(Boolean).join(', ') +
+            '</div><hr style="margin: 4px 0;">'
+          : '';
+        slot.innerHTML =
+          '<div class="dropdown">' +
+            '<button type="button" class="dropbtn page-link" style="border:none; background:none; cursor:pointer; color:inherit; font-size:inherit; font-family:inherit;">' + esc(cached.name) + '</button>' +
+            '<div class="dropdown-content hidden">' +
+              rolesHtml +
+              '<a href="' + base + '/profile">Profile</a>' +
+              '<a href="' + base + '/logout" data-action="logout">Logout</a>' +
+            '</div>' +
+          '</div>';
+      } catch (_) {}
+    })();
+    </script>
+    <script type="module" src="{{ site.baseurl }}/assets/js/api/login.js?v={{ site.time | date: '%s' }}"></script>
 
 <!-- Shared accessibility hub: available on every page using this header. -->

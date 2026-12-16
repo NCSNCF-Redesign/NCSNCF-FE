@@ -37791,14 +37791,14 @@ html.user-theme-active .ncs-about #our-story {
   color: var(--ncs-text-muted) !important;
   opacity: 0.65;
 }
+.ncs-calendar #calendar .fc-daygrid-day.fc-day-today {
+  background: var(--ncs-surface-mid) !important;
+  background-color: var(--ncs-surface-mid) !important;
+  box-shadow: none !important;
+}
 .ncs-calendar #calendar .fc-daygrid-day.ncs-holiday-day:not(.fc-day-other) {
   background: var(--ncs-surface) !important;
   background-color: var(--ncs-surface) !important;
-}
-.ncs-calendar #calendar .fc-daygrid-day.fc-day-today {
-  background: var(--ncs-surface-hover) !important;
-  background-color: var(--ncs-surface-hover) !important;
-  box-shadow: inset 0 0 0 2px var(--ncs-focus-light) !important;
 }
 .ncs-calendar #calendar .fc-daygrid-day-top {
   display: flex !important;
@@ -42214,6 +42214,12 @@ html.user-theme-active .ncs-profile span.ncs-profile__category-pill--other {
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
   background-color: rgba(255, 255, 255, 0.12);
+}
+.site-header .login-area-slot {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .site-header svg {
   fill: currentColor;
