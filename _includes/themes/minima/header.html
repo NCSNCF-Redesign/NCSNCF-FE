@@ -22,6 +22,7 @@
                 <div class="trigger">
                     <span id="ncsNavItems" class="ncs-nav-items">
                         <a class="page-link" href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a>
+                        <a class="page-link" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
                         <a class="page-link" href="{{ '/resources/' | relative_url }}"{% if page.url contains '/resources' %} aria-current="page"{% endif %}>Resources</a>
                         <a class="page-link" href="{{ '/media/' | relative_url }}"{% if page.url contains '/media' %} aria-current="page"{% endif %}>Media</a>
                         <a class="page-link" href="{{ '/calendar/' | relative_url }}"{% if page.url contains '/calendar' or page.url contains '/event' %} aria-current="page"{% endif %}>Calendar</a>
@@ -88,7 +89,7 @@
 
       // Instant hydration of cached custom navigation bar items (prevents flicker)
       try {
-        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v1');
+        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v2');
         if (rawNav) {
           var parsedNav = JSON.parse(rawNav);
           var navContainer = document.getElementById('ncsNavItems');

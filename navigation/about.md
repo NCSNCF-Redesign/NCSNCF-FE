@@ -184,19 +184,19 @@ show_reading_time: false
       <div>Loading Milestones...</div>
     </div>
 
-    <!-- Admin Manage Milestones Toggle Button -->
-    <div>
-      <button type="button" onclick="toggleMilestoneManager()" class="ncs-button">
+    <!-- Admin Manage Milestones Toggle Button (Hidden unless Admin Role is verified) -->
+    <div id="milestone-admin-trigger-wrap" class="ncs-about__milestone-trigger" hidden>
+      <button type="button" id="milestone-manager-toggle-btn" onclick="toggleMilestoneManager()" class="ncs-button">
         ⚙️ Manage Milestones (Admin)
       </button>
     </div>
   </section>
 
-  <!-- Admin Milestone Management Panel Modal -->
-  <div id="milestone-admin-panel" style="display: none;  padding: 2.5rem; border-radius: 12px; margin: 0 10% 4rem 10%;   box-sizing: border-box;">
-    <div>
+  <!-- Admin Milestone Management Panel Modal (Admin Only) -->
+  <div id="milestone-admin-panel" class="ncs-about__milestone-panel" hidden style="display: none;">
+    <div class="ncs-about__milestone-panel-head">
       <h3>Milestone Admin Manager</h3>
-      <button type="button" onclick="toggleMilestoneManager()">Close</button>
+      <button type="button" onclick="toggleMilestoneManager()" class="ncs-button ncs-button-secondary ncs-milestone-close-btn">Close</button>
     </div>
 
     <!-- Add/Edit Form -->
@@ -204,37 +204,37 @@ show_reading_time: false
       <input type="hidden" id="milestone-id">
       <h4 id="form-title">Add New Milestone</h4>
       
-      <div>
+      <div class="ncs-about__milestone-form-row">
         <div>
-          <label>Year / Date tag</label>
+          <label for="milestone-year">Year / Date tag</label>
           <input type="text" id="milestone-year" placeholder="e.g., 2025" required>
         </div>
         <div>
-          <label>Milestone Title</label>
-          <input type="text" id="milestone-title" placeholder="e.g., Monte Vista Housing Project Opens" required>
+          <label for="milestone-title">Milestone Title</label>
+          <input type="text" id="milestone-title" placeholder="e.g., Monte Vista Housing Project Approved" required>
         </div>
       </div>
 
       <div>
-        <label>Description</label>
+        <label for="milestone-desc">Description</label>
         <textarea id="milestone-desc" rows="3" placeholder="Describe the milestone event..." required></textarea>
       </div>
 
       <div>
-        <label>Image URL (Optional)</label>
-        <input type="url" id="milestone-image" placeholder="https://placehold.co/600x400/5b4241/ffffff?text=Milestone">
+        <label for="milestone-image">Image URL or Path (Optional)</label>
+        <input type="text" id="milestone-image" placeholder="/images/gallery/... or https://...">
       </div>
 
-      <div>
-        <button type="submit">Save Milestone</button>
-        <button type="button" onclick="resetMilestoneForm()">Cancel</button>
+      <div class="ncs-about__milestone-form-actions">
+        <button type="submit" class="ncs-button">Save Milestone</button>
+        <button type="button" onclick="resetMilestoneForm()" class="ncs-button ncs-button-secondary ncs-milestone-cancel-btn">Cancel</button>
         <span id="milestone-status"></span>
       </div>
     </form>
 
     <!-- Existing Milestones List for Editing/Deleting -->
     <h4>Existing Milestones</h4>
-    <div id="admin-milestones-list">
+    <div id="admin-milestones-list" class="ncs-about__admin-milestones-list">
       <!-- Populated via JS -->
     </div>
   </div>
@@ -261,4 +261,4 @@ show_reading_time: false
 
 {% include ncsncf/cms-hydrate.html page_key="about" %}
 <!-- Load Dedicated About Page Module Script -->
-<script type="module" src="{{ site.baseurl }}/assets/js/api/about.js"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/api/about.js?v={{ site.time | date: '%s' }}"></script>

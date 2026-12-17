@@ -765,20 +765,29 @@ export function initMediaHub(baseurl = '') {
             allowfullscreen
           ></iframe>
         </div>
+        ${item.summary ? `<p class="ncs-media__modal-caption">${escapeHtml(item.summary)}</p>` : ''}
       `;
     } else {
+      const hasExternalTarget = linkUrl && linkUrl !== '#' && isExternalUrl(linkUrl);
       bodyEl.innerHTML = `
-        <img class="ncs-media__photo-preview" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}">
-        <p class="ncs-media__modal-caption">
-          <strong>${escapeHtml(formatDate(item.date))}</strong>
-          ${item.source ? ` &bull; ${escapeHtml(item.source)}` : ''}<br>
-          ${escapeHtml(item.summary || '')}
-        </p>
-        ${
-          linkUrl !== '#'
-            ? `<a href="${escapeHtml(linkUrl)}" class="ocs__btn ncs-btn" ${isExternalUrl(linkUrl) ? 'target="_blank" rel="noopener noreferrer"' : ''}>Open Full Page</a>`
-            : ''
-        }
+        <div class="ncs-media__modal-stage">
+          <img class="ncs-media__photo-preview" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}">
+        </div>
+        <div class="ncs-media__modal-info">
+          <div class="ncs-media__modal-meta">
+            <span>${escapeHtml(formatDate(item.date))}</span>
+            ${item.source ? `<span>&bull; ${escapeHtml(item.source)}</span>` : ''}
+            ${item.author ? `<span>&bull; ${escapeHtml(item.author)}</span>` : ''}
+          </div>
+          ${item.summary ? `<p class="ncs-media__modal-caption">${escapeHtml(item.summary)}</p>` : ''}
+          ${
+            hasExternalTarget
+              ? `<div class="ncs-media__modal-footer">
+                   <a href="${escapeHtml(linkUrl)}" class="ocs__btn ncs-btn" target="_blank" rel="noopener noreferrer">Open Full Page &#8599;<span class="sr-only"> (opens in new tab)</span></a>
+                 </div>`
+              : ''
+          }
+        </div>
       `;
     }
 
@@ -844,9 +853,153 @@ export function initMediaHub(baseurl = '') {
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
   }
 
+  const BUILTIN_GALLERY_IMAGES = [
+    { label: 'Poway Padres Gold Medal', url: `${baseurl}/images/gallery/poway-padres-gold-medal.jpg` },
+    { label: 'Poway Firefighters Visit', url: `${baseurl}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg` },
+    { label: 'Bowling Party', url: `${baseurl}/images/gallery/bowling-party-1.jpg` },
+    { label: 'Community Social', url: `${baseurl}/images/gallery/5df5d6_6605eac1fa1845d7b33e3f15d00cdec3~mv2.jpg` },
+    { label: 'Community Fundraising', url: `${baseurl}/images/gallery/community-fundrasing-event.jpg` },
+    { label: 'Group Photo', url: `${baseurl}/images/gallery/group-photo.jpg` },
+    { label: 'Pizza Party', url: `${baseurl}/images/gallery/pizza-party.jpg` },
+    { label: 'NCSNCF Courtyard', url: `${baseurl}/images/NCSNCF.jpg` },
+    { label: 'Poway Padres Team', url: `${baseurl}/images/NCSNCF%20header.jpg` },
+    { label: 'Tony Rubino & Friend', url: `${baseurl}/images/tony-rubio-friend.png` }
+  ];
+
+  function selectThumbnailUrl(url) {
+    const thumbInput = document.getElementById('media-input-thumbnail');
+    const urlInput = document.getElementById('media-input-url');
+    const categorySelect = document.getElementById('media-input-category');
+    if (thumbInput) {
+      thumbInput.value = url;
+    }
+    if (categorySelect && categorySelect.value === 'Photo Gallery' && urlInput && !urlInput.value.trim()) {
+      urlInput.value = url;
+    }
+    updateThumbnailPreview(url);
+    document.querySelectorAll('.ncs-media__picker-item').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.dataset.imgUrl === url);
+    });
+  }
+
+  async function loadMediaImagePicker() {
+    const grid = document.getElementById('media-image-picker-grid');
+    if (!grid) return;
+    grid.innerHTML = '<p class="ncs-media__picker-empty">Loading images...</p>';
+
+    const collected = [];
+    const seen = new Set();
+    const pushItem = (label, rawUrl) => {
+      const clean = sanitizeUrl(rawUrl, '');
+      if (!clean || seen.has(clean)) return;
+      seen.add(clean);
+      collected.push({ label: label || 'Image', url: clean });
+    };
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media`, fetchOptions);
+      if (res.ok) {
+        const uploaded = await res.json();
+        const list = Array.isArray(uploaded) ? uploaded : (uploaded.media || []);
+        list.forEach((m) => {
+          const raw = m.url || m.image_url || m.file_path || '';
+          if (!raw) return;
+          const resolved = raw.startsWith('http') ? raw : `${pythonURI}${raw.startsWith('/') ? '' : '/'}${raw}`;
+          pushItem(m.caption || m.title || m.filename || 'Uploaded image', resolved);
+        });
+      }
+    } catch (_) {}
+
+    BUILTIN_GALLERY_IMAGES.forEach((item) => pushItem(item.label, item.url));
+
+    if (collected.length === 0) {
+      grid.innerHTML = '<p class="ncs-media__picker-empty">No images available yet. Upload an image above.</p>';
+      return;
+    }
+
+    const currentVal = (document.getElementById('media-input-thumbnail')?.value || '').trim();
+    grid.innerHTML = '';
+    collected.forEach((entry) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `ncs-media__picker-item${currentVal === entry.url ? ' is-selected' : ''}`;
+      btn.dataset.imgUrl = entry.url;
+      btn.setAttribute('role', 'listitem');
+      btn.innerHTML = `
+        <img src="${escapeHtml(entry.url)}" alt="${escapeHtml(entry.label)}" loading="lazy">
+        <span>${escapeHtml(entry.label)}</span>
+      `;
+      btn.addEventListener('click', () => {
+        selectThumbnailUrl(entry.url);
+        showToast(`Selected "${entry.label}"`, 'success');
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  async function handleImageFileUpload(file) {
+    if (!file) return;
+    const uploadBtn = document.getElementById('media-upload-file-btn');
+    if (uploadBtn) {
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = 'Uploading...';
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+    const titleVal = (document.getElementById('media-input-title')?.value || '').trim();
+    if (titleVal) {
+      formData.append('caption', titleVal);
+      formData.append('alt_text', titleVal);
+    }
+
+    const token =
+      localStorage.getItem('jwt') ||
+      sessionStorage.getItem('jwt') ||
+      localStorage.getItem('jwt_python_flask') ||
+      localStorage.getItem('token');
+
+    try {
+      const res = await fetch(`${pythonURI}/api/media`, {
+        method: 'POST',
+        mode: fetchOptions?.mode || 'cors',
+        credentials: 'include',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body: formData
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || data.message || `Upload failed (${res.status})`);
+      }
+
+      const rawUrl = data.url || data.image_url || '';
+      const resolved = rawUrl.startsWith('http') ? rawUrl : `${pythonURI}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`;
+      selectThumbnailUrl(resolved);
+      showToast('Image uploaded and selected!', 'success');
+
+      const picker = document.getElementById('media-image-picker');
+      if (picker && !picker.hidden) {
+        loadMediaImagePicker();
+      }
+    } catch (err) {
+      showToast(`Image upload failed: ${err.message}`, 'error');
+    } finally {
+      if (uploadBtn) {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'Upload Image';
+      }
+      const fileInput = document.getElementById('media-upload-file-input');
+      if (fileInput) fileInput.value = '';
+    }
+  }
+
   function closeEditPanel() {
     setAdminPanelVisibility(false);
     document.getElementById('media-item-form')?.reset();
+    const picker = document.getElementById('media-image-picker');
+    const pickerBtn = document.getElementById('media-toggle-picker-btn');
+    if (picker) picker.hidden = true;
+    if (pickerBtn) pickerBtn.setAttribute('aria-expanded', 'false');
     updateThumbnailPreview('');
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
@@ -1095,6 +1248,23 @@ export function initMediaHub(baseurl = '') {
     document.getElementById('media-input-thumbnail')?.addEventListener('input', (e) => {
       updateThumbnailPreview(e.target.value);
     });
+    document.getElementById('media-upload-file-btn')?.addEventListener('click', () => {
+      document.getElementById('media-upload-file-input')?.click();
+    });
+    document.getElementById('media-upload-file-input')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleImageFileUpload(file);
+    });
+    document.getElementById('media-toggle-picker-btn')?.addEventListener('click', () => {
+      const picker = document.getElementById('media-image-picker');
+      const btn = document.getElementById('media-toggle-picker-btn');
+      if (!picker || !btn) return;
+      const willOpen = picker.hidden;
+      picker.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) loadMediaImagePicker();
+    });
+    document.getElementById('media-refresh-picker-btn')?.addEventListener('click', loadMediaImagePicker);
     document.getElementById('media-item-form')?.addEventListener('submit', handleSaveItem);
 
     const lightbox = document.getElementById('media-lightbox');

@@ -154,9 +154,25 @@ show_reading_time: false
         <input type="url" id="media-input-url" placeholder="https://...">
       </div>
 
-      <div class="ncs-media-group">
-        <label for="media-input-thumbnail">Image / Thumbnail URL</label>
-        <input type="url" id="media-input-thumbnail" placeholder="https://... (or leave blank for placeholder)">
+      <div class="ncs-media-group ncs-media-group--full">
+        <label for="media-input-thumbnail">Image / Thumbnail (Upload, Pick from Library, or Paste URL)</label>
+        <div class="ncs-media__img-controls">
+          <input type="text" id="media-input-thumbnail" placeholder="https://... or /images/gallery/... (or choose/upload below)">
+          <input type="file" id="media-upload-file-input" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.avif" hidden>
+          <button type="button" id="media-upload-file-btn" class="ocs__btn ncs-btn-secondary">
+            Upload Image
+          </button>
+          <button type="button" id="media-toggle-picker-btn" class="ocs__btn ncs-btn-secondary" aria-expanded="false" aria-controls="media-image-picker">
+            Choose from Library
+          </button>
+        </div>
+        <div id="media-image-picker" class="ncs-media__picker" hidden>
+          <div class="ncs-media__picker-head">
+            <span>Select a community photo or uploaded image</span>
+            <button type="button" id="media-refresh-picker-btn" class="ocs__btn ncs-btn-secondary">Refresh</button>
+          </div>
+          <div id="media-image-picker-grid" class="ncs-media__picker-grid" role="list"></div>
+        </div>
         <div id="media-thumb-preview" class="ncs-media__thumb-preview" aria-live="polite">
           <img id="media-thumb-preview-img" src="" alt="Thumbnail preview">
           <p id="media-thumb-preview-status" class="ncs-media__thumb-status"></p>
@@ -275,7 +291,7 @@ show_reading_time: false
 {% include ncsncf/site-footer.html %}
 
 <script type="module">
-  import { initMediaHub } from '{{ site.baseurl }}/assets/js/media-articles.js';
+  import { initMediaHub } from '{{ site.baseurl }}/assets/js/media-articles.js?v={{ site.time | date: "%s" }}';
 
   document.addEventListener('DOMContentLoaded', () => {
     initMediaHub('{{ site.baseurl }}');

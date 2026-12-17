@@ -1,9 +1,10 @@
 import { pythonURI, fetchOptions, baseurl } from './config.js';
 
-const NAV_CACHE_KEY = 'ncsncf_nav_items_v1';
+const NAV_CACHE_KEY = 'ncsncf_nav_items_v2';
 
 const DEFAULT_NAV_ITEMS = [
   { id: 'home', title: 'Home', href: '/', isCta: false },
+  { id: 'about', title: 'About', href: '/about/', isCta: false },
   { id: 'resources', title: 'Resources', href: '/resources/', isCta: false },
   { id: 'media', title: 'Media', href: '/media/', isCta: false },
   { id: 'calendar', title: 'Calendar', href: '/calendar/', isCta: false },

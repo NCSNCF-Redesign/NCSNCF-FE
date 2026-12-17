@@ -322,13 +322,98 @@
     }
   }
 
+  &__milestone-trigger {
+    margin-top: 2.5rem;
+    text-align: center;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
   #milestone-admin-panel {
     background: var(--ncs-primary);
-    padding: 2.5rem;
+    padding: 2.25rem;
     border-radius: 12px;
-    margin: 0 10% 4rem;
-    border: 2px dashed var(--ncs-accent);
+    margin: 2rem 10% 4rem;
+    border: 1px solid var(--box-border, rgba(255, 255, 255, 0.28));
     color: var(--ncs-ink);
+    box-sizing: border-box;
+
+    &[hidden] {
+      display: none !important;
+    }
+
+    .ncs-about__milestone-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+
+      h3 {
+        margin: 0;
+        color: var(--ncs-accent) !important;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+    }
+
+    h4 {
+      margin: 0 0 0.75rem;
+      color: var(--ncs-ink) !important;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ncs-muted);
+    }
+
+    .ncs-about__milestone-form-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 0.4fr) 1fr;
+      gap: 1rem;
+
+      @media (max-width: 650px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ncs-about__milestone-form-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .ncs-about__admin-milestones-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ncs-about__admin-milestone-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--ncs-bg);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--ncs-border);
+    }
+
+    .ncs-about__admin-milestone-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
 
     form {
       background: var(--ncs-bg);
@@ -344,21 +429,42 @@
     input,
     textarea {
       width: 100%;
-      padding: 0.6rem;
+      padding: 0.65rem 0.85rem;
       border-radius: 6px;
       border: 1px solid var(--field-border, var(--ncs-border));
       background: var(--ncs-primary);
       color: var(--ncs-ink);
+      filter: none !important;
+      box-shadow: none !important;
     }
 
     button[type="submit"] {
-      background: var(--ncs-accent);
-      color: var(--pref-btn-ink, #3e2b2a);
-      border: none;
-      padding: 0.6rem 1.5rem;
+      background: var(--ncs-accent) !important;
+      color: var(--pref-btn-ink, #3e2b2a) !important;
+      border: 2px solid var(--ncs-accent) !important;
+      padding: 0.65rem 1.5rem;
       border-radius: 6px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .ncs-milestone-close-btn,
+    .ncs-milestone-cancel-btn {
+      background: var(--ncs-bg) !important;
+      color: var(--ncs-ink) !important;
+      border: 2px solid rgba(255, 255, 255, 0.55) !important;
+      padding: 0.65rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: rgba(255, 255, 255, 0.14) !important;
+        border-color: var(--ncs-accent) !important;
+        color: #ffffff !important;
+      }
     }
   }
 }
