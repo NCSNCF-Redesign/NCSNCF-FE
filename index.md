@@ -244,4 +244,4 @@ show_reading_time: false
 
 {% include ncsncf/cms-hydrate.html page_key="home" %}
 <!-- Load Dedicated Home Page Module Script -->
-<script type="module" src="{{ site.baseurl }}/assets/js/api/home.js"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/api/home.js?v={{ site.time | date: '%s' }}"></script>

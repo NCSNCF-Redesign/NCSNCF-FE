@@ -64,13 +64,27 @@
   padding: 0.45rem 1.5rem !important;
 
   .wrapper {
-    max-width: 1200px !important;
+    max-width: 1400px !important;
     width: 100% !important;
     margin: 0 auto !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: center !important;
-    gap: 1.75rem !important;
+    justify-content: space-between !important;
+    gap: 2rem !important;
+  }
+
+  .site-nav {
+    flex: 1 1 auto !important;
+
+    @media (min-width: 601px) {
+      .trigger {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 1.15rem !important;
+        width: 100%;
+      }
+    }
   }
 
   #site-logo {
@@ -91,7 +105,7 @@
     display: inline-flex;
     align-items: center;
     margin-left: 0 !important;
-    padding: 0.4rem 0.65rem !important;
+    padding: 0.4rem 0.85rem !important;
     border-radius: 6px;
   }
 

@@ -120,7 +120,7 @@ async function loadHomeMilestones() {
 
     container.innerHTML = '';
 
-    milestones.forEach((m, index) => {
+    milestones.slice(0, 1).forEach((m, index) => {
       const isReverse = index % 2 === 1;
       const flexDir = isReverse ? 'row-reverse' : 'row';
 

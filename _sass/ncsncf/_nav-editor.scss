@@ -3,8 +3,9 @@
 .site-header .ncs-nav-items {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.15rem;
+  gap: 1.05rem;
 }
 
 .site-header .ncs-nav-edit-btn {

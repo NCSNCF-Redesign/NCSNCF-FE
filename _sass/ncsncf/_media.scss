@@ -9,9 +9,9 @@
 
 .ncs-media {
   $media-bg: var(--pref-bg-color, #63504f);
-  $media-panel-bg: color-mix(in srgb, var(--pref-bg-color, #63504f) 86%, var(--pref-text-color, #ffffff) 14%);
-  $media-card-bg: color-mix(in srgb, var(--pref-bg-color, #63504f) 86%, var(--pref-text-color, #ffffff) 14%);
-  $media-card-hover-bg: color-mix(in srgb, var(--pref-bg-color, #63504f) 80%, var(--pref-text-color, #ffffff) 20%);
+  $media-panel-bg: var(--panel, #5b4241);
+  $media-card-bg: var(--panel, #5b4241);
+  $media-card-hover-bg: color-mix(in srgb, var(--panel, #5b4241) 92%, var(--pref-text-color, #ffffff) 8%);
   $media-ink-bright: var(--pref-text-color, #ffffff);
   $media-ink-cream: var(--pref-accent-color, #e8dfdf);
   $media-ink-muted: var(--text-muted, #e8ded4);
@@ -123,10 +123,10 @@
 
       input, select, textarea {
         padding: 0.7rem 0.9rem;
-        border: 1px solid var(--field-border, var(--ui-border)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
         border-radius: 8px;
         font-size: 0.95rem;
-        background: var(--pref-bg-color, #63504f) !important;
+        background: color-mix(in srgb, var(--pref-bg-color, #63504f) 82%, var(--pref-text-color, #ffffff) 18%) !important;
         color: var(--pref-text-color, #ffffff) !important;
         caret-color: var(--pref-text-color, #ffffff);
         font-family: inherit;
@@ -138,12 +138,19 @@
           opacity: 0.85;
         }
 
+        &:hover,
+        &:focus,
         &:focus-visible {
           outline: 2px solid $media-ink-bright !important;
           outline-offset: 2px !important;
-          border-color: $media-accent;
+          border-color: $media-accent !important;
           box-shadow: none !important;
           filter: none !important;
+        }
+
+        option {
+          background-color: var(--panel, #5b4241);
+          color: var(--pref-text-color, #ffffff);
         }
       }
 
@@ -808,16 +815,20 @@ html.user-theme-active .ncs-media {
   .ncs-media__admin-bar,
   .ncs-media__admin-panel,
   .ncs-media__empty {
-    background-color: color-mix(in srgb, var(--pref-bg-color, #63504f) 86%, var(--pref-text-color, #ffffff) 14%) !important;
-    box-shadow: none !important;
-    filter: none !important;
+    background-color: var(--panel, #5b4241) !important;
   }
 
   .ncs-media__card:hover,
   .ncs-media__card--featured:hover {
-    background-color: color-mix(in srgb, var(--pref-bg-color, #63504f) 80%, var(--pref-text-color, #ffffff) 20%) !important;
-    box-shadow: none !important;
+    background-color: color-mix(in srgb, var(--panel, #5b4241) 92%, var(--pref-text-color, #ffffff) 8%) !important;
+  }
+
+  .ncs-media__admin-panel input,
+  .ncs-media__admin-panel select,
+  .ncs-media__admin-panel textarea {
+    background-color: color-mix(in srgb, var(--pref-bg-color, #63504f) 82%, var(--pref-text-color, #ffffff) 18%) !important;
     filter: none !important;
+    box-shadow: none !important;
   }
 }
 

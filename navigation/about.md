@@ -59,7 +59,7 @@ show_reading_time: false
   <section class="ncs-about__roots" aria-labelledby="about-leadership-heading">
     <h2 id="about-leadership-heading" data-cms-key="leadership_heading">Leadership &amp; Community Roots</h2>
     <div class="ncs-grid">
-      <article class="ncs-card ncs-card--text">
+      <article class="ncs-card">
         <div>
           <h3 data-cms-key="leadership_founder_title">Founder &amp; President: Tony Rubino</h3>
           <p data-cms-key="leadership_founder_desc">
@@ -67,15 +67,21 @@ show_reading_time: false
           </p>
           <a data-cms-key="leadership_founder_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/contact/">Connect with Tony &rarr;</a>
         </div>
+        <div>
+          <img data-cms-img="leadership_founder_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/NCSNCF%20header.jpg" alt="Coach Tony Rubino and the Poway Padres softball team on the field">
+        </div>
       </article>
 
-      <article class="ncs-card ncs-card--text">
+      <article class="ncs-card">
         <div>
           <h3 data-cms-key="leadership_roots_title">Board, Advisors &amp; Community Partners</h3>
           <p data-cms-key="leadership_roots_desc">
             NCSNCF was built through neighbors stepping up together—starting with Poway Padres founders Nancy and Doug Greenwold and their son David, longtime supporters Gene Maienschein and Ron Hernandez, Sue Rubino, and a dedicated Board of Directors and Advisory Members. Together with local families and civic partners, we keep every program personal, transparent, and focused on real community needs.
           </p>
           <a data-cms-key="leadership_roots_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/media/">See Our Community in Action &rarr;</a>
+        </div>
+        <div>
+          <img data-cms-img="leadership_roots_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/celebrating-20-years.jpg" alt="NCSNCF board members, volunteers, and community partners celebrating together">
         </div>
       </article>
     </div>
@@ -158,26 +164,6 @@ show_reading_time: false
   <section id="our-story" aria-labelledby="our-story-title">
     <h2 id="our-story-title" data-cms-key="story_heading">Our Story &amp; Community Milestones</h2>
     <p data-cms-key="story_lead" class="ncs-lead">What started on a softball field in Poway grew into an enduring movement championing independence, housing, and lifelong human connection.</p>
-
-    <!-- 25-Year Community Milestone Highlights -->
-    <div class="ocs__grid ncs-home-track ncs-about__highlights" aria-label="25 years of community milestones">
-      <div class="ocs__grid-cell ncs-home-track__item">
-        <span class="ncs-home-track__year" data-cms-key="track1_year">1998</span>
-        <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team alongside Nancy &amp; Doug Greenwold and bringing local families together.</p>
-      </div>
-      <div class="ocs__grid-cell ncs-home-track__item">
-        <span class="ncs-home-track__year" data-cms-key="track2_year">2011</span>
-        <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit to advocate for adult education, jobs, caregiver respite, and independent housing.</p>
-      </div>
-      <div class="ocs__grid-cell ncs-home-track__item">
-        <span class="ncs-home-track__year" data-cms-key="track3_year">Villa de Vida</span>
-        <p data-cms-key="track3_text">Helped champion Poway's 54-unit independent living community on Oak Knoll Road (opened in 2020) and premiered <em>Playing with Heart</em> in 2021.</p>
-      </div>
-      <div class="ocs__grid-cell ncs-home-track__item">
-        <span class="ncs-home-track__year" data-cms-key="track4_year">Monte Vista</span>
-        <p data-cms-key="track4_text">Advocated for the unanimously approved 60-unit Wakeland Housing project on Monte Vista Road (15 units guaranteed for adults with IDD, 44 for veterans).</p>
-      </div>
-    </div>
     
     <!-- Dynamic Timeline Container -->
     <div class="ncs-timeline-blocks" id="milestones-container">
