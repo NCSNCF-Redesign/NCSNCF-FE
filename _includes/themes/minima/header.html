@@ -20,22 +20,100 @@
                 </label>
 
                 <div class="trigger">
-                    <a class="page-link" href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a>
-                    <a class="page-link" href="{{ '/resources/' | relative_url }}"{% if page.url contains '/resources' %} aria-current="page"{% endif %}>Resources</a>
-                    <a class="page-link" href="{{ '/media/' | relative_url }}"{% if page.url contains '/media' %} aria-current="page"{% endif %}>Media</a>
-                    <a class="page-link" href="{{ '/calendar/' | relative_url }}"{% if page.url contains '/calendar' or page.url contains '/event' %} aria-current="page"{% endif %}>Calendar</a>
-                    <a class="page-link" href="{{ '/survey' | relative_url }}"{% if page.url contains '/survey' %} aria-current="page"{% endif %}>Survey</a>
-                    <a class="page-link" href="{{ '/contact/' | relative_url }}"{% if page.url contains '/contact' %} aria-current="page"{% endif %}>Contact</a>
-                    <a class="ocs__btn ncs-nav-donate" href="{{ '/donate/' | relative_url }}"{% if page.url contains '/donate' %} aria-current="page"{% endif %}>Donate</a>
+                    <span id="ncsNavItems" class="ncs-nav-items">
+                        <a class="page-link" href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a>
+                        <a class="page-link" href="{{ '/resources/' | relative_url }}"{% if page.url contains '/resources' %} aria-current="page"{% endif %}>Resources</a>
+                        <a class="page-link" href="{{ '/media/' | relative_url }}"{% if page.url contains '/media' %} aria-current="page"{% endif %}>Media</a>
+                        <a class="page-link" href="{{ '/calendar/' | relative_url }}"{% if page.url contains '/calendar' or page.url contains '/event' %} aria-current="page"{% endif %}>Calendar</a>
+                        <a class="page-link" href="{{ '/survey' | relative_url }}"{% if page.url contains '/survey' %} aria-current="page"{% endif %}>Survey</a>
+                        <a class="page-link" href="{{ '/contact/' | relative_url }}"{% if page.url contains '/contact' %} aria-current="page"{% endif %}>Contact</a>
+                        <a class="ocs__btn ncs-nav-donate" href="{{ '/donate/' | relative_url }}"{% if page.url contains '/donate' %} aria-current="page"{% endif %}>Donate</a>
+                    </span>
                     <span id="loginArea" class="login-area-slot"><a class="page-link" href="{{ site.baseurl }}/login"{% if page.url contains '/login' or page.url contains '/signup' %} aria-current="page"{% endif %}>Login</a></span>
+                    <button
+                        type="button"
+                        id="ncsNavEditTrigger"
+                        class="ncs-nav-edit-btn"
+                        hidden
+                        aria-label="Edit navigation bar"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
+                        aria-controls="ncsNavEditor"
+                        title="Edit navigation links & order"
+                    >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                        </svg>
+                    </button>
                 </div>
             </nav>
             {%- endif -%}
         </div>
     </header>
 
+    <!-- Compact Admin-Only Navigation Editor Popover -->
+    <aside id="ncsNavEditor" class="ocs__card ncs-nav-editor" hidden role="dialog" aria-labelledby="ncsNavEditorTitle">
+        <div class="ncs-nav-editor__head">
+            <div>
+                <h2 id="ncsNavEditorTitle" class="ncs-nav-editor__title">Edit Navigation</h2>
+                <p class="ncs-nav-editor__hint">Drag or use arrows to reorder. Edit titles and links inline.</p>
+            </div>
+            <button type="button" id="ncsNavEditorClose" class="ncs-nav-editor__icon-btn" aria-label="Close navigation editor">&times;</button>
+        </div>
+
+        <div id="ncsNavEditorList" class="ncs-nav-editor__list" role="list"></div>
+
+        <div class="ncs-nav-editor__foot">
+            <div class="ncs-nav-editor__foot-left">
+                <button type="button" id="ncsNavAddBtn" class="ncs-nav-editor__mini-btn">+ Add Link</button>
+                <button type="button" id="ncsNavResetBtn" class="ncs-nav-editor__mini-btn ncs-nav-editor__mini-btn--ghost">Reset</button>
+            </div>
+            <div class="ncs-nav-editor__foot-right">
+                <button type="button" id="ncsNavCancelBtn" class="ncs-nav-editor__mini-btn ncs-nav-editor__mini-btn--ghost">Cancel</button>
+                <button type="button" id="ncsNavSaveBtn" class="ncs-nav-editor__mini-btn ncs-nav-editor__mini-btn--primary">Save</button>
+            </div>
+        </div>
+        <p id="ncsNavEditorStatus" class="ncs-nav-editor__status" role="status" aria-live="polite"></p>
+    </aside>
+
     <script>
     (function () {
+      var base = {{ site.baseurl | jsonify }};
+      var esc = function (s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      };
+
+      // Instant hydration of cached custom navigation bar items (prevents flicker)
+      try {
+        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v1');
+        if (rawNav) {
+          var parsedNav = JSON.parse(rawNav);
+          var navContainer = document.getElementById('ncsNavItems');
+          if (navContainer && Array.isArray(parsedNav) && parsedNav.length > 0) {
+            var curPath = window.location.pathname.replace(/\/+$/, '') || '/';
+            navContainer.innerHTML = parsedNav.map(function (item) {
+              var title = String(item && item.title || '').trim();
+              var rawHref = String(item && item.href || '/').trim() || '/';
+              if (!title) return '';
+              var isExt = /^https?:\/\//i.test(rawHref);
+              var href = isExt ? rawHref : (rawHref.charAt(0) === '/' ? (base + rawHref) : rawHref);
+              var normHref = isExt ? '' : (href.replace(/\/+$/, '') || '/');
+              var isCurrent = !isExt && (
+                normHref === curPath ||
+                (normHref !== '/' && curPath.indexOf(normHref) === 0)
+              );
+              var cls = item.isCta ? 'ocs__btn ncs-nav-donate' : 'page-link';
+              var extAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+              return '<a class="' + cls + '" href="' + esc(href) + '"' + (isCurrent ? ' aria-current="page"' : '') + extAttrs + '>' + esc(title) + '</a>';
+            }).join('');
+          }
+        }
+      } catch (_) {}
+
+      // Instant hydration of cached logged-in user slot
       try {
         if (/\/logout\/?$/.test(window.location.pathname)) {
           window.localStorage.removeItem('ncsncf_auth_user');
@@ -47,12 +125,6 @@
         if (!cached || !cached.name) return;
         var slot = document.getElementById('loginArea');
         if (!slot) return;
-        var base = {{ site.baseurl | jsonify }};
-        var esc = function (s) {
-          return String(s).replace(/[&<>"']/g, function (c) {
-            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-          });
-        };
         var rolesHtml = (Array.isArray(cached.roles) && cached.roles.length > 0)
           ? '<div class="roles-list" style="padding: 8px 16px; color: #888; font-size: 0.95em;">Roles: ' +
             cached.roles.map(function (r) { return esc(typeof r === 'string' ? r : (r && r.name) || ''); }).filter(Boolean).join(', ') +
@@ -71,5 +143,6 @@
     })();
     </script>
     <script type="module" src="{{ site.baseurl }}/assets/js/api/login.js?v={{ site.time | date: '%s' }}"></script>
+    <script type="module" src="{{ site.baseurl }}/assets/js/api/nav-editor.js?v={{ site.time | date: '%s' }}"></script>
 
 <!-- Shared accessibility hub: available on every page using this header. -->

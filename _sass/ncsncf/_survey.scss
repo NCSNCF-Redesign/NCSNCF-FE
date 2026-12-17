@@ -178,7 +178,8 @@
     }
   }
 
-  &__checkbox {
+  &__checkbox,
+  &__radio {
     width: 1.2rem !important;
     height: 1.2rem !important;
     min-width: 1.2rem;
@@ -189,6 +190,255 @@
     box-shadow: none !important;
     accent-color: var(--pref-accent-color);
     cursor: pointer;
+  }
+
+  &__req {
+    color: var(--pref-accent-color, #fbf7f7);
+    font-weight: 700;
+  }
+
+  // Inline Admin Survey Editor
+  &__title-edit-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  &__edit-title-input {
+    width: 100%;
+    padding: 0.7rem 0.95rem !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    background-color: var(--pref-bg-color, #63504f) !important;
+    color: var(--pref-text-color, #ffffff) !important;
+    border: 1.5px solid var(--pref-accent-color, #fbf7f7) !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  &__edit-card {
+    padding: 1.2rem 1.35rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--pref-bg-color, #63504f) 55%, var(--panel, #5b4241));
+    border: 1.5px dashed var(--pref-accent-color, #fbf7f7);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+
+    &.is-dragging {
+      opacity: 0.45;
+    }
+
+    &.is-drop-target {
+      border-style: solid;
+      box-shadow: 0 0 0 2px var(--pref-accent-color, #fbf7f7);
+    }
+  }
+
+  &__edit-card-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  &__edit-card-left,
+  &__edit-card-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  &__drag-handle {
+    cursor: grab;
+    font-size: 1rem;
+    letter-spacing: -2px;
+    opacity: 0.8;
+    user-select: none;
+    padding: 0 0.2rem;
+  }
+
+  &__edit-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--panel, #5b4241);
+    color: var(--pref-accent-color, #fbf7f7);
+    border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24));
+  }
+
+  &__edit-type-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--pref-text-color, #ffffff);
+    margin: 0;
+  }
+
+  select.ocs__input.ncs-survey__edit-type-select {
+    min-height: 34px !important;
+    padding: 0.3rem 0.6rem !important;
+    border-radius: 6px !important;
+    background-color: var(--panel, #5b4241) !important;
+    color: var(--pref-text-color, #ffffff) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    font-size: 0.84rem !important;
+    filter: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+
+    option {
+      background-color: var(--panel, #5b4241);
+      color: var(--pref-text-color, #ffffff);
+    }
+  }
+
+  &__edit-req-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--pref-text-color, #ffffff);
+    cursor: pointer;
+    margin: 0;
+
+    input {
+      width: 1rem !important;
+      height: 1rem !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      filter: none !important;
+      box-shadow: none !important;
+      accent-color: var(--pref-accent-color);
+    }
+  }
+
+  &__edit-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__edit-field,
+  &__edit-short {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  &__edit-field-label,
+  &__edit-subhead {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted, #e8dfdf);
+    margin: 0;
+  }
+
+  input.ocs__input.ncs-survey__edit-label-input,
+  input.ocs__input.ncs-survey__edit-hint-input,
+  input.ocs__input.ncs-survey__edit-placeholder-input,
+  input.ocs__input.ncs-survey__edit-opt-input {
+    width: 100%;
+    min-height: 36px !important;
+    padding: 0.45rem 0.7rem !important;
+    border-radius: 8px !important;
+    background-color: var(--panel, #5b4241) !important;
+    color: var(--pref-text-color, #ffffff) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    font-size: 0.94rem !important;
+    filter: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+
+    &::placeholder {
+      color: var(--text-muted, #e8dfdf);
+      opacity: 0.75;
+    }
+  }
+
+  &__edit-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+  }
+
+  &__edit-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  &__edit-opt-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__edit-opt-marker {
+    min-width: 1.4rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--pref-accent-color, #fbf7f7);
+    user-select: none;
+  }
+
+  &__edit-mini-btn {
+    min-height: 32px !important;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: var(--panel, #5b4241);
+    color: var(--pref-text-color, #ffffff) !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    &:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    &--danger {
+      background: #991b1b;
+      border-color: #f87171;
+      color: #ffffff !important;
+
+      &:hover:not(:disabled) {
+        background: #b91c1c;
+      }
+    }
+  }
+
+  &__opt-add {
+    align-self: flex-start;
+    margin-top: 0.15rem;
+  }
+
+  &__add-wrap {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 0.25rem;
+  }
+
+  &__add-btn {
+    background-color: var(--pref-accent-color, #fbf7f7) !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    border: 2px solid var(--pref-accent-color, #fbf7f7) !important;
+    font-weight: 700;
   }
 
   // Question 6 open-ended textarea
