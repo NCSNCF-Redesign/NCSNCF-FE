@@ -4123,6 +4123,14 @@ body.ncsncf[data-reduce-motion=true] *::after {
   color: var(--pref-text-color, #ffffff) !important;
   margin: 0;
 }
+.ncs-auth__hint {
+  display: block;
+  text-align: left;
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted, #fbf7f7) !important;
+}
 .ncs-auth__password-wrap {
   display: flex;
   align-items: stretch;
@@ -6762,6 +6770,14 @@ body.cms-editing-active img[data-cms-img]:hover {
   display: flex;
   align-items: center;
 }
+.user-theme-root .lesson-main .ncsncf-footer {
+  width: 100%;
+  left: auto;
+  right: auto;
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 12px;
+}
 .ncsncf-footer-inner {
   width: 100%;
   max-width: 1220px;
@@ -8017,14 +8033,13 @@ html.user-theme-active .ncs-profile span.ncs-profile__category-pill--other {
   }
 }
 .ncs-tts-bar {
-  width: 100vw;
+  width: 100%;
+  max-width: 100%;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  margin-bottom: 1rem;
-  padding: 0 1.5rem;
+  left: auto;
+  right: auto;
+  margin: 0 0 1rem;
+  padding: 0;
   box-sizing: border-box;
 }
 .ncs-tts-bar__inner {

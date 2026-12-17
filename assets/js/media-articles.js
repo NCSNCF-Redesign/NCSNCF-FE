@@ -102,6 +102,9 @@ export function initMediaHub(baseurl = '') {
   let currentCategory = 'all';
   let currentSort = 'date_desc';
   let currentSearch = '';
+  let mediaVectorIds = null;
+  let mediaVectorQuery = '';
+  let mediaVectorTimer = null;
   let isAuthorizedEditor = false;
   let lastFocusedElement = null;
   let toastTimer = null;
@@ -581,6 +584,12 @@ export function initMediaHub(baseurl = '') {
 
     if (currentSearch) {
       const q = currentSearch.toLowerCase();
+      if (mediaVectorIds && mediaVectorQuery === q) {
+        const scoreOrder = mediaVectorIds;
+        list = list.filter((item) => scoreOrder.has(String(item.id)));
+        list.sort((a, b) => scoreOrder.get(String(a.id)) - scoreOrder.get(String(b.id)));
+        return list;
+      }
       list = list.filter((item) => {
         const haystack = [item.title, item.summary, item.source, item.author, item.category]
           .filter(Boolean)
@@ -1228,8 +1237,41 @@ export function initMediaHub(baseurl = '') {
     });
 
     document.getElementById('media-search-input')?.addEventListener('input', (e) => {
-      currentSearch = e.target.value.trim();
+      const raw = e.target.value.trim();
+      currentSearch = raw;
+      mediaVectorIds = null;
+      mediaVectorQuery = '';
       renderMediaGrid();
+
+      clearTimeout(mediaVectorTimer);
+      if (raw.length < 2) return;
+      const lower = raw.toLowerCase();
+      mediaVectorTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(
+            `${pythonURI}/api/search/vector?scope=media&q=${encodeURIComponent(raw)}`,
+            { method: 'GET', headers: { Accept: 'application/json' } }
+          );
+          if (!res.ok) return;
+          const data = await res.json();
+          if (currentSearch.toLowerCase() !== lower) return;
+          const hits = Array.isArray(data.results) ? data.results : [];
+          if (hits.length === 0) return;
+
+          const idRank = new Map();
+          hits.forEach((h, idx) => {
+            const id = h.payload?.id;
+            if (id !== undefined && id !== null && !idRank.has(String(id))) {
+              idRank.set(String(id), idx);
+            }
+          });
+          if (idRank.size > 0) {
+            mediaVectorIds = idRank;
+            mediaVectorQuery = lower;
+            renderMediaGrid();
+          }
+        } catch (_) {}
+      }, 220);
     });
 
     const toggleAddBtn = document.getElementById('toggle-add-media-btn');

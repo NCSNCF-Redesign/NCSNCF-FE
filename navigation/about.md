@@ -207,8 +207,24 @@ show_reading_time: false
       </div>
 
       <div>
-        <label for="milestone-image">Image URL or Path (Optional)</label>
-        <input type="text" id="milestone-image" placeholder="/images/gallery/... or https://...">
+        <label for="milestone-image">Image (Upload, Pick from Library, or Paste URL — Optional)</label>
+        <div class="ncs-about__img-controls">
+          <input type="text" id="milestone-image" placeholder="/images/gallery/... or https://...">
+          <input type="file" id="milestone-upload-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.avif" hidden>
+          <button type="button" id="milestone-upload-btn" class="ncs-button ncs-button-secondary ncs-milestone-cancel-btn">Upload Image</button>
+          <button type="button" id="milestone-picker-toggle" class="ncs-button ncs-button-secondary ncs-milestone-cancel-btn" aria-expanded="false" aria-controls="milestone-image-picker">Choose from Library</button>
+        </div>
+        <div id="milestone-image-picker" class="ncs-about__picker" hidden>
+          <div class="ncs-about__picker-head">
+            <span>Select a photo from the Media Library or community gallery</span>
+            <button type="button" id="milestone-picker-refresh" class="ncs-btn-mini">Refresh</button>
+          </div>
+          <div id="milestone-image-picker-grid" class="ncs-about__picker-grid" role="list"></div>
+        </div>
+        <div id="milestone-thumb-preview" class="ncs-about__thumb-preview" hidden>
+          <img id="milestone-thumb-preview-img" src="" alt="Selected milestone photo preview">
+          <span id="milestone-thumb-preview-status"></span>
+        </div>
       </div>
 
       <div class="ncs-about__milestone-form-actions">

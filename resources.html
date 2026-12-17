@@ -99,6 +99,9 @@ show_reading_time: false
   let isAdminUser = false;
   let resourceHeadingOverrides = {};
   let lastColumnCount = getColumnCount();
+  let vectorSearchTimer = null;
+  let activeVectorQuery = '';
+  let vectorMatchedCategories = null;
 
   // Fallback initial data in case backend server is unreachable
   const FALLBACK_RESOURCES = [
@@ -333,23 +336,28 @@ show_reading_time: false
     const query = filterQuery.trim().toLowerCase();
     container.innerHTML = '';
 
-    const filteredCategories = allResources
-      .map(cat => {
-        if (!query) return cat;
-        const catMatches =
-          cat.category.toLowerCase().includes(query) ||
-          (cat.description && cat.description.toLowerCase().includes(query));
-        if (catMatches) return cat;
+    let filteredCategories;
+    if (query && vectorMatchedCategories && activeVectorQuery === query) {
+      filteredCategories = vectorMatchedCategories;
+    } else {
+      filteredCategories = allResources
+        .map(cat => {
+          if (!query) return cat;
+          const catMatches =
+            cat.category.toLowerCase().includes(query) ||
+            (cat.description && cat.description.toLowerCase().includes(query));
+          if (catMatches) return cat;
 
-        const matchingItems = (cat.items || []).filter(item =>
-          (item.title && item.title.toLowerCase().includes(query)) ||
-          (item.description && item.description.toLowerCase().includes(query)) ||
-          (item.phone && item.phone.toLowerCase().includes(query))
-        );
+          const matchingItems = (cat.items || []).filter(item =>
+            (item.title && item.title.toLowerCase().includes(query)) ||
+            (item.description && item.description.toLowerCase().includes(query)) ||
+            (item.phone && item.phone.toLowerCase().includes(query))
+          );
 
-        return matchingItems.length > 0 ? { ...cat, items: matchingItems } : null;
-      })
-      .filter(Boolean);
+          return matchingItems.length > 0 ? { ...cat, items: matchingItems } : null;
+        })
+        .filter(Boolean);
+    }
 
     if (filteredCategories.length === 0) {
       container.innerHTML = `<div class="ncs-resources_empty">No resources found matching "${escapeHTML(filterQuery)}".</div>`;
@@ -550,11 +558,52 @@ show_reading_time: false
     await loadResources();
     initInlineCMS('resources');
 
-    // Live Search Listener
+    // Live Semantic Vector Search + Instant Local Filter
     const searchInput = document.getElementById('resource-search');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
-        renderResources(e.target.value);
+        const rawQuery = e.target.value;
+        const cleanQuery = rawQuery.trim().toLowerCase();
+        activeVectorQuery = '';
+        vectorMatchedCategories = null;
+        renderResources(rawQuery);
+
+        clearTimeout(vectorSearchTimer);
+        if (cleanQuery.length < 2) return;
+
+        vectorSearchTimer = setTimeout(async () => {
+          try {
+            const res = await fetch(
+              `${pythonURI}/api/search/vector?scope=resources&q=${encodeURIComponent(rawQuery.trim())}`,
+              { method: 'GET', headers: { Accept: 'application/json' } }
+            );
+            if (!res.ok) return;
+            const data = await res.json();
+            if ((searchInput.value || '').trim().toLowerCase() !== cleanQuery) return;
+            const hits = Array.isArray(data.results) ? data.results : [];
+            if (hits.length === 0) return;
+
+            const grouped = new Map();
+            hits.forEach((h) => {
+              const p = h.payload || {};
+              const catName = p.category || h.category || 'Resources';
+              if (!grouped.has(catName)) {
+                grouped.set(catName, {
+                  category: catName,
+                  description: p.category_description || '',
+                  items: []
+                });
+              }
+              if (p.item) {
+                grouped.get(catName).items.push(p.item);
+              }
+            });
+
+            activeVectorQuery = cleanQuery;
+            vectorMatchedCategories = Array.from(grouped.values());
+            renderResources(rawQuery);
+          } catch (_) {}
+        }, 220);
       });
     }
 

@@ -37441,6 +37441,105 @@ html.user-theme-active button.submit-button {
   gap: 0.75rem;
   margin-top: 0.35rem;
 }
+.ncs-about #milestone-admin-panel .ncs-about__img-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ncs-about #milestone-admin-panel .ncs-about__img-controls input[type=text] {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.ncs-about #milestone-admin-panel .ncs-about__img-controls button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker {
+  margin-top: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--ncs-primary);
+  border: 1px solid var(--ncs-border);
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker[hidden] {
+  display: none !important;
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ncs-muted);
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 0.6rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 8px;
+  border: 1px solid var(--ncs-border);
+  background: var(--ncs-bg);
+  color: var(--ncs-ink);
+  cursor: pointer;
+  min-height: 0 !important;
+  text-align: left;
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-item img {
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-item span {
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-item:hover, .ncs-about #milestone-admin-panel .ncs-about__picker-item.is-selected {
+  border: 2px solid var(--ncs-accent);
+}
+.ncs-about #milestone-admin-panel .ncs-about__picker-empty {
+  grid-column: 1/-1;
+  margin: 0.4rem 0;
+  text-align: center;
+  font-size: 0.86rem;
+}
+.ncs-about #milestone-admin-panel .ncs-about__thumb-preview {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: var(--ncs-primary);
+  border: 1px solid var(--ncs-border);
+}
+.ncs-about #milestone-admin-panel .ncs-about__thumb-preview[hidden] {
+  display: none !important;
+}
+.ncs-about #milestone-admin-panel .ncs-about__thumb-preview img {
+  width: 88px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.ncs-about #milestone-admin-panel .ncs-about__thumb-preview span {
+  font-size: 0.84rem;
+  color: var(--ncs-muted);
+}
 .ncs-about #milestone-admin-panel .ncs-about__admin-milestones-list {
   display: flex;
   flex-direction: column;
@@ -38276,13 +38375,13 @@ html.user-theme-active .ncs-about #our-story {
 .ncs-calendar .ncs-pagination .ncs-pagination-ellipsis {
   padding: 0 0.35rem !important;
   font-weight: 700 !important;
-  color: var(--ncs-btn-text) !important;
+  color: var(--ncs-text-light) !important;
   user-select: none !important;
 }
 .ncs-calendar .ncs-pagination .ncs-pagination-info {
   font-size: 0.98rem !important;
   font-weight: 600 !important;
-  color: var(--ncs-btn-text) !important;
+  color: var(--ncs-text-light) !important;
   margin: 0 !important;
 }
 
@@ -39356,6 +39455,14 @@ html.user-theme-active #event-details-dialog span.ncs-category-pill--other {
   font-weight: 600;
   color: var(--pref-text-color, #ffffff) !important;
   margin: 0;
+}
+.ncs-auth__hint {
+  display: block;
+  text-align: left;
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted, #fbf7f7) !important;
 }
 .ncs-auth__password-wrap {
   display: flex;
@@ -41760,6 +41867,14 @@ body.cms-editing-active img[data-cms-img]:hover {
   display: flex;
   align-items: center;
 }
+.user-theme-root .lesson-main .ncsncf-footer {
+  width: 100%;
+  left: auto;
+  right: auto;
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 12px;
+}
 .ncsncf-footer-inner {
   width: 100%;
   max-width: 1220px;
@@ -43015,14 +43130,13 @@ html.user-theme-active .ncs-profile span.ncs-profile__category-pill--other {
   }
 }
 .ncs-tts-bar {
-  width: 100vw;
+  width: 100%;
+  max-width: 100%;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  margin-bottom: 1rem;
-  padding: 0 1.5rem;
+  left: auto;
+  right: auto;
+  margin: 0 0 1rem;
+  padding: 0;
   box-sizing: border-box;
 }
 .ncs-tts-bar__inner {

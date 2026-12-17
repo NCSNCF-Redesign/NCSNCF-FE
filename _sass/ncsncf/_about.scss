@@ -392,6 +392,122 @@
       margin-top: 0.35rem;
     }
 
+    .ncs-about__img-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+
+      input[type="text"] {
+        flex: 1 1 240px;
+        min-width: 0;
+      }
+
+      button {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    .ncs-about__picker {
+      margin-top: 0.65rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--ncs-primary);
+      border: 1px solid var(--ncs-border);
+
+      &[hidden] {
+        display: none !important;
+      }
+    }
+
+    .ncs-about__picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ncs-muted);
+    }
+
+    .ncs-about__picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 0.6rem;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .ncs-about__picker-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      border-radius: 8px;
+      border: 1px solid var(--ncs-border);
+      background: var(--ncs-bg);
+      color: var(--ncs-ink);
+      cursor: pointer;
+      min-height: 0 !important;
+      text-align: left;
+
+      img {
+        width: 100%;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 5px;
+        display: block;
+      }
+
+      span {
+        font-size: 0.72rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &:hover,
+      &.is-selected {
+        border: 2px solid var(--ncs-accent);
+      }
+    }
+
+    .ncs-about__picker-empty {
+      grid-column: 1 / -1;
+      margin: 0.4rem 0;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    .ncs-about__thumb-preview {
+      margin-top: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      background: var(--ncs-primary);
+      border: 1px solid var(--ncs-border);
+
+      &[hidden] {
+        display: none !important;
+      }
+
+      img {
+        width: 88px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      span {
+        font-size: 0.84rem;
+        color: var(--ncs-muted);
+      }
+    }
+
     .ncs-about__admin-milestones-list {
       display: flex;
       flex-direction: column;

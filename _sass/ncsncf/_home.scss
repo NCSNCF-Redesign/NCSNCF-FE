@@ -840,6 +840,15 @@ body.cms-editing-active img[data-cms-img] {
   display: flex;
   align-items: center;
 
+  .user-theme-root .lesson-main & {
+    width: 100%;
+    left: auto;
+    right: auto;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 12px;
+  }
+
   &-inner {
     width: 100%;
     max-width: 1220px;

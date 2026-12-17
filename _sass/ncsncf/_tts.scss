@@ -1,14 +1,13 @@
 // Disability-friendly "Listen to this page" TTS Bar (OCS grammar & theme tokens)
 
 .ncs-tts-bar {
-  width: 100vw;
+  width: 100%;
+  max-width: 100%;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  margin-bottom: 1rem;
-  padding: 0 1.5rem;
+  left: auto;
+  right: auto;
+  margin: 0 0 1rem;
+  padding: 0;
   box-sizing: border-box;
 
   &__inner {

@@ -91,6 +91,15 @@
     margin: 0;
   }
 
+  &__hint {
+    display: block;
+    text-align: left;
+    margin-top: 0.35rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: $auth-ink-muted !important;
+  }
+
   &__password-wrap {
     display: flex;
     align-items: stretch;
