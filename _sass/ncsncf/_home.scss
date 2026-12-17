@@ -284,24 +284,120 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.35fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(280px, 0.98fr) minmax(0, 1.25fr);
+    gap: 3rem;
     align-items: center;
-    margin-bottom: 2.5rem;
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 2rem;
     }
   }
 
-  &__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
-    object-fit: cover;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  &__collage {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 0.35rem 0.25rem;
+  }
+
+  &__collage-sub {
+    display: grid;
+    grid-template-columns: 1.08fr 0.96fr;
+    gap: 1.2rem;
+    align-items: start;
+    padding-inline: 0.4rem;
+  }
+
+  &__photo {
+    margin: 0 !important;
+    padding: 0.42rem;
+    border-radius: 20px;
+    background-color: var(--pref-bg-color, #63504f);
+    border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24));
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+
+    &--main {
+      transform: rotate(-1.1deg);
+
+      img {
+        aspect-ratio: 4 / 3;
+        object-position: center 20%;
+      }
+
+      &:hover {
+        transform: rotate(0deg) translateY(-3px);
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34);
+      }
+    }
+
+    &--sub1 {
+      border-radius: 16px;
+      padding: 0.36rem;
+      transform: rotate(1.3deg);
+
+      img {
+        border-radius: 12px;
+        object-position: center 20%;
+      }
+
+      &:hover {
+        transform: rotate(0deg) translateY(-3px);
+      }
+    }
+
+    &--sub2 {
+      border-radius: 16px;
+      padding: 0.36rem;
+      margin-top: 0.75rem !important;
+      transform: rotate(-1.4deg);
+
+      img {
+        border-radius: 12px;
+        object-position: center 25%;
+      }
+
+      &:hover {
+        transform: rotate(0deg) translateY(-3px);
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__collage-sub {
+      gap: 0.85rem;
+      padding-inline: 0;
+    }
+
+    &__photo {
+      &--main,
+      &--sub1,
+      &--sub2 {
+        transform: none;
+        margin-top: 0 !important;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__photo,
+    &__photo--main,
+    &__photo--sub1,
+    &__photo--sub2 {
+      transform: none !important;
+      transition: none !important;
+    }
   }
 
   &__kicker {

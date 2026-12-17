@@ -471,14 +471,19 @@
     background: $media-panel-bg;
     color: $media-ink-bright;
     font: inherit;
+    filter: none !important;
+    box-shadow: none !important;
 
     &::placeholder {
       color: $media-ink-muted;
     }
 
-    &:focus {
+    &:focus,
+    &:focus-visible {
       outline: 2px solid $media-accent;
       outline-offset: 2px;
+      filter: none !important;
+      box-shadow: none !important;
     }
   }
 

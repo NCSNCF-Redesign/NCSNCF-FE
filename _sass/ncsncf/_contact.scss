@@ -236,7 +236,11 @@
     margin-top: 0.5rem;
   }
 
-  &__paypal-btn {
+  &__paypal-btn,
+  &__paypal-btn:link,
+  &__paypal-btn:visited,
+  &__paypal-btn:hover,
+  &__paypal-btn:focus {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -251,11 +255,11 @@
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
     text-decoration: none !important;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
-    }
+  &__paypal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
   }
 
   &__mail-card {

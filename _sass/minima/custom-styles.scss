@@ -113,7 +113,12 @@
     padding: 0 !important;
   }
 
-  .ncs-nav-donate {
+  a.ncs-nav-donate,
+  a.ncs-nav-donate:link,
+  a.ncs-nav-donate:visited,
+  a.ncs-nav-donate:hover,
+  a.ncs-nav-donate:focus,
+  a.ncs-nav-donate:active {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -127,11 +132,10 @@
     font-weight: 700 !important;
     text-decoration: none !important;
     transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
 
-    &:hover {
-      transform: scale(1.03);
-      color: var(--pref-btn-ink, #3e2b2a) !important;
-    }
+  a.ncs-nav-donate:hover {
+    transform: scale(1.03);
   }
 
   svg {
@@ -349,13 +353,23 @@ html.user-theme-active .ncs-about > .ocs__card {
   border: none !important;
 }
 
-// Prevent flash of old static text/images before Inline CMS hydrates
-html.ncs-cms-pending [data-cms-key],
-html.ncs-cms-pending [data-cms-img] {
-  opacity: 0 !important;
+// Ensure navbar Donate pill keeps high-contrast dark ink on accent fill across all link states and user themes
+html.user-theme-active .site-header a.ncs-nav-donate,
+html.user-theme-active .site-header a.ncs-nav-donate:link,
+html.user-theme-active .site-header a.ncs-nav-donate:visited,
+html.user-theme-active .site-header a.ncs-nav-donate:hover,
+html.user-theme-active .site-header a.ncs-nav-donate:focus,
+.site-header a.ncs-nav-donate,
+.site-header a.ncs-nav-donate:link,
+.site-header a.ncs-nav-donate:visited,
+.site-header a.ncs-nav-donate:hover,
+.site-header a.ncs-nav-donate:focus {
+  background-color: var(--pref-accent-color, #fbf7f7) !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
+  border-color: var(--pref-accent-color, #fbf7f7) !important;
 }
 
-[data-cms-key],
-[data-cms-img] {
-  transition: opacity 0.16s ease;
+// Keep all main page content hidden together until CMS hydrates so everything renders at once (no partial fade-in)
+html.ncs-cms-pending #main-content {
+  visibility: hidden !important;
 }

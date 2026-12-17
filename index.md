@@ -54,17 +54,34 @@ show_reading_time: false
 <div class="ncs-home-band">
   <div class="ncs-home-wrap">
 
-    <!-- Founder's 25-Year Story & Track Record (Full-Bleed Band) -->
+    <!-- Founder's 25-Year Story (Full-Bleed Band with Scrapbook Collage) -->
     <section class="ncs-home-story" aria-labelledby="home-story-heading">
       <div class="ncs-home-story__inner">
         <div class="ncs-home-story__grid">
-          <div class="ncs-home-story__media">
-            <img
-              data-cms-img="story_25yr_img"
-              src="{{ site.baseurl }}/images/tony-rubio-friend.png"
-              alt="Foundation founder Tony Rubino smiling with his close friend from the Poway community"
-              class="ncs-home-story__img"
-            >
+          <div class="ncs-home-story__media ncs-home-story__collage" aria-label="Founder and community scrapbook photos">
+            <figure class="ncs-home-story__photo ncs-home-story__photo--main">
+              <img
+                data-cms-img="story_25yr_img"
+                src="{{ site.baseurl }}/images/tony-rubio-friend.png"
+                alt="Foundation founder Tony Rubino smiling with his close friend from the Poway community"
+              >
+            </figure>
+            <div class="ncs-home-story__collage-sub">
+              <figure class="ncs-home-story__photo ncs-home-story__photo--sub1">
+                <img
+                  data-cms-img="story_25yr_img2"
+                  src="{{ site.baseurl }}/images/gallery/5df5d6_543ccb0e989145b9b6e843fb5ee4ea8d~mv2.jpg"
+                  alt="Poway community member and child smiling together in the snow at a winter gathering"
+                >
+              </figure>
+              <figure class="ncs-home-story__photo ncs-home-story__photo--sub2">
+                <img
+                  data-cms-img="story_25yr_img3"
+                  src="{{ site.baseurl }}/images/NCSNCF.jpg"
+                  alt="Families and community members gathered in a courtyard for a foundation event"
+                >
+              </figure>
+            </div>
           </div>
           <div class="ncs-home-story__body">
             <p data-cms-key="story_25yr_kicker" class="ncs-home-story__kicker">25+ Years in the Poway Community</p>
@@ -84,25 +101,6 @@ show_reading_time: false
               <a data-cms-key="story_25yr_btn1" data-cms-link="true" class="ocs_btn" href="{{ site.baseurl }}/contact/">Talk with Tony &rarr;</a>
               <a data-cms-key="story_25yr_btn2" data-cms-link="true" class="ocs_btn ocs_btn--outline" href="{{ site.baseurl }}/about/">Read Our Full History</a>
             </div>
-          </div>
-        </div>
-
-        <div class="ocs__grid ncs-home-track" aria-label="25 years of community milestones">
-          <div class="ocs__grid-cell ncs-home-track__item">
-            <span class="ncs-home-track__year" data-cms-key="track1_year">1998</span>
-            <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team and bringing local families together.</p>
-          </div>
-          <div class="ocs__grid-cell ncs-home-track__item">
-            <span class="ncs-home-track__year" data-cms-key="track2_year">2011</span>
-            <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit and produced the documentary <em>Playing with Heart</em>.</p>
-          </div>
-          <div class="ocs__grid-cell ncs-home-track__item">
-            <span class="ncs-home-track__year" data-cms-key="track3_year">Villa de Vida</span>
-            <p data-cms-key="track3_text">Helped champion and secure local support for Poway's 54-unit independent living community.</p>
-          </div>
-          <div class="ocs__grid-cell ncs-home-track__item">
-            <span class="ncs-home-track__year" data-cms-key="track4_year">Monte Vista</span>
-            <p data-cms-key="track4_text">Advocated for the approved 60-unit housing community across from Pomerado Hospital (30 units for adults with IDD).</p>
           </div>
         </div>
       </div>

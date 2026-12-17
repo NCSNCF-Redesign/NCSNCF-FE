@@ -20,7 +20,8 @@
     gap: 0.5rem;
   }
 
-  &__btn {
+  &__btn,
+  button.ocs__btn.ncs-tts-bar__btn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -36,7 +37,7 @@
     color: #ffffff !important;
     border: 1px solid var(--box-border, rgba(255, 255, 255, 0.28)) !important;
     cursor: pointer !important;
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease;
 
     span {
       color: #ffffff !important;
@@ -44,16 +45,18 @@
 
     &:hover {
       transform: translateY(-1px);
+      background-color: var(--panel, #5b4241) !important;
+      color: #ffffff !important;
       border-color: var(--pref-accent-color, #fbf7f7) !important;
     }
 
     &[aria-pressed="true"] {
-      background-color: var(--pref-accent-color, #fbf7f7) !important;
-      color: var(--pref-btn-ink, #3e2b2a) !important;
+      background-color: var(--panel, #5b4241) !important;
+      color: #ffffff !important;
       border-color: var(--pref-accent-color, #fbf7f7) !important;
 
       span {
-        color: var(--pref-btn-ink, #3e2b2a) !important;
+        color: #ffffff !important;
       }
     }
 
@@ -79,5 +82,20 @@
 
   @media (max-width: 650px) {
     padding: 0 1rem;
+  }
+}
+
+html.user-theme-active .ncs-tts-bar button.ocs__btn.ncs-tts-bar__btn,
+html.user-theme-active .ncs-tts-bar button.ncs-tts-bar__btn,
+html.user-theme-active .ncs-tts-bar button.ncs-tts-bar__btn[aria-pressed="true"],
+.ncs-tts-bar #ncsTtsToggleBtn,
+.ncs-tts-bar #ncsTtsStopBtn,
+.ncs-tts-bar #ncsTtsSpeedBtn,
+.ncs-tts-bar #ncsTtsSpeedBtn[aria-pressed="true"] {
+  background-color: var(--panel, #5b4241) !important;
+  color: #ffffff !important;
+
+  span {
+    color: #ffffff !important;
   }
 }

@@ -110,6 +110,26 @@ show_reading_time: false
   <section id="our-story" aria-labelledby="our-story-title">
     <h2 id="our-story-title" data-cms-key="story_heading">Our Story &amp; Community Milestones</h2>
     <p data-cms-key="story_lead" class="ncs-lead">What started on a softball field in Poway grew into an enduring movement championing independence, housing, and lifelong human connection.</p>
+
+    <!-- 25-Year Community Milestone Highlights -->
+    <div class="ocs__grid ncs-home-track ncs-about__highlights" aria-label="25 years of community milestones">
+      <div class="ocs__grid-cell ncs-home-track__item">
+        <span class="ncs-home-track__year" data-cms-key="track1_year">1998</span>
+        <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team and bringing local families together.</p>
+      </div>
+      <div class="ocs__grid-cell ncs-home-track__item">
+        <span class="ncs-home-track__year" data-cms-key="track2_year">2011</span>
+        <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit and produced the documentary <em>Playing with Heart</em>.</p>
+      </div>
+      <div class="ocs__grid-cell ncs-home-track__item">
+        <span class="ncs-home-track__year" data-cms-key="track3_year">Villa de Vida</span>
+        <p data-cms-key="track3_text">Helped champion and secure local support for Poway's 54-unit independent living community.</p>
+      </div>
+      <div class="ocs__grid-cell ncs-home-track__item">
+        <span class="ncs-home-track__year" data-cms-key="track4_year">Monte Vista</span>
+        <p data-cms-key="track4_text">Advocated for the approved 60-unit housing community across from Pomerado Hospital (30 units for adults with IDD).</p>
+      </div>
+    </div>
     
     <!-- Dynamic Timeline Container -->
     <div class="ncs-timeline-blocks" id="milestones-container">
