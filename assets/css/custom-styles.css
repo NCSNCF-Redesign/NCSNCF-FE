@@ -37337,6 +37337,13 @@ html.user-theme-active button.submit-button {
   height: auto;
   border-radius: 8px;
 }
+.ncs-about .ncs-card--text {
+  align-items: flex-start;
+}
+.ncs-about .ncs-card--text > div:first-child,
+.ncs-about .ncs-card--text > div:last-child {
+  flex: 1 1 100%;
+}
 .ncs-about .ncs-card h3 {
   font-size: 1.5rem;
   font-weight: 700 !important;

@@ -95,7 +95,7 @@ show_reading_time: false
               Alongside dedicated neighbors like Gene Maienschein and Ron Hernandez, we saw what happens when adults with developmental disabilities and their families have a place to make friends and belong. What began on a neighborhood ballfield grew into a multi-division team, inspired the documentary film <em>Playing with Heart</em>, and became the North County Special Needs Community Foundation in 2011.
             </p>
             <p data-cms-key="story_25yr_p3" class="ocs_description">
-              Over the past 25+ years, we have worked side by side with families, educators, housing developers, and City of Poway leaders—helping champion the 54-unit <strong>Villa de Vida</strong> community and the approved 60-unit <strong>Monte Vista</strong> affordable housing project across from Pomerado Hospital.
+              Over the past 25+ years, we have worked side by side with families, educators, local businesses, housing developers, and City of Poway leaders—helping champion the 54-unit <strong>Villa de Vida</strong> community on Oak Knoll Road and the unanimously approved 60-unit <strong>Monte Vista</strong> affordable housing project across from Pomerado Hospital.
             </p>
             <div class="ncs-home-story__actions">
               <a data-cms-key="story_25yr_btn1" data-cms-link="true" class="ocs_btn" href="{{ site.baseurl }}/contact/">Talk with Tony &rarr;</a>
@@ -115,7 +115,7 @@ show_reading_time: false
         <h3 data-cms-key="pillar1_title">Making Friends &amp; Bringing Families Together</h3>
         <img data-cms-img="pillar1_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/NCSNCF%20header.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/NCSNCF%20header.jpg" alt="Poway Padres softball team members and families smiling on the field">
         <p data-cms-key="pillar1_desc" class="ocs_description">
-          Real friendships happen when people gather regularly. From Poway Padres softball practices, bowling parties, and parades to 2-night caregiver retreats in Julian, we create warm spaces where athletes, parents, and neighbors make lasting connections.
+          Real friendships happen when people gather regularly. From Poway Padres softball practices, the annual Poway Heroes game, bowling parties, and parades to qualifying 2-night caregiver getaway retreats, we create warm spaces where athletes, parents, and neighbors make lasting connections.
         </p>
         <div class="ncs-home-card-actions">
           <a data-cms-key="pillar1_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/calendar/">See Upcoming Gatherings &rarr;</a>
@@ -139,7 +139,7 @@ show_reading_time: false
         <h3 data-cms-key="pillar3_title">Educational &amp; Life Connections</h3>
         <img data-cms-img="pillar3_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" alt="Community members visiting local Poway firefighters and learning together">
         <p data-cms-key="pillar3_desc" class="ocs_description">
-          Learning does not stop at age 22. We connect adults with developmental disabilities and their families to continuing education, personal health and wellness, vocational pathways, and trusted North County support networks.
+          Learning and purpose do not stop at age 22. We connect adults with developmental disabilities and their families to post-high school continuing education, practical life skills, meaningful local job opportunities, and trusted North County support networks.
         </p>
         <div class="ncs-home-card-actions">
           <a data-cms-key="pillar3_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/resources/">Browse Community Resources &rarr;</a>

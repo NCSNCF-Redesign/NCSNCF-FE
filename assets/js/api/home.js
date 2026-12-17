@@ -3,32 +3,36 @@ import { initInlineCMS } from './inline_cms.js';
 
 const FALLBACK_EVENTS = [
   {
-    title: "Poway Padres Softball Weekly Practice",
+    title: "Poway Padres Special Olympics Softball",
     category: "Athletics",
-    date: "Every Saturday, 10:00 AM",
-    location: "Poway Community Park",
-    capacity: 35
+    date: "Seasonal — Contact Tony for schedule",
+    location: "Poway & Rancho Bernardo Fields",
+    image_url: "/images/gallery/poway-padres-gold-medal.jpg",
+    capacity: 40
   },
   {
-    title: "Monte Vista Housing Project Community Briefing",
-    category: "Housing",
-    date: "October 18, 2026",
-    location: "Poway City Hall / Virtual",
+    title: "Unified Social Club Nights (Adults 18+)",
+    category: "Social",
+    date: "Twice Monthly — See unifiedsocialclub.com",
+    location: "Mickey Cafagna Community Center, Poway",
+    image_url: "/images/gallery/5df5d6_6605eac1fa1845d7b33e3f15d00cdec3~mv2.jpg",
     capacity: 100
   },
   {
-    title: "Annual 2-Night Family Caregiver Retreat",
-    category: "Community",
-    date: "November 14-16, 2026",
-    location: "Julian, CA",
-    capacity: 20
+    title: "Poway PASS Monthly Parent Meetings",
+    category: "Education",
+    date: "Monthly — Email PowayPASS@gmail.com",
+    location: "Poway / Hybrid",
+    image_url: "/images/NCSNCF.jpg",
+    capacity: 60
   },
   {
-    title: "NCSNCF Holiday Community Social",
-    category: "Social",
-    date: "December 19, 2026",
-    location: "Old Poway Park",
-    capacity: 150
+    title: "Annual Poway Heroes Softball Game",
+    category: "Athletics",
+    date: "Annual Fall Tradition — Date TBA",
+    location: "Poway, CA",
+    image_url: "/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg",
+    capacity: 200
   }
 ];
 

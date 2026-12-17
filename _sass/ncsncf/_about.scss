@@ -271,6 +271,15 @@
       }
     }
 
+    &--text {
+      align-items: flex-start;
+
+      > div:first-child,
+      > div:last-child {
+        flex: 1 1 100%;
+      }
+    }
+
     h3 {
       font-size: 1.5rem;
       font-weight: 700 !important;

@@ -19,16 +19,16 @@ show_reading_time: false
     <div>
       <h2 data-cms-key="about_hero_heading">Bringing People Together.<br>Creating Opportunities.</h2>
       <p data-cms-key="about_hero_desc">
-        Founded on genuine empathy and human connection, <abbr title="North County Special Needs Community Foundation">NCSNCF</abbr> is dedicated to enriching the lives of adults with developmental disabilities and their families throughout Poway and North County San Diego. We foster lifelong friendships through athletics, advocate for permanent independent living communities, and provide educational and support resources so every individual can thrive.
+        The North County Special Needs Community Foundation (<abbr title="North County Special Needs Community Foundation">NCSNCF</abbr>) is a grassroots 501(c)(3) nonprofit built by parents, coaches, neighbors, and civic leaders in Poway and North County San Diego. Drawing on more than 25 years of community involvement, we advocate for adults with developmental disabilities and their families—expanding independent housing, continuing education, meaningful jobs, caregiver respite, and lifelong friendships.
       </p>
       <div class="ncs-actions">
         <a data-cms-key="about_hero_btn1" data-cms-link="true" class="ncs-button" href="{{ site.baseurl }}/calendar/">View Upcoming Events</a>
         <a data-cms-key="about_hero_btn2" data-cms-link="true" class="ncs-button" href="{{ site.baseurl }}/survey">Take Community Survey</a>
-        <a data-cms-key="about_hero_btn3" data-cms-link="true" class="ncs-button ncs-button-secondary" href="https://www.ncspecialneedsfoundation.com/donate" target="_blank" rel="noopener noreferrer">Support Our Mission<span class="sr-only"> (opens in new tab)</span></a>
+        <a data-cms-key="about_hero_btn3" data-cms-link="true" class="ncs-button ncs-button-secondary" href="{{ site.baseurl }}/donate/">Support Our Mission</a>
       </div>
     </div>
     <div>
-      <img data-cms-img="about_hero_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/5b4241/ffffff?text=Community+Social" alt="North County Special Needs Community Foundation gathering">
+      <img data-cms-img="about_hero_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/group-photo.jpg" alt="North County Special Needs Community Foundation athletes, families, and volunteers smiling together">
     </div>
   </header>
 
@@ -37,16 +37,16 @@ show_reading_time: false
     <div>
       <!-- Image Left -->
       <div>
-        <img data-cms-img="tribute_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/tony-rubio-friend.png" alt="Mr. Tony Rubio with his beloved friend">
+        <img data-cms-img="tribute_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/tony-rubio-friend.png" alt="Foundation President Tony Rubino smiling with his dear friend">
       </div>
       <!-- Text Right -->
       <div>
         <h2 data-cms-key="tribute_heading">Bringing People Together</h2>
         <p data-cms-key="tribute_p1">
-          At the core of the North County Special Needs Community Foundation is something profound yet simple: <strong>human connection</strong>. Foundation President Tony Rubio often speaks of the deep, irreplaceable bond with his dear friend pictured here. He never let his disabilities stand in the way of living life to the fullest, sharing laughter, and inspiring everyone around him.
+          At the core of the North County Special Needs Community Foundation is something simple and lasting: <strong>real friendship</strong>. Foundation Founder and President Tony Rubino often speaks of the deep, irreplaceable bond with his dear friend pictured here—someone who never let disabilities stand in the way of living life to the fullest, sharing laughter, and inspiring everyone around him.
         </p>
         <p data-cms-key="tribute_p2">
-          Though he has passed on, his vibrant spirit, perseverance, and genuine warmth continue to shape every program we champion. Our mission is not just about programs or buildings-it is about honoring each person's individuality, celebrating their contributions, and ensuring every member of our special needs family feels valued, respected, and truly loved.
+          Though he has passed on, his warmth and perseverance continue to guide everything we do. Our work is not just about buildings or schedules—it is about knowing each person by name, celebrating their strengths, and making sure every adult with special needs and every family in our community feels welcomed, respected, and never alone.
         </p>
         <div class="ocs__links">
           <a data-cms-key="tribute_btn" data-cms-link="true" class="ocs__btn" href="{{ site.baseurl }}/about/#our-story">Read Our Story &rarr;</a>
@@ -55,52 +55,100 @@ show_reading_time: false
     </div>
   </div>
 
+  <!-- Leadership & Grassroots Roots -->
+  <section class="ncs-about__roots" aria-labelledby="about-leadership-heading">
+    <h2 id="about-leadership-heading" data-cms-key="leadership_heading">Leadership &amp; Community Roots</h2>
+    <div class="ncs-grid">
+      <article class="ncs-card ncs-card--text">
+        <div>
+          <h3 data-cms-key="leadership_founder_title">Founder &amp; President: Tony Rubino</h3>
+          <p data-cms-key="leadership_founder_desc">
+            A University of Maryland football alumnus and former General Manager of the San Diego Hilton &amp; Resort on Mission Bay, Tony brought decades of hospitality, leadership, and community-building experience to Poway when he answered a 1998 newspaper call for a volunteer softball coach. More than 25 years later, he continues to coach the Poway Padres and bridge local families, businesses, housing developers, and City of Poway leaders.
+          </p>
+          <a data-cms-key="leadership_founder_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/contact/">Connect with Tony &rarr;</a>
+        </div>
+      </article>
+
+      <article class="ncs-card ncs-card--text">
+        <div>
+          <h3 data-cms-key="leadership_roots_title">Board, Advisors &amp; Community Partners</h3>
+          <p data-cms-key="leadership_roots_desc">
+            NCSNCF was built through neighbors stepping up together—starting with Poway Padres founders Nancy and Doug Greenwold and their son David, longtime supporters Gene Maienschein and Ron Hernandez, Sue Rubino, and a dedicated Board of Directors and Advisory Members. Together with local families and civic partners, we keep every program personal, transparent, and focused on real community needs.
+          </p>
+          <a data-cms-key="leadership_roots_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/media/">See Our Community in Action &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- Essential Community Services & Programs -->
   <section aria-labelledby="community-services">
-    <h2 id="community-services" data-cms-key="services_heading">Essential Community Programs &amp; Support</h2>
+    <h2 id="community-services" data-cms-key="services_heading">What We Do: Community Programs &amp; Advocacy</h2>
     
     <div class="ncs-grid">
       <article class="ncs-card">
         <div>
-          <h3 data-cms-key="service1_title">Poway Padres Softball</h3>
-          <p data-cms-key="service1_desc">Over 25 years of Special Olympics athletics, team camaraderie, and weekly physical recreation for players of all ability levels and their families.</p>
-          <a data-cms-key="service1_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/calendar/">Check Practice Schedule &rarr;</a>
+          <h3 data-cms-key="service1_title">Poway Padres Softball &amp; Sports</h3>
+          <p data-cms-key="service1_desc">Over 25 years of Southern California Special Olympics softball, team practices, and friendships for athletes of all ability levels and their families—featured in the foundation-produced documentary <em>Playing with Heart</em>.</p>
+          <a data-cms-key="service1_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/calendar/">Check Practices &amp; Games &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service1_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Poway+Padres+Softball" alt="Poway Padres Softball">
+          <img data-cms-img="service1_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/poway-padres-gold-medal.jpg" alt="Poway Padres Special Olympics softball team celebrating with gold medals">
         </div>
       </article>
 
       <article class="ncs-card">
         <div>
           <h3 data-cms-key="service2_title">Independent Living Housing</h3>
-          <p data-cms-key="service2_desc">Spearheading affordable, supportive residential models-including our 53-unit community and the new 60-unit Monte Vista project opening in Poway in 2025.</p>
+          <p data-cms-key="service2_desc">Working with Poway city officials, nonprofit developers, and parents to expand affordable independent living—including the 54-unit Villa de Vida community on Oak Knoll Road and the approved 60-unit Monte Vista project (15 units guaranteed for adults with developmental disabilities, 44 for veterans).</p>
           <a data-cms-key="service2_link" data-cms-link="true" class="ncs-card-link" href="#our-story">Learn About Housing Milestones &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service2_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Independent+Housing" alt="Independent Living Housing">
+          <img data-cms-img="service2_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/NCSNCF.jpg" alt="Poway families and community members gathered at a foundation housing meeting">
         </div>
       </article>
 
       <article class="ncs-card">
         <div>
-          <h3 data-cms-key="service3_title">2-Night Caregiver Retreats</h3>
-          <p data-cms-key="service3_desc">Dedicated weekend getaways in Julian, CA, offering vital rest, rejuvenation, and peer support for dedicated family caregivers who give so much every day.</p>
-          <a data-cms-key="service3_link" data-cms-link="true" class="ncs-card-link" href="mailto:info@ncspecialneedsfoundation.com">Inquire About Retreats &rarr;</a>
+          <h3 data-cms-key="service3_title">2-Night Getaway Caregiver Retreats</h3>
+          <p data-cms-key="service3_desc">Recognizing the daily dedication of family caregivers, NCSNCF offers a qualifying 2-Night Getaway Retreat program—giving parents and caregivers a chance to rest, recharge, and feel supported.</p>
+          <a data-cms-key="service3_link" data-cms-link="true" class="ncs-card-link" href="mailto:info@specialneedsfoundation.com?subject=2-Night%20Getaway%20Caregiver%20Retreat%20Inquiry">Inquire About Qualifying Retreats &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service3_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Caregiver+Retreats" alt="Caregiver Retreats">
+          <img data-cms-img="service3_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/5df5d6_543ccb0e989145b9b6e843fb5ee4ea8d~mv2.jpg" alt="Family members smiling together outdoors during a community getaway">
         </div>
       </article>
 
       <article class="ncs-card">
         <div>
-          <h3 data-cms-key="service4_title">Post-Secondary Life Skills</h3>
-          <p data-cms-key="service4_desc">Vocational readiness workshops and supportive guidance to help young adults transition smoothly beyond high school into fulfilling community participation.</p>
-          <a data-cms-key="service4_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/survey">Give Feedback on Needs &rarr;</a>
+          <h3 data-cms-key="service4_title">Continuing Education &amp; Life Skills</h3>
+          <p data-cms-key="service4_desc">Promoting post-high school continuing education, evening practical living workshops, and adult learning opportunities so young adults over age 22 can keep building confidence and everyday independence.</p>
+          <a data-cms-key="service4_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/resources/">Browse Local Education Resources &rarr;</a>
         </div>
         <div>
-          <img data-cms-img="service4_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="https://placehold.co/600x450/6a5656/ffffff?text=Life+Skills" alt="Post-Secondary Life Skills">
+          <img data-cms-img="service4_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" alt="Poway community members smiling with local firefighters during a community learning visit">
+        </div>
+      </article>
+
+      <article class="ncs-card">
+        <div>
+          <h3 data-cms-key="service5_title">Employment &amp; Job Opportunities</h3>
+          <p data-cms-key="service5_desc">Engaging with North County business owners, chambers of commerce, and vocational partners to open doors and identify meaningful employment opportunities for adults with developmental disabilities.</p>
+          <a data-cms-key="service5_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/contact/">Partner with Us on Jobs &rarr;</a>
+        </div>
+        <div>
+          <img data-cms-img="service5_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/community-fundrasing-event.jpg" alt="North County community supporters and local partners gathered at a foundation event">
+        </div>
+      </article>
+
+      <article class="ncs-card">
+        <div>
+          <h3 data-cms-key="service6_title">Community Awareness &amp; Signature Events</h3>
+          <p data-cms-key="service6_desc">Bringing Poway together through the annual Poway Heroes Softball Game with local Sheriffs and Firefighters (started by Tony &amp; Sue Rubino as the <em>Jack O Smash</em>), holiday parades, year-end BBQs, bowling nights, and sponsoring Unified Social Club.</p>
+          <a data-cms-key="service6_link" data-cms-link="true" class="ncs-card-link" href="{{ site.baseurl }}/media/">Explore Events &amp; Media &rarr;</a>
+        </div>
+        <div>
+          <img data-cms-img="service6_img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/bowling-party-1.jpg" alt="Poway special needs community members enjoying a group bowling social">
         </div>
       </article>
     </div>
@@ -115,19 +163,19 @@ show_reading_time: false
     <div class="ocs__grid ncs-home-track ncs-about__highlights" aria-label="25 years of community milestones">
       <div class="ocs__grid-cell ncs-home-track__item">
         <span class="ncs-home-track__year" data-cms-key="track1_year">1998</span>
-        <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team and bringing local families together.</p>
+        <p data-cms-key="track1_text">Started coaching the Poway Padres Special Olympics softball team alongside Nancy &amp; Doug Greenwold and bringing local families together.</p>
       </div>
       <div class="ocs__grid-cell ncs-home-track__item">
         <span class="ncs-home-track__year" data-cms-key="track2_year">2011</span>
-        <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit and produced the documentary <em>Playing with Heart</em>.</p>
+        <p data-cms-key="track2_text">Established NCSNCF as a 501(c)(3) nonprofit to advocate for adult education, jobs, caregiver respite, and independent housing.</p>
       </div>
       <div class="ocs__grid-cell ncs-home-track__item">
         <span class="ncs-home-track__year" data-cms-key="track3_year">Villa de Vida</span>
-        <p data-cms-key="track3_text">Helped champion and secure local support for Poway's 54-unit independent living community.</p>
+        <p data-cms-key="track3_text">Helped champion Poway's 54-unit independent living community on Oak Knoll Road (opened in 2020) and premiered <em>Playing with Heart</em> in 2021.</p>
       </div>
       <div class="ocs__grid-cell ncs-home-track__item">
         <span class="ncs-home-track__year" data-cms-key="track4_year">Monte Vista</span>
-        <p data-cms-key="track4_text">Advocated for the approved 60-unit housing community across from Pomerado Hospital (30 units for adults with IDD).</p>
+        <p data-cms-key="track4_text">Advocated for the unanimously approved 60-unit Wakeland Housing project on Monte Vista Road (15 units guaranteed for adults with IDD, 44 for veterans).</p>
       </div>
     </div>
     
