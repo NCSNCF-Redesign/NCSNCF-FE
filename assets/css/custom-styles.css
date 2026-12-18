@@ -40769,6 +40769,7 @@ dialog.ncs-media__modal .ncs-media__video-frame iframe {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  border: none !important;
 }
 .ncs-event-detail__details section {
   background-color: var(--panel, #5b4241);
@@ -40782,8 +40783,8 @@ dialog.ncs-media__modal .ncs-media__video-frame iframe {
   font-weight: 700;
   color: var(--pref-text-color, #ffffff) !important;
   margin: 0 0 1rem;
-  border-bottom: 1px solid var(--ui-border, rgba(247, 238, 223, 0.22));
-  padding-bottom: 0.5rem;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
 }
 .ncs-event-detail__details section p {
   font-size: 1.05rem;
@@ -44210,7 +44211,7 @@ select.ocs__input {
 .ncs-contact__newsletter,
 .ncs-home-track__item,
 .ncs-event-detail__card,
-.ncs-event-detail__details {
+.ncs-event-detail__details section {
   border: 1px solid var(--box-border, rgba(255, 255, 255, 0.24)) !important;
 }
 
