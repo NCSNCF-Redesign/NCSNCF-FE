@@ -1,6 +1,6 @@
 import { pythonURI, javaURI, fetchOptions } from './config.js';
 
-export function initInlineCMS(pageKey) {
+export function initInlineCMS(pageKey, hooks = {}) {
   let isEditing = false;
   let originalSnapshot = {};
   let activeLinkEl = null;
@@ -196,12 +196,25 @@ export function initInlineCMS(pageKey) {
         if (url) applyBgImage(el, url);
       });
 
+      if (typeof hooks.onLoad === 'function') {
+        try {
+          hooks.onLoad(data);
+        } catch (hookErr) {
+          console.error('CMS onLoad hook error:', hookErr);
+        }
+      }
+
       if (document.documentElement.classList.contains('ncs-cms-pending') && updatedImgs.length > 0) {
         await waitForCmsImages(updatedImgs, 280);
       }
       revealCmsContent();
     } catch (err) {
       console.log(`Using default static layout for ${pageKey}.`);
+      if (typeof hooks.onLoad === 'function') {
+        try {
+          hooks.onLoad({});
+        } catch (_) {}
+      }
       revealCmsContent();
     }
   }
@@ -537,6 +550,14 @@ export function initInlineCMS(pageKey) {
       closeImageModal();
     }
 
+    if (typeof hooks.onEditModeChange === 'function') {
+      try {
+        hooks.onEditModeChange(enable);
+      } catch (hookErr) {
+        console.error('CMS onEditModeChange hook error:', hookErr);
+      }
+    }
+
     if (toggleBtn) toggleBtn.style.display = enable ? 'none' : 'inline-flex';
     if (saveBtn) saveBtn.style.display = enable ? 'inline-flex' : 'none';
     if (cancelBtn) cancelBtn.style.display = enable ? 'inline-flex' : 'none';
@@ -580,6 +601,14 @@ export function initInlineCMS(pageKey) {
       payload[key] = el.dataset.cmsBgUrl || '';
     });
 
+    if (typeof hooks.onSave === 'function') {
+      try {
+        hooks.onSave(payload);
+      } catch (hookErr) {
+        console.error('CMS onSave hook error:', hookErr);
+      }
+    }
+
     try {
       const res = await fetch(`${pythonURI}/api/page-content/${pageKey}`, {
         ...fetchOptions,
@@ -600,7 +629,15 @@ export function initInlineCMS(pageKey) {
         window.localStorage.setItem(CMS_CACHE_KEY, JSON.stringify(payload));
       } catch (_) {}
 
-      setInlineEditMode(false);
+      if (typeof hooks.onCancel === 'function') {
+      try {
+        hooks.onCancel();
+      } catch (hookErr) {
+        console.error('CMS onCancel hook error:', hookErr);
+      }
+    }
+
+    setInlineEditMode(false);
       if (statusEl) {
         statusEl.textContent = 'Saved successfully!';
         setTimeout(() => { statusEl.textContent = ''; }, 3000);
@@ -646,6 +683,14 @@ export function initInlineCMS(pageKey) {
         applyBgImage(el, snap);
       }
     });
+
+    if (typeof hooks.onCancel === 'function') {
+      try {
+        hooks.onCancel();
+      } catch (hookErr) {
+        console.error('CMS onCancel hook error:', hookErr);
+      }
+    }
 
     setInlineEditMode(false);
   }
@@ -715,4 +760,10 @@ export function initInlineCMS(pageKey) {
 
   checkAdminAccess();
   loadPageContent();
+
+  return {
+    openImageModalFor,
+    applyImageHoverText,
+    isEditing: () => isEditing
+  };
 }

@@ -529,10 +529,19 @@
     gap: 0.85rem;
   }
 
-  &__edit-btn {
-    background-color: transparent !important;
-    color: var(--pref-text-color, #ffffff) !important;
-    border: 2px solid var(--pref-text-color, #ffffff) !important;
+  &__edit-btn,
+  #editSurveyAnswersBtn.ncs-survey__edit-btn {
+    background-color: #ffffff !important;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    border: 2px solid #ffffff !important;
+    font-weight: 700 !important;
+
+    &:hover,
+    &:focus-visible {
+      background-color: #f3ecea !important;
+      color: var(--pref-btn-ink, #3e2b2a) !important;
+      border-color: #f3ecea !important;
+    }
   }
 
   &__status {

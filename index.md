@@ -52,10 +52,10 @@ show_reading_time: false
 
 <!-- Full-width wrapper for the lower sections -->
 <div class="ncs-home-band">
-  <div class="ncs-home-wrap">
+  <div class="ncs-home-wrap" id="ncs-home-sections-root">
 
     <!-- Founder's 25-Year Story (Full-Bleed Band with Scrapbook Collage) -->
-    <section class="ncs-home-story" aria-labelledby="home-story-heading">
+    <section class="ncs-home-story" data-home-section="story" data-section-label="Founder's 25-Year Story" aria-labelledby="home-story-heading">
       <div class="ncs-home-story__inner">
         <div class="ncs-home-story__grid">
           <div class="ncs-home-story__media ncs-home-story__collage" aria-label="Founder and community scrapbook photos">
@@ -107,8 +107,9 @@ show_reading_time: false
     </section>
 
     <!-- What We Focus On: Specific, Plainspoken Pillars -->
-    <h2 data-cms-key="what_we_do_heading" class="ncs-home-h2">What We Focus On</h2>
-    <div class="ocs_grid">
+    <section class="ncs-home-section-block" data-home-section="pillars" data-section-label="What We Focus On" aria-labelledby="home-pillars-heading">
+      <h2 id="home-pillars-heading" data-cms-key="what_we_do_heading" class="ncs-home-h2">What We Focus On</h2>
+      <div class="ocs_grid" data-home-grid="pillars">
 
       <!-- Pillar 1 -->
       <div class="ocs_grid-cell ocs_grid-cell--accent">
@@ -145,12 +146,13 @@ show_reading_time: false
           <a data-cms-key="pillar3_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/resources/">Browse Community Resources &rarr;</a>
         </div>
       </div>
-    </div>
+      </div>
+    </section>
 
     <!-- Community Partners: Unified Social Club & Poway PASS -->
-    <section class="ncs-home-partners" aria-labelledby="home-partners-heading">
+    <section class="ncs-home-partners ncs-home-section-block" data-home-section="partners" data-section-label="Community Groups &amp; Partners" aria-labelledby="home-partners-heading">
       <h2 id="home-partners-heading" data-cms-key="partners_heading" class="ncs-home-h2">Community Groups We Love &amp; Partner With</h2>
-      <div class="ocs_grid ncs-home-partners__grid">
+      <div class="ocs_grid ncs-home-partners__grid" data-home-grid="partners">
         <article class="ocs_grid-cell ncs-home-partner-card">
           <img
             data-cms-img="partner_usc_img"
@@ -200,28 +202,35 @@ show_reading_time: false
     </section>
 
     <!-- Dynamic Community Milestones -->
-    <div class="ncs-home-row-head">
-      <h2 data-cms-key="milestones_heading">Community Milestones</h2>
-      <a data-cms-key="milestones_link" data-cms-link="true" href="{{ site.baseurl }}/about/#milestones-container">View &amp; Manage All &rarr;</a>
-    </div>
-
-    <div id="home-milestones-container" class="ncs-home-milestones">
-      <div class="ocs_card ocs_card--status">
-        Loading community milestones...
+    <section class="ncs-home-section-block" data-home-section="milestones" data-section-label="Community Milestones" aria-labelledby="home-milestones-heading">
+      <div class="ncs-home-row-head">
+        <h2 id="home-milestones-heading" data-cms-key="milestones_heading">Community Milestones</h2>
+        <a data-cms-key="milestones_link" data-cms-link="true" href="{{ site.baseurl }}/about/#milestones-container">View &amp; Manage All &rarr;</a>
       </div>
-    </div>
+
+      <div id="home-milestones-container" class="ncs-home-milestones">
+        <div class="ocs_card ocs_card--status">
+          Loading community milestones...
+        </div>
+      </div>
+    </section>
 
     <!-- Dynamic Events Section -->
-    <div class="ncs-home-row-head">
-      <h2 data-cms-key="events_heading">Upcoming Events &amp; Gatherings</h2>
-      <a data-cms-key="events_link" data-cms-link="true" href="{{ site.baseurl }}/calendar/">View Full Calendar &rarr;</a>
-    </div>
+    <section class="ncs-home-section-block" data-home-section="events" data-section-label="Upcoming Events &amp; Gatherings" aria-labelledby="home-events-heading">
+      <div class="ncs-home-row-head">
+        <h2 id="home-events-heading" data-cms-key="events_heading">Upcoming Events &amp; Gatherings</h2>
+        <a data-cms-key="events_link" data-cms-link="true" href="{{ site.baseurl }}/calendar/">View Full Calendar &rarr;</a>
+      </div>
 
-    <div class="ocs_grid ocs_grid--events" id="recent-events-grid">
-      <div class="ocs_grid-cell ocs_grid-cell--header">Loading Events...</div>
-    </div>
+      <div class="ocs_grid ocs_grid--events" id="recent-events-grid">
+        <div class="ocs_grid-cell ocs_grid-cell--header">Loading Events...</div>
+      </div>
+    </section>
 
   </div>
+
+  <!-- Admin-only Elementor-style Widget Dock (shown only in Edit Mode) -->
+  <div id="home-builder-dock" class="ncs-home-wrap ncs-builder-dock" hidden aria-label="Add page sections and widgets"></div>
 </div>
 
 <!-- Floating Inline Admin Toolbar (Hidden until Admin Role is verified) -->

@@ -415,44 +415,59 @@ html.ncs-cms-pending #main-content {
 
   .ncs-cms-img-hover-overlay {
     position: absolute;
-    inset: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: flex-start;
-    padding: 1rem 1.15rem;
-    background: linear-gradient(
-      to top,
-      rgba(28, 18, 18, 0.92) 0%,
-      rgba(28, 18, 18, 0.72) 55%,
-      rgba(28, 18, 18, 0.2) 100%
-    );
-    color: #ffffff !important;
+    padding: 0.55rem 0.9rem;
+    background: rgba(251, 247, 247, 0.88);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: var(--pref-btn-ink, #3e2b2a) !important;
     opacity: 0;
+    transform: translateY(6px);
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
     box-sizing: border-box;
     text-align: left;
   }
 
   .ncs-cms-img-hover-text {
     display: block;
-    color: #ffffff !important;
-    font-size: 0.96rem;
+    color: var(--pref-btn-ink, #3e2b2a) !important;
+    font-size: 0.9rem;
     font-weight: 600;
-    line-height: 1.45;
+    line-height: 1.38;
     white-space: pre-line;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    text-shadow: none;
   }
 
   &:hover .ncs-cms-img-hover-overlay,
   &:focus .ncs-cms-img-hover-overlay,
   &:focus-within .ncs-cms-img-hover-overlay {
     opacity: 1;
+    transform: translateY(0);
   }
 
   &:hover > img {
     transform: scale(1.02);
   }
+}
+
+html.user-theme-active .ncs-cms-img-hover-wrap .ncs-cms-img-hover-overlay,
+html.user-theme-active .ncs-cms-img-hover-wrap .ncs-cms-img-hover-text {
+  color: var(--pref-btn-ink, #3e2b2a) !important;
+}
+
+html.user-theme-active button#editSurveyAnswersBtn.ncs-survey__edit-btn,
+html.user-theme-active #editSurveyAnswersBtn {
+  background-color: #ffffff !important;
+  color: var(--pref-btn-ink, #3e2b2a) !important;
+  border: 2px solid #ffffff !important;
+  font-weight: 700 !important;
 }
 
 // Match CMS Image Modal fields to the site's light brown background without glow

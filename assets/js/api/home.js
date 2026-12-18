@@ -1,5 +1,6 @@
 import { pythonURI, fetchOptions, baseurl } from '../api/config.js';
 import { initInlineCMS } from './inline_cms.js';
+import { createHomeBuilder } from './home-builder.js';
 
 const FALLBACK_EVENTS = [
   {
@@ -36,31 +37,46 @@ const FALLBACK_EVENTS = [
   }
 ];
 
-async function loadRecentEvents() {
-  const gridContainer = document.getElementById("recent-events-grid");
-  if (!gridContainer) return;
+let eventsPromise = null;
+let milestonesPromise = null;
 
-  try {
-    const response = await fetch(`${pythonURI}/api/events`, fetchOptions);
-    if (!response.ok) throw new Error(`HTTP Error status: ${response.status}`);
-    const events = await response.json();
-    if (Array.isArray(events) && events.length > 0) {
-      renderEvents(events.slice(0, 4));
-    } else {
-      renderEvents(FALLBACK_EVENTS);
-    }
-  } catch (error) {
-    console.warn("Using fallback events:", error);
-    renderEvents(FALLBACK_EVENTS);
+function fetchEventsData() {
+  if (!eventsPromise) {
+    eventsPromise = fetch(`${pythonURI}/api/events`, fetchOptions)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP Error status: ${res.status}`);
+        return res.json();
+      })
+      .then((events) => (Array.isArray(events) && events.length > 0 ? events : FALLBACK_EVENTS))
+      .catch((err) => {
+        console.warn("Using fallback events:", err);
+        return FALLBACK_EVENTS;
+      });
   }
+  return eventsPromise;
 }
 
-function renderEvents(list) {
-  const gridContainer = document.getElementById("recent-events-grid");
+function fetchMilestonesData() {
+  if (!milestonesPromise) {
+    milestonesPromise = fetch(`${pythonURI}/api/milestones`, fetchOptions)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP Error status: ${res.status}`);
+        return res.json();
+      })
+      .then((list) => (Array.isArray(list) ? list : []))
+      .catch((err) => {
+        console.error('Error loading home milestones:', err);
+        return null;
+      });
+  }
+  return milestonesPromise;
+}
+
+function renderEventsInto(gridContainer, list) {
   if (!gridContainer) return;
   gridContainer.innerHTML = "";
 
-  list.forEach((evt, index) => {
+  list.forEach((evt) => {
     const cell = document.createElement("div");
     cell.className = "ocs_grid-cell";
     cell.style.padding = "2rem";
@@ -101,65 +117,81 @@ function renderEvents(list) {
   });
 }
 
-async function loadHomeMilestones() {
-  const container = document.getElementById('home-milestones-container');
+async function renderEventCardsInto(gridContainer, limit = 4) {
+  if (!gridContainer) return;
+  const events = await fetchEventsData();
+  renderEventsInto(gridContainer, events.slice(0, Math.max(1, Number(limit) || 4)));
+}
+
+async function renderMilestonesInto(container, limit = 1) {
   if (!container) return;
+  const milestones = await fetchMilestonesData();
 
-  try {
-    const res = await fetch(`${pythonURI}/api/milestones`, fetchOptions);
-    if (!res.ok) throw new Error(`HTTP Error status: ${res.status}`);
-    const milestones = await res.json();
-
-    if (!Array.isArray(milestones) || milestones.length === 0) {
-      container.innerHTML = `
-        <div class="ocs_card ocs_card--status">
-          No community milestones found yet.
-        </div>`;
-      return;
-    }
-
-    container.innerHTML = '';
-
-    milestones.slice(0, 1).forEach((m, index) => {
-      const isReverse = index % 2 === 1;
-      const flexDir = isReverse ? 'row-reverse' : 'row';
-
-      const mediaHTML = m.image_url
-        ? `<div class="ncs-milestone-row__col">
-             <img src="${m.image_url}" alt="${m.title}" class="ncs-milestone-row__img">
-           </div>`
-        : `<div class="ncs-milestone-row__col ncs-milestone-row__placeholder">
-             <span>${m.title}</span>
-           </div>`;
-
-      const card = document.createElement('div');
-      card.className = 'ocs_card';
-      card.style.cssText = `padding: 3rem; border-radius: 12px; display: flex; flex-wrap: wrap; flex-direction: ${flexDir}; gap: 3rem; align-items: center; background-color: var(--panel, #5b4241); box-shadow: 0 6px 20px rgba(0,0,0,0.2);`;
-      card.innerHTML = `
-        <div class="ncs-milestone-row__col">
-          <h3 class="ncs-milestone-row__title">
-            ${m.title}<br>
-            <span>(${m.year})</span>
-          </h3>
-          <p class="ocs_description ncs-milestone-row__desc">
-            ${m.description}
-          </p>
-        </div>
-        ${mediaHTML}
-      `;
-      container.appendChild(card);
-    });
-  } catch (err) {
-    console.error('Error loading home milestones:', err);
+  if (milestones === null) {
     container.innerHTML = `
       <div class="ocs_card ocs_card--status">
         Unable to load community milestones from server.
       </div>`;
+    return;
   }
+
+  if (milestones.length === 0) {
+    container.innerHTML = `
+      <div class="ocs_card ocs_card--status">
+        No community milestones found yet.
+      </div>`;
+    return;
+  }
+
+  const subset = limit === 'all' ? milestones : milestones.slice(0, Math.max(1, Number(limit) || 1));
+  container.innerHTML = '';
+
+  subset.forEach((m, index) => {
+    const isReverse = index % 2 === 1;
+    const flexDir = isReverse ? 'row-reverse' : 'row';
+
+    const mediaHTML = m.image_url
+      ? `<div class="ncs-milestone-row__col">
+           <img src="${m.image_url}" alt="${m.title}" class="ncs-milestone-row__img">
+         </div>`
+      : `<div class="ncs-milestone-row__col ncs-milestone-row__placeholder">
+           <span>${m.title}</span>
+         </div>`;
+
+    const card = document.createElement('div');
+    card.className = 'ocs_card';
+    card.style.cssText = `padding: 3rem; border-radius: 12px; display: flex; flex-wrap: wrap; flex-direction: ${flexDir}; gap: 3rem; align-items: center; background-color: var(--panel, #5b4241); box-shadow: 0 6px 20px rgba(0,0,0,0.2);`;
+    card.innerHTML = `
+      <div class="ncs-milestone-row__col">
+        <h3 class="ncs-milestone-row__title">
+          ${m.title}<br>
+          <span>(${m.year})</span>
+        </h3>
+        <p class="ocs_description ncs-milestone-row__desc">
+          ${m.description}
+        </p>
+      </div>
+      ${mediaHTML}
+    `;
+    container.appendChild(card);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initInlineCMS('home');
-  loadRecentEvents();
-  loadHomeMilestones();
+  let cmsController = null;
+  const builder = createHomeBuilder({
+    renderEventCardsInto,
+    renderMilestonesInto,
+    getCmsController: () => cmsController
+  });
+
+  cmsController = initInlineCMS('home', {
+    onLoad: (data) => builder.onLoad(data),
+    onEditModeChange: (isEditing) => builder.onEditModeChange(isEditing),
+    onSave: (payload) => builder.onSave(payload),
+    onCancel: () => builder.onCancel()
+  });
+
+  renderEventCardsInto(document.getElementById("recent-events-grid"), 4);
+  renderMilestonesInto(document.getElementById("home-milestones-container"), 1);
 });
