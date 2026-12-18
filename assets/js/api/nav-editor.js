@@ -163,7 +163,9 @@ function initNavEditor() {
       });
 
       row.querySelectorAll('.ncs-nav-editor__order-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           const delta = Number(btn.dataset.move);
           const target = index + delta;
           if (target < 0 || target >= draftItems.length) return;
@@ -171,16 +173,27 @@ function initNavEditor() {
           draftItems.splice(target, 0, moved);
           renderNavbar(draftItems);
           renderEditorRows();
+          const movedRow = listEl.querySelector(`.ncs-nav-editor__row[data-index="${target}"]`);
+          const sameDirBtn = movedRow?.querySelector(`.ncs-nav-editor__order-btn[data-move="${delta}"]`);
+          if (sameDirBtn && !sameDirBtn.disabled) {
+            sameDirBtn.focus();
+          } else {
+            movedRow?.querySelector('.ncs-nav-editor__order-btn:not(:disabled)')?.focus();
+          }
         });
       });
 
-      ctaBtn?.addEventListener('click', () => {
+      ctaBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         draftItems[index].isCta = !draftItems[index].isCta;
         renderNavbar(draftItems);
         renderEditorRows();
       });
 
-      delBtn?.addEventListener('click', () => {
+      delBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         if (draftItems.length <= 1) return;
         draftItems.splice(index, 1);
         renderNavbar(draftItems);
@@ -344,11 +357,25 @@ function initNavEditor() {
     }
   });
 
-  closeBtn?.addEventListener('click', () => closeEditor(true));
-  cancelBtn?.addEventListener('click', () => closeEditor(true));
-  saveBtn?.addEventListener('click', saveNavChanges);
+  popover?.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
 
-  addBtn?.addEventListener('click', () => {
+  closeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeEditor(true);
+  });
+  cancelBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeEditor(true);
+  });
+  saveBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    saveNavChanges();
+  });
+
+  addBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     draftItems.push({
       id: `nav_${Date.now()}`,
       title: 'New Link',
@@ -361,7 +388,8 @@ function initNavEditor() {
     inputs?.[inputs.length - 1]?.focus();
   });
 
-  resetBtn?.addEventListener('click', () => {
+  resetBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     draftItems = DEFAULT_NAV_ITEMS.map((item) => ({ ...item }));
     renderNavbar(draftItems);
     renderEditorRows();
@@ -376,6 +404,8 @@ function initNavEditor() {
 
   document.addEventListener('click', (e) => {
     if (!isOpen || !popover || !triggerBtn) return;
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    if (path.includes(popover) || path.includes(triggerBtn)) return;
     if (!popover.contains(e.target) && !triggerBtn.contains(e.target)) {
       closeEditor(true);
     }

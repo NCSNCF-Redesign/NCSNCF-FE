@@ -28,6 +28,49 @@
       }
     });
 
+    function applyHoverText(img, rawText) {
+      var text = String(rawText || '').trim();
+      img.dataset.cmsHoverText = text;
+      var existingWrap = (img.parentElement && img.parentElement.classList.contains('ncs-cms-img-hover-wrap'))
+        ? img.parentElement
+        : null;
+      if (!text) {
+        if (existingWrap) {
+          var ov = existingWrap.querySelector('.ncs-cms-img-hover-overlay');
+          if (ov) ov.remove();
+          if (existingWrap.parentNode) existingWrap.parentNode.insertBefore(img, existingWrap);
+          existingWrap.remove();
+        }
+        return;
+      }
+      var wrap = existingWrap;
+      if (!wrap) {
+        wrap = document.createElement('span');
+        wrap.className = 'ncs-cms-img-hover-wrap';
+        if (img.classList.contains('ncs-home-pillar-img')) {
+          wrap.classList.add('ncs-cms-img-hover-wrap--pillar');
+        }
+        wrap.setAttribute('tabindex', '0');
+        var radius = window.getComputedStyle(img).borderRadius;
+        if (radius && radius !== '0px') {
+          wrap.style.borderRadius = radius;
+        }
+        if (img.parentNode) img.parentNode.insertBefore(wrap, img);
+        wrap.appendChild(img);
+      }
+      var overlay = wrap.querySelector('.ncs-cms-img-hover-overlay');
+      if (!overlay) {
+        overlay = document.createElement('span');
+        overlay.className = 'ncs-cms-img-hover-overlay';
+        var inner = document.createElement('span');
+        inner.className = 'ncs-cms-img-hover-text';
+        overlay.appendChild(inner);
+        wrap.appendChild(overlay);
+      }
+      var textEl = overlay.querySelector('.ncs-cms-img-hover-text');
+      if (textEl) textEl.textContent = text;
+    }
+
     document.querySelectorAll('[data-cms-img]').forEach(function (img) {
       var key = img.getAttribute('data-cms-img');
       var saved = data[key];
@@ -39,6 +82,9 @@
         }
         if (typeof saved === 'object' && saved.alt !== undefined) {
           img.setAttribute('alt', saved.alt);
+        }
+        if (typeof saved === 'object' && saved.hoverText) {
+          applyHoverText(img, saved.hoverText);
         }
       } else if (img.dataset.cmsFallbackSrc && img.getAttribute('src') === TRANSPARENT_PX) {
         img.setAttribute('src', img.dataset.cmsFallbackSrc);

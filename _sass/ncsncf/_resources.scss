@@ -585,13 +585,48 @@
     grid-column: 1 / -1;
   }
 
-  input {
-    padding: 0.6rem 0.75rem;
-    border: 1px solid var(--field-border, rgba(255, 255, 255, 0.25));
+  input,
+  select,
+  textarea {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     border-radius: 8px;
     font-size: 0.95rem;
-    color: var(--pref-text-color, #ffffff);
-    background-color: var(--pref-bg-color, #6b5857);
+    color: var(--pref-text-color, #ffffff) !important;
+    background-color: var(--pref-bg-color, #63504f) !important;
+    background-image: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+html.user-theme-active #admin-add-resource-panel input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+html.user-theme-active #admin-add-resource-panel select,
+html.user-theme-active #admin-add-resource-panel textarea,
+html.user-theme-active #add-resource-form input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+html.user-theme-active #add-resource-form select,
+html.user-theme-active #add-resource-form textarea,
+#admin-add-resource-panel input:not([type="checkbox"]):not([type="radio"]),
+#admin-add-resource-panel select,
+#admin-add-resource-panel textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+  box-shadow: none !important;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background-color: var(--pref-bg-color, #63504f) !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pref-text-color, #ffffff) !important;
+    outline-offset: 2px !important;
   }
 }
 

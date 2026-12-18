@@ -123,10 +123,11 @@
 
       input, select, textarea {
         padding: 0.7rem 0.9rem;
-        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
         border-radius: 8px;
         font-size: 0.95rem;
-        background: color-mix(in srgb, var(--pref-bg-color, #63504f) 82%, var(--pref-text-color, #ffffff) 18%) !important;
+        background-color: var(--pref-bg-color, #63504f) !important;
+        background-image: none !important;
         color: var(--pref-text-color, #ffffff) !important;
         caret-color: var(--pref-text-color, #ffffff);
         font-family: inherit;
@@ -141,11 +142,15 @@
         &:hover,
         &:focus,
         &:focus-visible {
-          outline: 2px solid $media-ink-bright !important;
-          outline-offset: 2px !important;
+          background-color: var(--pref-bg-color, #63504f) !important;
           border-color: $media-accent !important;
           box-shadow: none !important;
           filter: none !important;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $media-ink-bright !important;
+          outline-offset: 2px !important;
         }
 
         option {
@@ -823,12 +828,44 @@ html.user-theme-active .ncs-media {
     background-color: color-mix(in srgb, var(--panel, #5b4241) 92%, var(--pref-text-color, #ffffff) 8%) !important;
   }
 
-  .ncs-media__admin-panel input,
+  .ncs-media__admin-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   .ncs-media__admin-panel select,
   .ncs-media__admin-panel textarea {
-    background-color: color-mix(in srgb, var(--pref-bg-color, #63504f) 82%, var(--pref-text-color, #ffffff) 18%) !important;
+    background-color: var(--pref-bg-color, #63504f) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     filter: none !important;
     box-shadow: none !important;
+  }
+}
+
+html.user-theme-active #media-admin-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.user-theme-active #media-admin-panel select,
+html.user-theme-active #media-admin-panel textarea,
+html.user-theme-active #media-sources-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.user-theme-active #media-sources-panel select,
+html.user-theme-active #media-sources-panel textarea,
+#media-admin-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#media-admin-panel select,
+#media-admin-panel textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+  box-shadow: none !important;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background-color: var(--pref-bg-color, #63504f) !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pref-text-color, #ffffff) !important;
+    outline-offset: 2px !important;
   }
 }
 

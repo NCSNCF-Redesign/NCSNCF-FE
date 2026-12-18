@@ -39364,13 +39364,76 @@ html.user-theme-active #event-details-dialog span.ncs-category-pill--other {
 .ncs-form-group--full {
   grid-column: 1/-1;
 }
-.ncs-form-group input {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--field-border, rgba(255, 255, 255, 0.25));
+.ncs-form-group input,
+.ncs-form-group select,
+.ncs-form-group textarea {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: 8px;
   font-size: 0.95rem;
-  color: var(--pref-text-color, #ffffff);
-  background-color: var(--pref-bg-color, #6b5857);
+  color: var(--pref-text-color, #ffffff) !important;
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+html.user-theme-active #admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
+html.user-theme-active #admin-add-resource-panel select,
+html.user-theme-active #admin-add-resource-panel textarea,
+html.user-theme-active #add-resource-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
+html.user-theme-active #add-resource-form select,
+html.user-theme-active #add-resource-form textarea,
+#admin-add-resource-panel input:not([type=checkbox]):not([type=radio]),
+#admin-add-resource-panel select,
+#admin-add-resource-panel textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html.user-theme-active #admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):hover, html.user-theme-active #admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus, html.user-theme-active #admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible,
+html.user-theme-active #admin-add-resource-panel select:hover,
+html.user-theme-active #admin-add-resource-panel select:focus,
+html.user-theme-active #admin-add-resource-panel select:focus-visible,
+html.user-theme-active #admin-add-resource-panel textarea:hover,
+html.user-theme-active #admin-add-resource-panel textarea:focus,
+html.user-theme-active #admin-add-resource-panel textarea:focus-visible,
+html.user-theme-active #add-resource-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):hover,
+html.user-theme-active #add-resource-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus,
+html.user-theme-active #add-resource-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible,
+html.user-theme-active #add-resource-form select:hover,
+html.user-theme-active #add-resource-form select:focus,
+html.user-theme-active #add-resource-form select:focus-visible,
+html.user-theme-active #add-resource-form textarea:hover,
+html.user-theme-active #add-resource-form textarea:focus,
+html.user-theme-active #add-resource-form textarea:focus-visible,
+#admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):hover,
+#admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):focus,
+#admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):focus-visible,
+#admin-add-resource-panel select:hover,
+#admin-add-resource-panel select:focus,
+#admin-add-resource-panel select:focus-visible,
+#admin-add-resource-panel textarea:hover,
+#admin-add-resource-panel textarea:focus,
+#admin-add-resource-panel textarea:focus-visible {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html.user-theme-active #admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible,
+html.user-theme-active #admin-add-resource-panel select:focus-visible,
+html.user-theme-active #admin-add-resource-panel textarea:focus-visible,
+html.user-theme-active #add-resource-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible,
+html.user-theme-active #add-resource-form select:focus-visible,
+html.user-theme-active #add-resource-form textarea:focus-visible,
+#admin-add-resource-panel input:not([type=checkbox]):not([type=radio]):focus-visible,
+#admin-add-resource-panel select:focus-visible,
+#admin-add-resource-panel textarea:focus-visible {
+  outline: 2px solid var(--pref-text-color, #ffffff) !important;
+  outline-offset: 2px !important;
 }
 
 .ncs-form-actions {
@@ -39760,10 +39823,11 @@ html.user-theme-active #event-details-dialog span.ncs-category-pill--other {
 }
 .ncs-media__admin-panel .ncs-media-group input, .ncs-media__admin-panel .ncs-media-group select, .ncs-media__admin-panel .ncs-media-group textarea {
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: 8px;
   font-size: 0.95rem;
-  background: color-mix(in srgb, var(--pref-bg-color, #63504f) 82%, var(--pref-text-color, #ffffff) 18%) !important;
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
   color: var(--pref-text-color, #ffffff) !important;
   caret-color: var(--pref-text-color, #ffffff);
   font-family: inherit;
@@ -39775,11 +39839,14 @@ html.user-theme-active #event-details-dialog span.ncs-category-pill--other {
   opacity: 0.85;
 }
 .ncs-media__admin-panel .ncs-media-group input:hover, .ncs-media__admin-panel .ncs-media-group input:focus, .ncs-media__admin-panel .ncs-media-group input:focus-visible, .ncs-media__admin-panel .ncs-media-group select:hover, .ncs-media__admin-panel .ncs-media-group select:focus, .ncs-media__admin-panel .ncs-media-group select:focus-visible, .ncs-media__admin-panel .ncs-media-group textarea:hover, .ncs-media__admin-panel .ncs-media-group textarea:focus, .ncs-media__admin-panel .ncs-media-group textarea:focus-visible {
-  outline: 2px solid var(--pref-text-color, #ffffff) !important;
-  outline-offset: 2px !important;
+  background-color: var(--pref-bg-color, #63504f) !important;
   border-color: var(--pref-accent-color, #fbf7f7) !important;
   box-shadow: none !important;
   filter: none !important;
+}
+.ncs-media__admin-panel .ncs-media-group input:focus-visible, .ncs-media__admin-panel .ncs-media-group select:focus-visible, .ncs-media__admin-panel .ncs-media-group textarea:focus-visible {
+  outline: 2px solid var(--pref-text-color, #ffffff) !important;
+  outline-offset: 2px !important;
 }
 .ncs-media__admin-panel .ncs-media-group input option, .ncs-media__admin-panel .ncs-media-group select option, .ncs-media__admin-panel .ncs-media-group textarea option {
   background-color: var(--panel, #5b4241);
@@ -40371,15 +40438,75 @@ html.user-theme-active .ncs-media .ncs-media__card:hover,
 html.user-theme-active .ncs-media .ncs-media__card--featured:hover {
   background-color: color-mix(in srgb, var(--panel, #5b4241) 92%, var(--pref-text-color, #ffffff) 8%) !important;
 }
-.ncs-media .ncs-media__admin-panel input,
+.ncs-media .ncs-media__admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]),
 .ncs-media .ncs-media__admin-panel select,
 .ncs-media .ncs-media__admin-panel textarea,
-html.user-theme-active .ncs-media .ncs-media__admin-panel input,
+html.user-theme-active .ncs-media .ncs-media__admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]),
 html.user-theme-active .ncs-media .ncs-media__admin-panel select,
 html.user-theme-active .ncs-media .ncs-media__admin-panel textarea {
-  background-color: color-mix(in srgb, var(--pref-bg-color, #63504f) 82%, var(--pref-text-color, #ffffff) 18%) !important;
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   filter: none !important;
   box-shadow: none !important;
+}
+
+html.user-theme-active #media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]),
+html.user-theme-active #media-admin-panel select,
+html.user-theme-active #media-admin-panel textarea,
+html.user-theme-active #media-sources-panel input:not([type=checkbox]):not([type=radio]):not([type=file]),
+html.user-theme-active #media-sources-panel select,
+html.user-theme-active #media-sources-panel textarea,
+#media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#media-admin-panel select,
+#media-admin-panel textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html.user-theme-active #media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):hover, html.user-theme-active #media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus, html.user-theme-active #media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus-visible,
+html.user-theme-active #media-admin-panel select:hover,
+html.user-theme-active #media-admin-panel select:focus,
+html.user-theme-active #media-admin-panel select:focus-visible,
+html.user-theme-active #media-admin-panel textarea:hover,
+html.user-theme-active #media-admin-panel textarea:focus,
+html.user-theme-active #media-admin-panel textarea:focus-visible,
+html.user-theme-active #media-sources-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):hover,
+html.user-theme-active #media-sources-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,
+html.user-theme-active #media-sources-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus-visible,
+html.user-theme-active #media-sources-panel select:hover,
+html.user-theme-active #media-sources-panel select:focus,
+html.user-theme-active #media-sources-panel select:focus-visible,
+html.user-theme-active #media-sources-panel textarea:hover,
+html.user-theme-active #media-sources-panel textarea:focus,
+html.user-theme-active #media-sources-panel textarea:focus-visible,
+#media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):hover,
+#media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,
+#media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus-visible,
+#media-admin-panel select:hover,
+#media-admin-panel select:focus,
+#media-admin-panel select:focus-visible,
+#media-admin-panel textarea:hover,
+#media-admin-panel textarea:focus,
+#media-admin-panel textarea:focus-visible {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html.user-theme-active #media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus-visible,
+html.user-theme-active #media-admin-panel select:focus-visible,
+html.user-theme-active #media-admin-panel textarea:focus-visible,
+html.user-theme-active #media-sources-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus-visible,
+html.user-theme-active #media-sources-panel select:focus-visible,
+html.user-theme-active #media-sources-panel textarea:focus-visible,
+#media-admin-panel input:not([type=checkbox]):not([type=radio]):not([type=file]):focus-visible,
+#media-admin-panel select:focus-visible,
+#media-admin-panel textarea:focus-visible {
+  outline: 2px solid var(--pref-text-color, #ffffff) !important;
+  outline-offset: 2px !important;
 }
 
 dialog.ncs-media__modal {
@@ -40702,22 +40829,29 @@ dialog.ncs-media__modal .ncs-media__video-frame iframe {
 .ncs-event-detail__rsvp-card .form-group input, .ncs-event-detail__rsvp-card .form-group select, .ncs-event-detail__rsvp-card .form-group textarea {
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  border: 1px solid var(--field-border, var(--ui-border)) !important;
-  background: var(--pref-bg-color, #653f3f) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
   color: var(--pref-text-color, #ffffff) !important;
   caret-color: var(--pref-text-color, #ffffff);
   font-family: inherit;
   font-size: 0.95rem;
+  filter: none !important;
+  box-shadow: none !important;
 }
 .ncs-event-detail__rsvp-card .form-group input::placeholder, .ncs-event-detail__rsvp-card .form-group select::placeholder, .ncs-event-detail__rsvp-card .form-group textarea::placeholder {
   color: var(--text-muted, #e8dfdf) !important;
   opacity: 0.85;
 }
+.ncs-event-detail__rsvp-card .form-group input:hover, .ncs-event-detail__rsvp-card .form-group input:focus, .ncs-event-detail__rsvp-card .form-group input:focus-visible, .ncs-event-detail__rsvp-card .form-group select:hover, .ncs-event-detail__rsvp-card .form-group select:focus, .ncs-event-detail__rsvp-card .form-group select:focus-visible, .ncs-event-detail__rsvp-card .form-group textarea:hover, .ncs-event-detail__rsvp-card .form-group textarea:focus, .ncs-event-detail__rsvp-card .form-group textarea:focus-visible {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  border-color: var(--pref-accent-color, #fde047) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
 .ncs-event-detail__rsvp-card .form-group input:focus-visible, .ncs-event-detail__rsvp-card .form-group select:focus-visible, .ncs-event-detail__rsvp-card .form-group textarea:focus-visible {
-  outline: 3px solid var(--pref-text-color, #ffffff) !important;
+  outline: 2px solid var(--pref-text-color, #ffffff) !important;
   outline-offset: 2px !important;
-  border-color: var(--pref-accent-color, #fde047);
-  box-shadow: 0 0 0 5px var(--panel-mid, #5b4241);
 }
 .ncs-event-detail__rsvp-card .form-row {
   display: grid;
@@ -40815,6 +40949,49 @@ dialog.ncs-media__modal .ncs-media__video-frame iframe {
 html.user-theme-active .ncs-event-detail #event-category-badge.ncs-event-detail__category,
 html.user-theme-active span.ncs-event-detail__category:not(#event-past-badge) {
   color: #111827 !important;
+}
+
+html.user-theme-active #rsvp-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),
+html.user-theme-active #rsvp-form select,
+html.user-theme-active #rsvp-form textarea,
+#rsvp-form input:not([type=checkbox]):not([type=radio]),
+#rsvp-form select,
+#rsvp-form textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html.user-theme-active #rsvp-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):hover, html.user-theme-active #rsvp-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus, html.user-theme-active #rsvp-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible,
+html.user-theme-active #rsvp-form select:hover,
+html.user-theme-active #rsvp-form select:focus,
+html.user-theme-active #rsvp-form select:focus-visible,
+html.user-theme-active #rsvp-form textarea:hover,
+html.user-theme-active #rsvp-form textarea:focus,
+html.user-theme-active #rsvp-form textarea:focus-visible,
+#rsvp-form input:not([type=checkbox]):not([type=radio]):hover,
+#rsvp-form input:not([type=checkbox]):not([type=radio]):focus,
+#rsvp-form input:not([type=checkbox]):not([type=radio]):focus-visible,
+#rsvp-form select:hover,
+#rsvp-form select:focus,
+#rsvp-form select:focus-visible,
+#rsvp-form textarea:hover,
+#rsvp-form textarea:focus,
+#rsvp-form textarea:focus-visible {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html.user-theme-active #rsvp-form input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible,
+html.user-theme-active #rsvp-form select:focus-visible,
+html.user-theme-active #rsvp-form textarea:focus-visible,
+#rsvp-form input:not([type=checkbox]):not([type=radio]):focus-visible,
+#rsvp-form select:focus-visible,
+#rsvp-form textarea:focus-visible {
+  outline: 2px solid var(--pref-text-color, #ffffff) !important;
+  outline-offset: 2px !important;
 }
 
 .ncsncf__accessibility {
@@ -43475,7 +43652,7 @@ html.user-theme-active .ncs-tts-bar button.ncs-tts-bar__btn[aria-pressed=true] s
 .site-header .ncs-nav-items {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 1.05rem;
 }
@@ -43767,17 +43944,17 @@ html.user-theme-active .ncs-tts-bar button.ncs-tts-bar__btn[aria-pressed=true] s
   margin: 0 auto !important;
   display: flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 2rem !important;
+  justify-content: center !important;
+  gap: 1.75rem !important;
 }
 .site-header .site-nav {
-  flex: 1 1 auto !important;
+  flex: 0 1 auto !important;
 }
 @media (min-width: 601px) {
   .site-header .site-nav .trigger {
     display: flex !important;
     align-items: center !important;
-    justify-content: flex-end !important;
+    justify-content: center !important;
     gap: 1.15rem !important;
     width: 100%;
   }
@@ -44059,4 +44236,67 @@ html.user-theme-active .site-header a.ncs-nav-donate:focus,
 
 html.ncs-cms-pending #main-content {
   visibility: hidden !important;
+}
+
+.ncs-cms-img-hover-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  line-height: 0;
+}
+.ncs-cms-img-hover-wrap--pillar {
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+.ncs-cms-img-hover-wrap--pillar .ncs-home-pillar-img {
+  margin-bottom: 0 !important;
+}
+.ncs-cms-img-hover-wrap > img {
+  display: block;
+  width: 100%;
+  transition: transform 0.25s ease;
+}
+.ncs-cms-img-hover-wrap .ncs-cms-img-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(to top, rgba(28, 18, 18, 0.92) 0%, rgba(28, 18, 18, 0.72) 55%, rgba(28, 18, 18, 0.2) 100%);
+  color: #ffffff !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  box-sizing: border-box;
+  text-align: left;
+}
+.ncs-cms-img-hover-wrap .ncs-cms-img-hover-text {
+  display: block;
+  color: #ffffff !important;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: pre-line;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.ncs-cms-img-hover-wrap:hover .ncs-cms-img-hover-overlay, .ncs-cms-img-hover-wrap:focus .ncs-cms-img-hover-overlay, .ncs-cms-img-hover-wrap:focus-within .ncs-cms-img-hover-overlay {
+  opacity: 1;
+}
+.ncs-cms-img-hover-wrap:hover > img {
+  transform: scale(1.02);
+}
+
+html.user-theme-active #cms-image-modal input,
+html.user-theme-active #cms-image-modal textarea,
+#cms-image-modal input,
+#cms-image-modal textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 8px;
+  filter: none !important;
+  box-shadow: none !important;
 }

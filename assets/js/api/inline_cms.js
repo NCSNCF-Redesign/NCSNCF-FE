@@ -7,6 +7,54 @@ export function initInlineCMS(pageKey) {
   let activeImgEl = null;
   let activeBgEl = null;
 
+  function applyImageHoverText(img, rawText) {
+    if (!img) return;
+    const text = String(rawText || '').trim();
+    img.dataset.cmsHoverText = text;
+
+    const existingWrap = img.parentElement && img.parentElement.classList.contains('ncs-cms-img-hover-wrap')
+      ? img.parentElement
+      : null;
+
+    if (!text) {
+      if (existingWrap) {
+        const overlay = existingWrap.querySelector('.ncs-cms-img-hover-overlay');
+        if (overlay) overlay.remove();
+        existingWrap.parentNode?.insertBefore(img, existingWrap);
+        existingWrap.remove();
+      }
+      return;
+    }
+
+    let wrap = existingWrap;
+    if (!wrap) {
+      wrap = document.createElement('span');
+      wrap.className = 'ncs-cms-img-hover-wrap';
+      if (img.classList.contains('ncs-home-pillar-img')) {
+        wrap.classList.add('ncs-cms-img-hover-wrap--pillar');
+      }
+      wrap.setAttribute('tabindex', '0');
+      const computedRadius = window.getComputedStyle(img).borderRadius;
+      if (computedRadius && computedRadius !== '0px') {
+        wrap.style.borderRadius = computedRadius;
+      }
+      img.parentNode?.insertBefore(wrap, img);
+      wrap.appendChild(img);
+    }
+
+    let overlay = wrap.querySelector('.ncs-cms-img-hover-overlay');
+    if (!overlay) {
+      overlay = document.createElement('span');
+      overlay.className = 'ncs-cms-img-hover-overlay';
+      const inner = document.createElement('span');
+      inner.className = 'ncs-cms-img-hover-text';
+      overlay.appendChild(inner);
+      wrap.appendChild(overlay);
+    }
+    const textEl = overlay.querySelector('.ncs-cms-img-hover-text');
+    if (textEl) textEl.textContent = text;
+  }
+
   function applyBgImage(el, url) {
     if (!el) return;
     el.dataset.cmsBgUrl = url || '';
@@ -125,9 +173,17 @@ export function initInlineCMS(pageKey) {
           if (typeof saved === 'object' && saved.alt !== undefined) {
             img.setAttribute('alt', saved.alt);
           }
+          if (typeof saved === 'object' && saved.hoverText !== undefined) {
+            applyImageHoverText(img, saved.hoverText);
+          } else {
+            applyImageHoverText(img, '');
+          }
         } else if (img.dataset.cmsFallbackSrc && img.getAttribute('src') === TRANSPARENT_PX) {
           img.setAttribute('src', img.dataset.cmsFallbackSrc);
           updatedImgs.push(img);
+          applyImageHoverText(img, '');
+        } else {
+          applyImageHoverText(img, '');
         }
       });
 
@@ -235,6 +291,11 @@ export function initInlineCMS(pageKey) {
           <input type="text" id="cms-img-alt-input" placeholder="Brief description of the photo" style="width:100%; box-sizing:border-box; margin-bottom:12px; padding:6px;">
         </div>
 
+        <div id="cms-img-hover-group">
+          <label class="ocs_description" for="cms-img-hover-input" style="display:block; margin-bottom:4px;">Hover Overlay Text (Optional — appears on image hover)</label>
+          <textarea id="cms-img-hover-input" rows="2" placeholder="Leave blank for no hover text" style="width:100%; box-sizing:border-box; margin-bottom:12px; padding:6px; resize:vertical;"></textarea>
+        </div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span class="ocs_description">Or Pick From Uploaded Media</span>
           <button type="button" id="cms-img-refresh-media" class="ocs_btn">Refresh</button>
@@ -258,10 +319,12 @@ export function initInlineCMS(pageKey) {
     document.getElementById('cms-img-apply-btn').addEventListener('click', () => {
       const newSrc = document.getElementById('cms-img-url-input').value.trim();
       const newAlt = document.getElementById('cms-img-alt-input').value.trim();
+      const newHoverText = (document.getElementById('cms-img-hover-input')?.value || '').trim();
 
       if (activeImgEl) {
         if (newSrc) activeImgEl.setAttribute('src', newSrc);
         activeImgEl.setAttribute('alt', newAlt);
+        applyImageHoverText(activeImgEl, newHoverText);
       } else if (activeBgEl) {
         applyBgImage(activeBgEl, newSrc);
       }
@@ -326,10 +389,14 @@ export function initInlineCMS(pageKey) {
     activeBgEl = null;
     activeImgEl = imgEl;
     const modal = getOrCreateImageModal();
-    document.getElementById('cms-img-modal-title').textContent = 'Replace Image';
+    document.getElementById('cms-img-modal-title').textContent = 'Edit Image & Hover Text';
     document.getElementById('cms-img-alt-group').style.display = 'block';
+    const hoverGroup = document.getElementById('cms-img-hover-group');
+    if (hoverGroup) hoverGroup.style.display = 'block';
     document.getElementById('cms-img-url-input').value = imgEl.getAttribute('src') || '';
     document.getElementById('cms-img-alt-input').value = imgEl.getAttribute('alt') || '';
+    const hoverInput = document.getElementById('cms-img-hover-input');
+    if (hoverInput) hoverInput.value = imgEl.dataset.cmsHoverText || '';
     modal.style.display = 'flex';
     loadMediaGallery();
   }
@@ -341,8 +408,12 @@ export function initInlineCMS(pageKey) {
     const modal = getOrCreateImageModal();
     document.getElementById('cms-img-modal-title').textContent = 'Change Banner Image';
     document.getElementById('cms-img-alt-group').style.display = 'none';
+    const hoverGroup = document.getElementById('cms-img-hover-group');
+    if (hoverGroup) hoverGroup.style.display = 'none';
     document.getElementById('cms-img-url-input').value = bgEl.dataset.cmsBgUrl || '';
     document.getElementById('cms-img-alt-input').value = '';
+    const hoverInput = document.getElementById('cms-img-hover-input');
+    if (hoverInput) hoverInput.value = '';
     modal.style.display = 'flex';
     loadMediaGallery();
   }
@@ -433,7 +504,8 @@ export function initInlineCMS(pageKey) {
       if (enable) {
         originalSnapshot[key] = {
           src: img.getAttribute('src') || '',
-          alt: img.getAttribute('alt') || ''
+          alt: img.getAttribute('alt') || '',
+          hoverText: img.dataset.cmsHoverText || ''
         };
         img.style.outline = '2px dashed #D7C4B7';
         img.style.outlineOffset = '4px';
@@ -498,7 +570,8 @@ export function initInlineCMS(pageKey) {
       const key = img.getAttribute('data-cms-img');
       payload[key] = {
         src: img.getAttribute('src') || '',
-        alt: img.getAttribute('alt') || ''
+        alt: img.getAttribute('alt') || '',
+        hoverText: img.dataset.cmsHoverText || ''
       };
     });
 
@@ -562,6 +635,7 @@ export function initInlineCMS(pageKey) {
       if (snap && typeof snap === 'object') {
         img.setAttribute('src', snap.src);
         img.setAttribute('alt', snap.alt);
+        applyImageHoverText(img, snap.hoverText || '');
       }
     });
 
@@ -583,7 +657,9 @@ export function initInlineCMS(pageKey) {
   document.addEventListener('click', (e) => {
     if (!isEditing) return;
 
-    const imgEl = e.target.closest('img[data-cms-img]');
+    const imgEl =
+      e.target.closest('img[data-cms-img]') ||
+      e.target.closest('.ncs-cms-img-hover-wrap')?.querySelector('img[data-cms-img]');
     if (imgEl) {
       e.preventDefault();
       e.stopPropagation();

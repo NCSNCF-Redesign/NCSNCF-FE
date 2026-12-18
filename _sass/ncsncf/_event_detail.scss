@@ -202,23 +202,33 @@
       input, select, textarea {
         padding: 0.75rem 1rem;
         border-radius: 8px;
-        border: 1px solid var(--field-border, var(--ui-border)) !important;
-        background: var(--pref-bg-color, #653f3f) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        background-color: var(--pref-bg-color, #63504f) !important;
+        background-image: none !important;
         color: var(--pref-text-color, #ffffff) !important;
         caret-color: var(--pref-text-color, #ffffff);
         font-family: inherit;
         font-size: 0.95rem;
+        filter: none !important;
+        box-shadow: none !important;
 
         &::placeholder {
           color: var(--text-muted, #e8dfdf) !important;
           opacity: 0.85;
         }
 
+        &:hover,
+        &:focus,
         &:focus-visible {
-          outline: 3px solid $event-ink-bright !important;
+          background-color: var(--pref-bg-color, #63504f) !important;
+          border-color: $event-accent !important;
+          filter: none !important;
+          box-shadow: none !important;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $event-ink-bright !important;
           outline-offset: 2px !important;
-          border-color: $event-accent;
-          box-shadow: 0 0 0 5px $event-card-bg;
         }
       }
     }
@@ -334,4 +344,31 @@
 html.user-theme-active .ncs-event-detail #event-category-badge.ncs-event-detail__category,
 html.user-theme-active span.ncs-event-detail__category:not(#event-past-badge) {
   color: #111827 !important;
+}
+
+html.user-theme-active #rsvp-form input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+html.user-theme-active #rsvp-form select,
+html.user-theme-active #rsvp-form textarea,
+#rsvp-form input:not([type="checkbox"]):not([type="radio"]),
+#rsvp-form select,
+#rsvp-form textarea {
+  background-color: var(--pref-bg-color, #63504f) !important;
+  background-image: none !important;
+  color: var(--pref-text-color, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+  box-shadow: none !important;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background-color: var(--pref-bg-color, #63504f) !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pref-text-color, #ffffff) !important;
+    outline-offset: 2px !important;
+  }
 }

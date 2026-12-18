@@ -499,7 +499,7 @@ function setAdminBarEditState(editing) {
   if (saveBtn) saveBtn.style.display = editing ? 'inline-flex' : 'none';
   if (cancelBtn) cancelBtn.style.display = editing ? 'inline-flex' : 'none';
   if (statusEl) {
-    statusEl.textContent = editing ? 'Edit questions, reorder, or change question types' : '';
+    statusEl.textContent = '';
   }
 }
 
