@@ -27,13 +27,12 @@
                                 type="button"
                                 class="page-link ncs-nav-dropdown__toggle{% if page.url contains '/about' or page.url contains '/important-people' %} is-current{% endif %}"
                                 aria-expanded="false"
-                                aria-haspopup="menu"
                                 aria-controls="ncsNavMenu-about"
                             >About<svg class="ncs-nav-dropdown__caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></button>
-                            <div id="ncsNavMenu-about" class="ncs-nav-dropdown__menu" role="menu">
-                                <a class="ncs-nav-dropdown__item" role="menuitem" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About Us</a>
-                                <a class="ncs-nav-dropdown__item" role="menuitem" href="{{ '/important-people/' | relative_url }}"{% if page.url contains '/important-people' %} aria-current="page"{% endif %}>Important People</a>
-                            </div>
+                            <ul id="ncsNavMenu-about" class="ncs-nav-dropdown__menu">
+                                <li><a class="ncs-nav-dropdown__item" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About Us</a></li>
+                                <li><a class="ncs-nav-dropdown__item" href="{{ '/important-people/' | relative_url }}"{% if page.url contains '/important-people' %} aria-current="page"{% endif %}>Important People</a></li>
+                            </ul>
                         </div>
                         <a class="page-link" href="{{ '/resources/' | relative_url }}"{% if page.url contains '/resources' %} aria-current="page"{% endif %}>Resources</a>
                         <a class="page-link" href="{{ '/media/' | relative_url }}"{% if page.url contains '/media' %} aria-current="page"{% endif %}>Media</a>
@@ -118,12 +117,30 @@
               return norm === curPath || (norm !== '/' && curPath.indexOf(norm) === 0);
             };
             var caretSvg = '<svg class="ncs-nav-dropdown__caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg>';
+            var hasImportantPeople = parsedNav.some(function (it) {
+              if (!it) return false;
+              var h = String(it.href || '').toLowerCase();
+              if (h.indexOf('/important-people') !== -1) return true;
+              return Array.isArray(it.children) && it.children.some(function (c) {
+                return c && String(c.href || '').toLowerCase().indexOf('/important-people') !== -1;
+              });
+            });
             navContainer.innerHTML = parsedNav.map(function (item, idx) {
               var title = String(item && item.title || '').trim();
               if (!title) return '';
-              var children = Array.isArray(item && item.children)
-                ? item.children.filter(function (c) { return c && String(c.title || '').trim(); })
-                : [];
+              var hasExplicitChildren = item && Object.prototype.hasOwnProperty.call(item, 'children') && Array.isArray(item.children);
+              var rawChildren = hasExplicitChildren ? item.children : [];
+              var isLegacyAbout = !hasExplicitChildren && !hasImportantPeople && !item.isCta && (
+                String(item.id || '').toLowerCase() === 'about' ||
+                String(item.href || '').replace(/\/+$/, '').toLowerCase() === '/about'
+              );
+              if (isLegacyAbout) {
+                rawChildren = [
+                  { id: 'about-overview', title: 'About Us', href: '/about/' },
+                  { id: 'important-people', title: 'Important People', href: '/important-people/' }
+                ];
+              }
+              var children = rawChildren.filter(function (c) { return c && String(c.title || '').trim(); });
               if (!item.isCta && children.length > 0) {
                 var menuId = 'ncsNavMenu-' + esc(String(item.id || idx));
                 var anyChildCurrent = false;
@@ -133,12 +150,12 @@
                   var cCurr = matchesPath(cRes);
                   if (cCurr) anyChildCurrent = true;
                   var cExt = cRes.isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
-                  return '<a class="ncs-nav-dropdown__item" role="menuitem" href="' + esc(cRes.href) + '"' + (cCurr ? ' aria-current="page"' : '') + cExt + '>' + esc(cTitle) + '</a>';
+                  return '<li><a class="ncs-nav-dropdown__item" href="' + esc(cRes.href) + '"' + (cCurr ? ' aria-current="page"' : '') + cExt + '>' + esc(cTitle) + '</a></li>';
                 }).join('');
                 var pCurr = anyChildCurrent || matchesPath(resolveHref(item.href));
                 return '<div class="ncs-nav-dropdown">' +
-                  '<button type="button" class="page-link ncs-nav-dropdown__toggle' + (pCurr ? ' is-current' : '') + '" aria-expanded="false" aria-haspopup="menu" aria-controls="' + menuId + '">' + esc(title) + caretSvg + '</button>' +
-                  '<div id="' + menuId + '" class="ncs-nav-dropdown__menu" role="menu">' + childHtml + '</div>' +
+                  '<button type="button" class="page-link ncs-nav-dropdown__toggle' + (pCurr ? ' is-current' : '') + '" aria-expanded="false" aria-controls="' + menuId + '">' + esc(title) + caretSvg + '</button>' +
+                  '<ul id="' + menuId + '" class="ncs-nav-dropdown__menu">' + childHtml + '</ul>' +
                 '</div>';
               }
               var res = resolveHref(item && item.href);

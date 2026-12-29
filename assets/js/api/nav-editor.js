@@ -52,19 +52,39 @@ function normalizeItems(rawList) {
   if (!Array.isArray(rawList) || rawList.length === 0) {
     return cloneNavItems(DEFAULT_NAV_ITEMS);
   }
+  const hasImportantPeople = rawList.some((it) => {
+    if (!it || typeof it !== 'object') return false;
+    if (String(it.href || '').toLowerCase().includes('/important-people')) return true;
+    return Array.isArray(it.children) && it.children.some(
+      (c) => c && String(c.href || '').toLowerCase().includes('/important-people')
+    );
+  });
   const cleaned = rawList
     .filter((it) => it && typeof it === 'object')
     .map((it, idx) => {
-      const children = Array.isArray(it.children)
-        ? it.children
-          .filter((c) => c && typeof c === 'object')
-          .map((c, cIdx) => ({
-            id: String(c.id || `nav_${idx + 1}_sub_${cIdx + 1}`),
-            title: String(c.title || '').trim(),
-            href: sanitizeHref(c.href)
-          }))
-          .filter((c) => c.title.length > 0)
-        : [];
+      const hasExplicitChildren = Object.prototype.hasOwnProperty.call(it, 'children') && Array.isArray(it.children);
+      let rawChildren = hasExplicitChildren ? it.children : [];
+
+      // Upgrade legacy flat "About" nav saved before dropdown support existed
+      const normHref = String(it.href || '').replace(/\/+$/, '').toLowerCase();
+      const isLegacyAbout = !hasExplicitChildren && !hasImportantPeople && !it.isCta && (
+        String(it.id || '').toLowerCase() === 'about' || normHref === '/about'
+      );
+      if (isLegacyAbout) {
+        rawChildren = [
+          { id: 'about-overview', title: 'About Us', href: '/about/' },
+          { id: 'important-people', title: 'Important People', href: '/important-people/' }
+        ];
+      }
+
+      const children = rawChildren
+        .filter((c) => c && typeof c === 'object')
+        .map((c, cIdx) => ({
+          id: String(c.id || `nav_${idx + 1}_sub_${cIdx + 1}`),
+          title: String(c.title || '').trim(),
+          href: sanitizeHref(c.href)
+        }))
+        .filter((c) => c.title.length > 0);
       return {
         id: String(it.id || `nav_${idx + 1}`),
         title: String(it.title || '').trim(),
@@ -86,12 +106,20 @@ function getAuthToken() {
   );
 }
 
-function closeAllNavDropdowns(exceptWrap = null) {
-  document.querySelectorAll('.ncs-nav-dropdown.is-open').forEach((wrap) => {
+function setDropdownState(wrap, open, forceClosed = false) {
+  if (!wrap) return;
+  const toggle = wrap.querySelector('.ncs-nav-dropdown__toggle');
+  wrap.classList.toggle('is-open', open);
+  wrap.classList.toggle('is-closed', !open && forceClosed);
+  if (toggle) toggle.setAttribute('aria-expanded', String(open));
+}
+
+function closeAllNavDropdowns(exceptWrap = null, forceClosed = false) {
+  document.querySelectorAll('.ncs-nav-dropdown').forEach((wrap) => {
     if (wrap === exceptWrap) return;
-    wrap.classList.remove('is-open');
-    const btn = wrap.querySelector('.ncs-nav-dropdown__toggle');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (wrap.classList.contains('is-open') || forceClosed) {
+      setDropdownState(wrap, false, forceClosed);
+    }
   });
 }
 
@@ -105,17 +133,37 @@ function wireNavDropdowns(container) {
     const menuItems = () => Array.from(wrap.querySelectorAll('.ncs-nav-dropdown__item'));
     if (!toggle) return;
 
-    const setOpen = (open) => {
-      if (open) closeAllNavDropdowns(wrap);
-      wrap.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
+    const isDesktop = () => window.matchMedia && window.matchMedia('(min-width: 601px)').matches;
+
+    const setOpen = (open, forceClosed = false) => {
+      if (open) closeAllNavDropdowns(wrap, false);
+      setDropdownState(wrap, open, forceClosed);
     };
 
     toggle.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
       const willOpen = !wrap.classList.contains('is-open');
-      setOpen(willOpen);
+      setOpen(willOpen, !willOpen);
+    });
+
+    wrap.addEventListener('mouseenter', () => {
+      if (isDesktop()) {
+        wrap.classList.remove('is-closed');
+        setOpen(true);
+      }
+    });
+
+    wrap.addEventListener('mouseleave', () => {
+      if (isDesktop()) {
+        setOpen(false, false);
+      }
+    });
+
+    wrap.addEventListener('focusin', () => {
+      if (isDesktop() && !wrap.classList.contains('is-closed')) {
+        setOpen(true);
+      }
     });
 
     toggle.addEventListener('keydown', (e) => {
@@ -123,8 +171,13 @@ function wireNavDropdowns(container) {
         e.preventDefault();
         setOpen(true);
         menuItems()[0]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setOpen(true);
+        const items = menuItems();
+        items[items.length - 1]?.focus();
       } else if (e.key === 'Escape') {
-        setOpen(false);
+        setOpen(false, true);
       }
     });
 
@@ -133,7 +186,7 @@ function wireNavDropdowns(container) {
       const idx = items.indexOf(document.activeElement);
       if (e.key === 'Escape') {
         e.preventDefault();
-        setOpen(false);
+        setOpen(false, true);
         toggle.focus();
       } else if (idx !== -1 && e.key === 'ArrowDown') {
         e.preventDefault();
@@ -152,7 +205,7 @@ function wireNavDropdowns(container) {
 
     wrap.addEventListener('focusout', (e) => {
       if (!wrap.contains(e.relatedTarget)) {
-        setOpen(false);
+        setOpen(false, false);
       }
     });
   });
@@ -161,12 +214,12 @@ function wireNavDropdowns(container) {
     window._ncsNavDropdownGlobalWired = true;
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.ncs-nav-dropdown')) {
-        closeAllNavDropdowns();
+        closeAllNavDropdowns(null, false);
       }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeAllNavDropdowns();
+        closeAllNavDropdowns(null, true);
       }
     });
   }
@@ -209,13 +262,13 @@ function renderNavbar(items) {
             const cLink = resolveLink(child.href);
             if (cLink.isCurrent) anyChildCurrent = true;
             const cExt = cLink.isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
-            return `<a class="ncs-nav-dropdown__item" role="menuitem" href="${escapeHtml(cLink.href)}"${cLink.isCurrent ? ' aria-current="page"' : ''}${cExt}>${escapeHtml(cTitle)}</a>`;
+            return `<li><a class="ncs-nav-dropdown__item" href="${escapeHtml(cLink.href)}"${cLink.isCurrent ? ' aria-current="page"' : ''}${cExt}>${escapeHtml(cTitle)}</a></li>`;
           })
           .join('');
         const parentCurrent = anyChildCurrent || resolveLink(item.href).isCurrent;
         return `<div class="ncs-nav-dropdown">` +
-          `<button type="button" class="page-link ncs-nav-dropdown__toggle${parentCurrent ? ' is-current' : ''}" aria-expanded="false" aria-haspopup="menu" aria-controls="${menuId}">${escapeHtml(title)}${CARET_SVG}</button>` +
-          `<div id="${menuId}" class="ncs-nav-dropdown__menu" role="menu">${childHtml}</div>` +
+          `<button type="button" class="page-link ncs-nav-dropdown__toggle${parentCurrent ? ' is-current' : ''}" aria-expanded="false" aria-controls="${menuId}">${escapeHtml(title)}${CARET_SVG}</button>` +
+          `<ul id="${menuId}" class="ncs-nav-dropdown__menu">${childHtml}</ul>` +
           `</div>`;
       }
 

@@ -60,10 +60,13 @@
 
   &__menu {
     display: none;
+    list-style: none !important;
+    margin: 0 !important;
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    min-width: 210px;
+    min-width: 220px;
+    max-width: calc(100vw - 2rem);
     padding: 0.4rem;
     border-radius: 10px;
     background-color: var(--panel, #5b4241) !important;
@@ -73,6 +76,12 @@
     z-index: 10050;
     flex-direction: column;
     gap: 0.15rem;
+
+    li {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
     // Invisible hover bridge so moving mouse down from button never closes menu
     &::before {
@@ -86,17 +95,17 @@
   }
 
   &.is-open .ncs-nav-dropdown__menu {
-    display: flex;
+    display: flex !important;
   }
 
-  @media (hover: hover) and (min-width: 601px) {
-    &:hover .ncs-nav-dropdown__menu,
-    &:focus-within .ncs-nav-dropdown__menu {
-      display: flex;
+  @media (min-width: 601px) {
+    &:not(.is-closed):hover .ncs-nav-dropdown__menu,
+    &:not(.is-closed):focus-within .ncs-nav-dropdown__menu {
+      display: flex !important;
     }
 
-    &:hover .ncs-nav-dropdown__caret,
-    &:focus-within .ncs-nav-dropdown__caret {
+    &:not(.is-closed):hover .ncs-nav-dropdown__caret,
+    &:not(.is-closed):focus-within .ncs-nav-dropdown__caret {
       transform: rotate(180deg);
     }
   }
