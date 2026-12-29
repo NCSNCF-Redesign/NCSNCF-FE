@@ -100,7 +100,9 @@
 
       // Instant hydration of cached custom navigation bar items (prevents flicker)
       try {
-        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v3');
+        window.localStorage.removeItem('ncsncf_nav_items_v2');
+        window.localStorage.removeItem('ncsncf_nav_items_v3');
+        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v4');
         if (rawNav) {
           var parsedNav = JSON.parse(rawNav);
           var navContainer = document.getElementById('ncsNavItems');

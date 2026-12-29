@@ -1,6 +1,6 @@
 import { pythonURI, fetchOptions, baseurl } from './config.js';
 
-const NAV_CACHE_KEY = 'ncsncf_nav_items_v3';
+const NAV_CACHE_KEY = 'ncsncf_nav_items_v4';
 
 const DEFAULT_NAV_ITEMS = [
   { id: 'home', title: 'Home', href: '/', isCta: false, children: [] },
@@ -111,6 +111,7 @@ function setDropdownState(wrap, open, forceClosed = false) {
   const toggle = wrap.querySelector('.ncs-nav-dropdown__toggle');
   wrap.classList.toggle('is-open', open);
   wrap.classList.toggle('is-closed', !open && forceClosed);
+  if (!open) delete wrap.dataset.openedBy;
   if (toggle) toggle.setAttribute('aria-expanded', String(open));
 }
 
@@ -134,46 +135,72 @@ function wireNavDropdowns(container) {
     if (!toggle) return;
 
     const isDesktop = () => window.matchMedia && window.matchMedia('(min-width: 601px)').matches;
+    let closeTimer = null;
 
-    const setOpen = (open, forceClosed = false) => {
-      if (open) closeAllNavDropdowns(wrap, false);
+    const cancelClose = () => {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
+
+    const setOpen = (open, forceClosed = false, openedBy = '') => {
+      cancelClose();
+      if (open) {
+        closeAllNavDropdowns(wrap, false);
+        wrap.dataset.openedBy = openedBy || wrap.dataset.openedBy || 'hover';
+      }
       setDropdownState(wrap, open, forceClosed);
     };
 
     toggle.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const willOpen = !wrap.classList.contains('is-open');
-      setOpen(willOpen, !willOpen);
+      const isOpen = wrap.classList.contains('is-open');
+      if (isOpen && wrap.dataset.openedBy !== 'click') {
+        // Opened by hover/focus: clicking pins it open instead of slamming it shut
+        setOpen(true, false, 'click');
+      } else if (isOpen) {
+        setOpen(false, true);
+      } else {
+        setOpen(true, false, 'click');
+      }
     });
 
     wrap.addEventListener('mouseenter', () => {
-      if (isDesktop()) {
+      if (!isDesktop()) return;
+      cancelClose();
+      if (!wrap.classList.contains('is-open')) {
         wrap.classList.remove('is-closed');
-        setOpen(true);
+        setOpen(true, false, 'hover');
       }
     });
 
     wrap.addEventListener('mouseleave', () => {
-      if (isDesktop()) {
-        setOpen(false, false);
-      }
+      if (!isDesktop()) return;
+      cancelClose();
+      if (wrap.dataset.openedBy === 'click') return;
+      closeTimer = setTimeout(() => {
+        if (wrap.dataset.openedBy !== 'click') {
+          setOpen(false, false);
+        }
+      }, 150);
     });
 
     wrap.addEventListener('focusin', () => {
-      if (isDesktop() && !wrap.classList.contains('is-closed')) {
-        setOpen(true);
+      if (isDesktop() && !wrap.classList.contains('is-closed') && !wrap.classList.contains('is-open')) {
+        setOpen(true, false, 'focus');
       }
     });
 
     toggle.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setOpen(true);
+        setOpen(true, false, 'click');
         menuItems()[0]?.focus();
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setOpen(true);
+        setOpen(true, false, 'click');
         const items = menuItems();
         items[items.length - 1]?.focus();
       } else if (e.key === 'Escape') {
@@ -304,8 +331,10 @@ function initNavEditor() {
   // Wire static/hydrated dropdown menus right away
   wireNavDropdowns(navContainer);
 
-  // Load cached items if present
+  // Clear stale cached nav keys from before dropdown upgrade
   try {
+    window.localStorage.removeItem('ncsncf_nav_items_v2');
+    window.localStorage.removeItem('ncsncf_nav_items_v3');
     const raw = window.localStorage.getItem(NAV_CACHE_KEY);
     if (raw) {
       savedItems = normalizeItems(JSON.parse(raw));
@@ -588,7 +617,7 @@ function initNavEditor() {
 
   async function fetchSavedNavbar() {
     try {
-      const res = await fetch(`${pythonURI}/api/page-content/navbar`, fetchOptions);
+      const res = await fetch(`${pythonURI}/api/page-content/navbar`, { ...fetchOptions, cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       if (Array.isArray(data?.items) && data.items.length > 0) {
