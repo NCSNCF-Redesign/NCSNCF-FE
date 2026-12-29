@@ -1,17 +1,28 @@
 import { pythonURI, fetchOptions, baseurl } from './config.js';
 
-const NAV_CACHE_KEY = 'ncsncf_nav_items_v2';
+const NAV_CACHE_KEY = 'ncsncf_nav_items_v3';
 
 const DEFAULT_NAV_ITEMS = [
-  { id: 'home', title: 'Home', href: '/', isCta: false },
-  { id: 'about', title: 'About', href: '/about/', isCta: false },
-  { id: 'resources', title: 'Resources', href: '/resources/', isCta: false },
-  { id: 'media', title: 'Media', href: '/media/', isCta: false },
-  { id: 'calendar', title: 'Calendar', href: '/calendar/', isCta: false },
-  { id: 'survey', title: 'Survey', href: '/survey', isCta: false },
-  { id: 'contact', title: 'Contact', href: '/contact/', isCta: false },
-  { id: 'donate', title: 'Donate', href: '/donate/', isCta: true }
+  { id: 'home', title: 'Home', href: '/', isCta: false, children: [] },
+  {
+    id: 'about',
+    title: 'About',
+    href: '/about/',
+    isCta: false,
+    children: [
+      { id: 'about-overview', title: 'About Us', href: '/about/' },
+      { id: 'important-people', title: 'Important People', href: '/important-people/' }
+    ]
+  },
+  { id: 'resources', title: 'Resources', href: '/resources/', isCta: false, children: [] },
+  { id: 'media', title: 'Media', href: '/media/', isCta: false, children: [] },
+  { id: 'calendar', title: 'Calendar', href: '/calendar/', isCta: false, children: [] },
+  { id: 'survey', title: 'Survey', href: '/survey', isCta: false, children: [] },
+  { id: 'contact', title: 'Contact', href: '/contact/', isCta: false, children: [] },
+  { id: 'donate', title: 'Donate', href: '/donate/', isCta: true, children: [] }
 ];
+
+const CARET_SVG = '<svg class="ncs-nav-dropdown__caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg>';
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -30,20 +41,40 @@ function sanitizeHref(raw) {
   return trimmed;
 }
 
+function cloneNavItems(list) {
+  return list.map((item) => ({
+    ...item,
+    children: Array.isArray(item.children) ? item.children.map((c) => ({ ...c })) : []
+  }));
+}
+
 function normalizeItems(rawList) {
   if (!Array.isArray(rawList) || rawList.length === 0) {
-    return DEFAULT_NAV_ITEMS.map((item) => ({ ...item }));
+    return cloneNavItems(DEFAULT_NAV_ITEMS);
   }
   const cleaned = rawList
     .filter((it) => it && typeof it === 'object')
-    .map((it, idx) => ({
-      id: String(it.id || `nav_${idx + 1}`),
-      title: String(it.title || '').trim(),
-      href: sanitizeHref(it.href),
-      isCta: Boolean(it.isCta)
-    }))
+    .map((it, idx) => {
+      const children = Array.isArray(it.children)
+        ? it.children
+          .filter((c) => c && typeof c === 'object')
+          .map((c, cIdx) => ({
+            id: String(c.id || `nav_${idx + 1}_sub_${cIdx + 1}`),
+            title: String(c.title || '').trim(),
+            href: sanitizeHref(c.href)
+          }))
+          .filter((c) => c.title.length > 0)
+        : [];
+      return {
+        id: String(it.id || `nav_${idx + 1}`),
+        title: String(it.title || '').trim(),
+        href: sanitizeHref(it.href),
+        isCta: Boolean(it.isCta),
+        children: Boolean(it.isCta) ? [] : children
+      };
+    })
     .filter((it) => it.title.length > 0);
-  return cleaned.length > 0 ? cleaned : DEFAULT_NAV_ITEMS.map((item) => ({ ...item }));
+  return cleaned.length > 0 ? cleaned : cloneNavItems(DEFAULT_NAV_ITEMS);
 }
 
 function getAuthToken() {
@@ -55,6 +86,92 @@ function getAuthToken() {
   );
 }
 
+function closeAllNavDropdowns(exceptWrap = null) {
+  document.querySelectorAll('.ncs-nav-dropdown.is-open').forEach((wrap) => {
+    if (wrap === exceptWrap) return;
+    wrap.classList.remove('is-open');
+    const btn = wrap.querySelector('.ncs-nav-dropdown__toggle');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function wireNavDropdowns(container) {
+  if (!container) return;
+  container.querySelectorAll('.ncs-nav-dropdown').forEach((wrap) => {
+    if (wrap.dataset.dropdownWired === 'true') return;
+    wrap.dataset.dropdownWired = 'true';
+
+    const toggle = wrap.querySelector('.ncs-nav-dropdown__toggle');
+    const menuItems = () => Array.from(wrap.querySelectorAll('.ncs-nav-dropdown__item'));
+    if (!toggle) return;
+
+    const setOpen = (open) => {
+      if (open) closeAllNavDropdowns(wrap);
+      wrap.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willOpen = !wrap.classList.contains('is-open');
+      setOpen(willOpen);
+    });
+
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setOpen(true);
+        menuItems()[0]?.focus();
+      } else if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+
+    wrap.addEventListener('keydown', (e) => {
+      const items = menuItems();
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
+        toggle.focus();
+      } else if (idx !== -1 && e.key === 'ArrowDown') {
+        e.preventDefault();
+        items[(idx + 1) % items.length]?.focus();
+      } else if (idx !== -1 && e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(idx - 1 + items.length) % items.length]?.focus();
+      } else if (idx !== -1 && e.key === 'Home') {
+        e.preventDefault();
+        items[0]?.focus();
+      } else if (idx !== -1 && e.key === 'End') {
+        e.preventDefault();
+        items[items.length - 1]?.focus();
+      }
+    });
+
+    wrap.addEventListener('focusout', (e) => {
+      if (!wrap.contains(e.relatedTarget)) {
+        setOpen(false);
+      }
+    });
+  });
+
+  if (!window._ncsNavDropdownGlobalWired) {
+    window._ncsNavDropdownGlobalWired = true;
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.ncs-nav-dropdown')) {
+        closeAllNavDropdowns();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllNavDropdowns();
+      }
+    });
+  }
+}
+
 function renderNavbar(items) {
   const container = document.getElementById('ncsNavItems');
   if (!container) return;
@@ -62,23 +179,54 @@ function renderNavbar(items) {
   const base = baseurl || '';
   const curPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
+  const resolveLink = (raw) => {
+    const rawHref = sanitizeHref(raw);
+    const isExt = /^https?:\/\//i.test(rawHref);
+    const href = isExt ? rawHref : (rawHref.startsWith('/') ? `${base}${rawHref}` : rawHref);
+    const normHref = isExt ? '' : (href.replace(/\/+$/, '') || '/');
+    const isCurrent = !isExt && (
+      normHref === curPath ||
+      (normHref !== '/' && curPath.startsWith(normHref))
+    );
+    return { isExt, href, isCurrent };
+  };
+
   container.innerHTML = items
-    .map((item) => {
+    .map((item, idx) => {
       const title = String(item.title || '').trim();
       if (!title) return '';
-      const rawHref = sanitizeHref(item.href);
-      const isExt = /^https?:\/\//i.test(rawHref);
-      const href = isExt ? rawHref : (rawHref.startsWith('/') ? `${base}${rawHref}` : rawHref);
-      const normHref = isExt ? '' : (href.replace(/\/+$/, '') || '/');
-      const isCurrent = !isExt && (
-        normHref === curPath ||
-        (normHref !== '/' && curPath.startsWith(normHref))
-      );
+
+      const children = (!item.isCta && Array.isArray(item.children))
+        ? item.children.filter((c) => c && String(c.title || '').trim())
+        : [];
+
+      if (children.length > 0) {
+        const menuId = `ncsNavMenu-${escapeHtml(item.id || idx)}`;
+        let anyChildCurrent = false;
+        const childHtml = children
+          .map((child) => {
+            const cTitle = String(child.title || '').trim();
+            const cLink = resolveLink(child.href);
+            if (cLink.isCurrent) anyChildCurrent = true;
+            const cExt = cLink.isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return `<a class="ncs-nav-dropdown__item" role="menuitem" href="${escapeHtml(cLink.href)}"${cLink.isCurrent ? ' aria-current="page"' : ''}${cExt}>${escapeHtml(cTitle)}</a>`;
+          })
+          .join('');
+        const parentCurrent = anyChildCurrent || resolveLink(item.href).isCurrent;
+        return `<div class="ncs-nav-dropdown">` +
+          `<button type="button" class="page-link ncs-nav-dropdown__toggle${parentCurrent ? ' is-current' : ''}" aria-expanded="false" aria-haspopup="menu" aria-controls="${menuId}">${escapeHtml(title)}${CARET_SVG}</button>` +
+          `<div id="${menuId}" class="ncs-nav-dropdown__menu" role="menu">${childHtml}</div>` +
+          `</div>`;
+      }
+
+      const link = resolveLink(item.href);
       const cls = item.isCta ? 'ocs__btn ncs-nav-donate' : 'page-link';
-      const extAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return `<a class="${cls}" href="${escapeHtml(href)}"${isCurrent ? ' aria-current="page"' : ''}${extAttrs}>${escapeHtml(title)}</a>`;
+      const extAttrs = link.isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a class="${cls}" href="${escapeHtml(link.href)}"${link.isCurrent ? ' aria-current="page"' : ''}${extAttrs}>${escapeHtml(title)}</a>`;
     })
     .join('');
+
+  wireNavDropdowns(container);
 }
 
 function initNavEditor() {
@@ -95,10 +243,13 @@ function initNavEditor() {
 
   if (!navContainer) return;
 
-  let savedItems = DEFAULT_NAV_ITEMS.map((item) => ({ ...item }));
+  let savedItems = cloneNavItems(DEFAULT_NAV_ITEMS);
   let draftItems = [];
   let isOpen = false;
   let dragFromIdx = null;
+
+  // Wire static/hydrated dropdown menus right away
+  wireNavDropdowns(navContainer);
 
   // Load cached items if present
   try {
@@ -106,7 +257,7 @@ function initNavEditor() {
     if (raw) {
       savedItems = normalizeItems(JSON.parse(raw));
     }
-  } catch (_) {}
+  } catch (_) { }
 
   function setStatus(msg = '', tone = 'info') {
     if (!statusEl) return;
@@ -119,32 +270,55 @@ function initNavEditor() {
     listEl.innerHTML = '';
 
     draftItems.forEach((item, index) => {
+      const children = Array.isArray(item.children) ? item.children : [];
       const row = document.createElement('div');
       row.className = 'ncs-nav-editor__row';
       row.setAttribute('role', 'listitem');
       row.draggable = true;
       row.dataset.index = String(index);
 
+      const subRowsHtml = children.length > 0
+        ? `<div class="ncs-nav-editor__sublist" role="list" aria-label="Dropdown links for ${escapeHtml(item.title || 'tab')}">` +
+        children.map((sub, subIdx) => `
+            <div class="ncs-nav-editor__subrow" role="listitem" data-sub-index="${subIdx}">
+              <span class="ncs-nav-editor__sub-elbow" aria-hidden="true">&#8627;</span>
+              <input type="text" class="ncs-nav-editor__input ncs-nav-editor__sub-title" value="${escapeHtml(sub.title)}" placeholder="Sub-link title" aria-label="Dropdown link title ${subIdx + 1}">
+              <input type="text" class="ncs-nav-editor__input ncs-nav-editor__sub-href" value="${escapeHtml(sub.href)}" placeholder="/path/ or https://..." aria-label="Dropdown link URL ${subIdx + 1}">
+              <div class="ncs-nav-editor__sub-actions">
+                <button type="button" class="ncs-nav-editor__order-btn ncs-nav-editor__sub-move" data-sub-move="-1" aria-label="Move ${escapeHtml(sub.title || 'sub-link')} up" ${subIdx === 0 ? 'disabled' : ''}>&#9650;</button>
+                <button type="button" class="ncs-nav-editor__order-btn ncs-nav-editor__sub-move" data-sub-move="1" aria-label="Move ${escapeHtml(sub.title || 'sub-link')} down" ${subIdx === children.length - 1 ? 'disabled' : ''}>&#9660;</button>
+                <button type="button" class="ncs-nav-editor__del-btn ncs-nav-editor__sub-del" aria-label="Remove ${escapeHtml(sub.title || 'sub-link')}" title="Remove dropdown link">&times;</button>
+              </div>
+            </div>
+          `).join('') +
+        `</div>`
+        : '';
+
       row.innerHTML = `
-        <span class="ncs-nav-editor__handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
-        <div class="ncs-nav-editor__order">
-          <button type="button" class="ncs-nav-editor__order-btn" data-move="-1" aria-label="Move ${escapeHtml(item.title || 'item')} up" ${index === 0 ? 'disabled' : ''}>&#9650;</button>
-          <button type="button" class="ncs-nav-editor__order-btn" data-move="1" aria-label="Move ${escapeHtml(item.title || 'item')} down" ${index === draftItems.length - 1 ? 'disabled' : ''}>&#9660;</button>
+        <div class="ncs-nav-editor__row-main">
+          <span class="ncs-nav-editor__handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          <div class="ncs-nav-editor__order">
+            <button type="button" class="ncs-nav-editor__order-btn" data-move="-1" aria-label="Move ${escapeHtml(item.title || 'item')} up" ${index === 0 ? 'disabled' : ''}>&#9650;</button>
+            <button type="button" class="ncs-nav-editor__order-btn" data-move="1" aria-label="Move ${escapeHtml(item.title || 'item')} down" ${index === draftItems.length - 1 ? 'disabled' : ''}>&#9660;</button>
+          </div>
+          <div class="ncs-nav-editor__fields">
+            <input type="text" class="ncs-nav-editor__input ncs-nav-editor__input--title" value="${escapeHtml(item.title)}" placeholder="Title" aria-label="Link title ${index + 1}">
+            <input type="text" class="ncs-nav-editor__input ncs-nav-editor__input--href" value="${escapeHtml(item.href)}" placeholder="${children.length > 0 ? 'Optional parent URL' : '/path/ or https://...'}" aria-label="Link URL ${index + 1}">
+          </div>
+          <div class="ncs-nav-editor__row-actions">
+            ${item.isCta ? '' : `<button type="button" class="ncs-nav-editor__sub-btn" title="Add dropdown sub-link" aria-label="Add dropdown sub-link to ${escapeHtml(item.title || 'item')}">+ Sub</button>`}
+            <button type="button" class="ncs-nav-editor__cta-btn${item.isCta ? ' is-active' : ''}" aria-pressed="${item.isCta ? 'true' : 'false'}" title="Style as highlight button">Btn</button>
+            <button type="button" class="ncs-nav-editor__del-btn" data-del-top="true" aria-label="Remove ${escapeHtml(item.title || 'link')}" title="Remove link" ${draftItems.length <= 1 ? 'disabled' : ''}>&times;</button>
+          </div>
         </div>
-        <div class="ncs-nav-editor__fields">
-          <input type="text" class="ncs-nav-editor__input ncs-nav-editor__input--title" value="${escapeHtml(item.title)}" placeholder="Title" aria-label="Link title ${index + 1}">
-          <input type="text" class="ncs-nav-editor__input ncs-nav-editor__input--href" value="${escapeHtml(item.href)}" placeholder="/path/ or https://..." aria-label="Link URL ${index + 1}">
-        </div>
-        <div class="ncs-nav-editor__row-actions">
-          <button type="button" class="ncs-nav-editor__cta-btn${item.isCta ? ' is-active' : ''}" aria-pressed="${item.isCta ? 'true' : 'false'}" title="Style as highlight button">Btn</button>
-          <button type="button" class="ncs-nav-editor__del-btn" aria-label="Remove ${escapeHtml(item.title || 'link')}" title="Remove link" ${draftItems.length <= 1 ? 'disabled' : ''}>&times;</button>
-        </div>
+        ${subRowsHtml}
       `;
 
       const titleInput = row.querySelector('.ncs-nav-editor__input--title');
       const hrefInput = row.querySelector('.ncs-nav-editor__input--href');
+      const addSubBtn = row.querySelector('.ncs-nav-editor__sub-btn');
       const ctaBtn = row.querySelector('.ncs-nav-editor__cta-btn');
-      const delBtn = row.querySelector('.ncs-nav-editor__del-btn');
+      const delBtn = row.querySelector('[data-del-top="true"]');
 
       titleInput?.addEventListener('input', (e) => {
         draftItems[index].title = e.target.value;
@@ -157,12 +331,12 @@ function initNavEditor() {
       });
 
       // Prevent inputs from initiating drag when selecting text
-      [titleInput, hrefInput].forEach((inp) => {
-        inp?.addEventListener('mousedown', () => { row.draggable = false; });
-        inp?.addEventListener('blur', () => { row.draggable = true; });
+      row.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('mousedown', () => { row.draggable = false; });
+        inp.addEventListener('blur', () => { row.draggable = true; });
       });
 
-      row.querySelectorAll('.ncs-nav-editor__order-btn').forEach((btn) => {
+      row.querySelectorAll('.ncs-nav-editor__order > .ncs-nav-editor__order-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -183,10 +357,29 @@ function initNavEditor() {
         });
       });
 
+      addSubBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!Array.isArray(draftItems[index].children)) {
+          draftItems[index].children = [];
+        }
+        draftItems[index].children.push({
+          id: `nav_sub_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          title: 'Sub-link',
+          href: '/'
+        });
+        renderNavbar(draftItems);
+        renderEditorRows();
+        const updatedRow = listEl.querySelector(`.ncs-nav-editor__row[data-index="${index}"]`);
+        const subInputs = updatedRow?.querySelectorAll('.ncs-nav-editor__sub-title');
+        subInputs?.[subInputs.length - 1]?.focus();
+      });
+
       ctaBtn?.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         draftItems[index].isCta = !draftItems[index].isCta;
+        if (draftItems[index].isCta) draftItems[index].children = [];
         renderNavbar(draftItems);
         renderEditorRows();
       });
@@ -198,6 +391,40 @@ function initNavEditor() {
         draftItems.splice(index, 1);
         renderNavbar(draftItems);
         renderEditorRows();
+      });
+
+      // Wire dropdown sub-link controls
+      row.querySelectorAll('.ncs-nav-editor__subrow').forEach((subRow) => {
+        const subIdx = Number(subRow.dataset.subIndex);
+        subRow.querySelector('.ncs-nav-editor__sub-title')?.addEventListener('input', (e) => {
+          draftItems[index].children[subIdx].title = e.target.value;
+          renderNavbar(draftItems);
+        });
+        subRow.querySelector('.ncs-nav-editor__sub-href')?.addEventListener('input', (e) => {
+          draftItems[index].children[subIdx].href = e.target.value;
+          renderNavbar(draftItems);
+        });
+        subRow.querySelectorAll('.ncs-nav-editor__sub-move').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const delta = Number(btn.dataset.subMove);
+            const target = subIdx + delta;
+            const list = draftItems[index].children;
+            if (target < 0 || target >= list.length) return;
+            const [moved] = list.splice(subIdx, 1);
+            list.splice(target, 0, moved);
+            renderNavbar(draftItems);
+            renderEditorRows();
+          });
+        });
+        subRow.querySelector('.ncs-nav-editor__sub-del')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          draftItems[index].children.splice(subIdx, 1);
+          renderNavbar(draftItems);
+          renderEditorRows();
+        });
       });
 
       // Drag and drop reordering
@@ -245,7 +472,7 @@ function initNavEditor() {
 
   function openEditor() {
     if (!popover || !triggerBtn) return;
-    draftItems = savedItems.map((item) => ({ ...item }));
+    draftItems = cloneNavItems(savedItems);
     isOpen = true;
     setStatus('');
     renderEditorRows();
@@ -292,10 +519,10 @@ function initNavEditor() {
         throw new Error(err.message || `HTTP ${res.status}`);
       }
 
-      savedItems = cleaned.map((item) => ({ ...item }));
+      savedItems = cloneNavItems(cleaned);
       try {
         window.localStorage.setItem(NAV_CACHE_KEY, JSON.stringify(savedItems));
-      } catch (_) {}
+      } catch (_) { }
       renderNavbar(savedItems);
       setStatus('Navigation saved!', 'success');
       setTimeout(() => closeEditor(false), 650);
@@ -315,12 +542,12 @@ function initNavEditor() {
         savedItems = normalizeItems(data.items);
         try {
           window.localStorage.setItem(NAV_CACHE_KEY, JSON.stringify(savedItems));
-        } catch (_) {}
+        } catch (_) { }
         if (!isOpen) {
           renderNavbar(savedItems);
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   async function checkAdminStatus() {
@@ -380,7 +607,8 @@ function initNavEditor() {
       id: `nav_${Date.now()}`,
       title: 'New Link',
       href: '/',
-      isCta: false
+      isCta: false,
+      children: []
     });
     renderNavbar(draftItems);
     renderEditorRows();
@@ -390,7 +618,7 @@ function initNavEditor() {
 
   resetBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    draftItems = DEFAULT_NAV_ITEMS.map((item) => ({ ...item }));
+    draftItems = cloneNavItems(DEFAULT_NAV_ITEMS);
     renderNavbar(draftItems);
     renderEditorRows();
     setStatus('Default links loaded — click Save to apply.', 'info');
@@ -406,6 +634,7 @@ function initNavEditor() {
     if (!isOpen || !popover || !triggerBtn) return;
     const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
     if (path.includes(popover) || path.includes(triggerBtn)) return;
+    if (!e.target || !e.target.isConnected) return;
     if (!popover.contains(e.target) && !triggerBtn.contains(e.target)) {
       closeEditor(true);
     }

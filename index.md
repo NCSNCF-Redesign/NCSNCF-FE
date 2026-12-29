@@ -106,48 +106,80 @@ show_reading_time: false
       </div>
     </section>
 
-    <!-- What We Focus On: Specific, Plainspoken Pillars -->
-    <section class="ncs-home-section-block" data-home-section="pillars" data-section-label="What We Focus On" aria-labelledby="home-pillars-heading">
-      <h2 id="home-pillars-heading" data-cms-key="what_we_do_heading" class="ncs-home-h2">What We Focus On</h2>
-      <div class="ocs_grid" data-home-grid="pillars">
+    <!-- What We Do: Six Core Focus Areas -->
+    <h2 data-cms-key="what_we_do_v2_heading" class="ncs-home-h2">What We Do</h2>
+    <div class="ocs_grid ncs-home-wwd-grid">
 
-      <!-- Pillar 1 -->
-      <div class="ocs_grid-cell ocs_grid-cell--accent">
-        <h3 data-cms-key="pillar1_title">Making Friends &amp; Bringing Families Together</h3>
-        <img data-cms-img="pillar1_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/NCSNCF%20header.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/NCSNCF%20header.jpg" alt="Poway Padres softball team members and families smiling on the field">
-        <p data-cms-key="pillar1_desc" class="ocs_description">
-          Real friendships happen when people gather regularly. From Poway Padres softball practices, the annual Poway Heroes game, bowling parties, and parades to qualifying 2-night caregiver getaway retreats, we create warm spaces where athletes, parents, and neighbors make lasting connections.
+      <!-- 1. Housing -->
+      <article class="ocs_grid-cell ocs_grid-cell--accent">
+        <h3 data-cms-key="wwd1_title">Housing</h3>
+        <img data-cms-img="wwd1_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/NCSNCF.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/NCSNCF.jpg" alt="Families and supporters gathering in a courtyard during a community housing briefing">
+        <p data-cms-key="wwd1_desc" class="ocs_description">
+          Affordable housing options for developmentally disabled adults are limited nationwide. The Foundation is actively involved with other organizations, developers, community and civic leaders to address this crisis in housing.
         </p>
         <div class="ncs-home-card-actions">
-          <a data-cms-key="pillar1_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/calendar/">See Upcoming Gatherings &rarr;</a>
+          <a data-cms-key="wwd1_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="https://www.ncspecialneedsfoundation.com/housing-information" target="_blank" rel="noopener noreferrer">Learn More<span class="sr-only"> (opens in new tab)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- Pillar 2 -->
-      <div class="ocs_grid-cell ocs_grid-cell--alt">
-        <h3 data-cms-key="pillar2_title">Independent Housing Opportunities</h3>
-        <img data-cms-img="pillar2_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/NCSNCF.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/NCSNCF.jpg" alt="Families and supporters gathering in a courtyard during a community housing briefing">
-        <p data-cms-key="pillar2_desc" class="ocs_description">
-          Families deserve peace of mind about where their loved ones will live as adults. We partner with city officials, housing developers, and parents to expand safe, affordable independent living options in Poway—including Villa de Vida and Monte Vista.
+      <!-- 2. Jobs -->
+      <article class="ocs_grid-cell ocs_grid-cell--alt">
+        <h3 data-cms-key="wwd2_title">Jobs</h3>
+        <img data-cms-img="wwd2_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/community-fundrasing-event.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/community-fundrasing-event.jpg" alt="North County community supporters and local business partners gathered at a foundation event">
+        <p data-cms-key="wwd2_desc" class="ocs_description">
+          Meaningful employment is important for many members of the special needs community. We are active in the business community and seek to identify and create such opportunities.
         </p>
         <div class="ncs-home-card-actions">
-          <a data-cms-key="pillar2_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/about/#our-story">Our Housing Milestones &rarr;</a>
+          <a data-cms-key="wwd2_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="https://www.ncspecialneedsfoundation.com/jobs-info" target="_blank" rel="noopener noreferrer">Learn More<span class="sr-only"> (opens in new tab)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- Pillar 3 -->
-      <div class="ocs_grid-cell ocs_grid-cell--accent">
-        <h3 data-cms-key="pillar3_title">Educational &amp; Life Connections</h3>
-        <img data-cms-img="pillar3_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" alt="Community members visiting local Poway firefighters and learning together">
-        <p data-cms-key="pillar3_desc" class="ocs_description">
-          Learning and purpose do not stop at age 22. We connect adults with developmental disabilities and their families to post-high school continuing education, practical life skills, meaningful local job opportunities, and trusted North County support networks.
+      <!-- 3. Education -->
+      <article class="ocs_grid-cell ocs_grid-cell--accent">
+        <h3 data-cms-key="wwd3_title">Education</h3>
+        <img data-cms-img="wwd3_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/5df5d6_1200fb9059344939abe7a788312e6120~mv2.jpg" alt="Community members visiting local Poway firefighters and learning together">
+        <p data-cms-key="wwd3_desc" class="ocs_description">
+          Continuing education programs after high school are important to improve social and practical living skills. Over the years, we have been very involved in working with families and community leaders to expand these opportunities for the developmentally disabled.
         </p>
         <div class="ncs-home-card-actions">
-          <a data-cms-key="pillar3_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="{{ site.baseurl }}/resources/">Browse Community Resources &rarr;</a>
+          <a data-cms-key="wwd3_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="https://www.ncspecialneedsfoundation.com/education" target="_blank" rel="noopener noreferrer">Learn More<span class="sr-only"> (opens in new tab)</span></a>
         </div>
-      </div>
-      </div>
-    </section>
+      </article>
+
+      <!-- 4. Sport Activities -->
+      <article class="ocs_grid-cell ocs_grid-cell--alt">
+        <h3 data-cms-key="wwd4_title">Sport Activities</h3>
+        <img data-cms-img="wwd4_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/poway-padres-gold-medal.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/poway-padres-gold-medal.jpg" alt="Poway Padres Special Olympics softball team celebrating with gold medals">
+        <p data-cms-key="wwd4_desc" class="ocs_description">
+          We have been involved in the Special Olympics and local sports programs for over 24 years. Participation in these programs has been a great way for families to make new friends.
+        </p>
+        <div class="ncs-home-card-actions">
+          <a data-cms-key="wwd4_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="https://www.ncspecialneedsfoundation.com/sports-activies-info" target="_blank" rel="noopener noreferrer">Learn More<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </article>
+
+      <!-- 5. 2 Night Getaway -->
+      <article class="ocs_grid-cell ocs_grid-cell--accent">
+        <h3 data-cms-key="wwd5_title">2 Night Getaway</h3>
+        <img data-cms-img="wwd5_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/5df5d6_543ccb0e989145b9b6e843fb5ee4ea8d~mv2.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/5df5d6_543ccb0e989145b9b6e843fb5ee4ea8d~mv2.jpg" alt="Family members smiling together outdoors during a community getaway">
+        <p data-cms-key="wwd5_desc" class="ocs_description">
+          The Foundation recognizes the demands of care giving and offers a &ldquo;2 Night Getaway Retreat&rdquo; for qualified families.
+        </p>
+        <div class="ncs-home-card-actions">
+          <a data-cms-key="wwd5_btn" data-cms-link="true" class="ocs_btn pillar-btn" href="https://www.ncspecialneedsfoundation.com/caregiver-info" target="_blank" rel="noopener noreferrer">Learn More<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </article>
+
+      <!-- 6. Community Involvement -->
+      <article class="ocs_grid-cell ocs_grid-cell--alt">
+        <h3 data-cms-key="wwd6_title">Community Involvement</h3>
+        <img data-cms-img="wwd6_img" class="ncs-home-pillar-img" src="{{ site.baseurl }}/images/gallery/bowling-party-1.jpg" data-cms-fallback-src="{{ site.baseurl }}/images/gallery/bowling-party-1.jpg" alt="Poway special needs community members enjoying a group bowling social">
+        <p data-cms-key="wwd6_desc" class="ocs_description">
+          The Foundation takes an active role in various community activities, events and programs that bring awareness to the special needs community.
+        </p>
+      </article>
+
+    </div>
 
     <!-- Community Partners: Unified Social Club & Poway PASS -->
     <section class="ncs-home-partners ncs-home-section-block" data-home-section="partners" data-section-label="Community Groups &amp; Partners" aria-labelledby="home-partners-heading">

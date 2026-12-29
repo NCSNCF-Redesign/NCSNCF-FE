@@ -22,7 +22,19 @@
                 <div class="trigger">
                     <span id="ncsNavItems" class="ncs-nav-items">
                         <a class="page-link" href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a>
-                        <a class="page-link" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
+                        <div class="ncs-nav-dropdown">
+                            <button
+                                type="button"
+                                class="page-link ncs-nav-dropdown__toggle{% if page.url contains '/about' or page.url contains '/important-people' %} is-current{% endif %}"
+                                aria-expanded="false"
+                                aria-haspopup="menu"
+                                aria-controls="ncsNavMenu-about"
+                            >About<svg class="ncs-nav-dropdown__caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></button>
+                            <div id="ncsNavMenu-about" class="ncs-nav-dropdown__menu" role="menu">
+                                <a class="ncs-nav-dropdown__item" role="menuitem" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About Us</a>
+                                <a class="ncs-nav-dropdown__item" role="menuitem" href="{{ '/important-people/' | relative_url }}"{% if page.url contains '/important-people' %} aria-current="page"{% endif %}>Important People</a>
+                            </div>
+                        </div>
                         <a class="page-link" href="{{ '/resources/' | relative_url }}"{% if page.url contains '/resources' %} aria-current="page"{% endif %}>Resources</a>
                         <a class="page-link" href="{{ '/media/' | relative_url }}"{% if page.url contains '/media' %} aria-current="page"{% endif %}>Media</a>
                         <a class="page-link" href="{{ '/calendar/' | relative_url }}"{% if page.url contains '/calendar' or page.url contains '/event' %} aria-current="page"{% endif %}>Calendar</a>
@@ -58,7 +70,7 @@
         <div class="ncs-nav-editor__head">
             <div>
                 <h2 id="ncsNavEditorTitle" class="ncs-nav-editor__title">Edit Navigation</h2>
-                <p class="ncs-nav-editor__hint">Drag or use arrows to reorder. Edit titles and links inline.</p>
+                <p class="ncs-nav-editor__hint">Drag or use arrows to reorder. Use + Sub to turn any tab into a dropdown menu.</p>
             </div>
             <button type="button" id="ncsNavEditorClose" class="ncs-nav-editor__icon-btn" aria-label="Close navigation editor">&times;</button>
         </div>
@@ -89,26 +101,51 @@
 
       // Instant hydration of cached custom navigation bar items (prevents flicker)
       try {
-        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v2');
+        var rawNav = window.localStorage.getItem('ncsncf_nav_items_v3');
         if (rawNav) {
           var parsedNav = JSON.parse(rawNav);
           var navContainer = document.getElementById('ncsNavItems');
           if (navContainer && Array.isArray(parsedNav) && parsedNav.length > 0) {
             var curPath = window.location.pathname.replace(/\/+$/, '') || '/';
-            navContainer.innerHTML = parsedNav.map(function (item) {
+            var resolveHref = function (raw) {
+              var r = String(raw || '/').trim() || '/';
+              var isExt = /^https?:\/\//i.test(r);
+              return { isExt: isExt, href: isExt ? r : (r.charAt(0) === '/' ? (base + r) : r) };
+            };
+            var matchesPath = function (resolved) {
+              if (resolved.isExt) return false;
+              var norm = resolved.href.replace(/\/+$/, '') || '/';
+              return norm === curPath || (norm !== '/' && curPath.indexOf(norm) === 0);
+            };
+            var caretSvg = '<svg class="ncs-nav-dropdown__caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg>';
+            navContainer.innerHTML = parsedNav.map(function (item, idx) {
               var title = String(item && item.title || '').trim();
-              var rawHref = String(item && item.href || '/').trim() || '/';
               if (!title) return '';
-              var isExt = /^https?:\/\//i.test(rawHref);
-              var href = isExt ? rawHref : (rawHref.charAt(0) === '/' ? (base + rawHref) : rawHref);
-              var normHref = isExt ? '' : (href.replace(/\/+$/, '') || '/');
-              var isCurrent = !isExt && (
-                normHref === curPath ||
-                (normHref !== '/' && curPath.indexOf(normHref) === 0)
-              );
+              var children = Array.isArray(item && item.children)
+                ? item.children.filter(function (c) { return c && String(c.title || '').trim(); })
+                : [];
+              if (!item.isCta && children.length > 0) {
+                var menuId = 'ncsNavMenu-' + esc(String(item.id || idx));
+                var anyChildCurrent = false;
+                var childHtml = children.map(function (child) {
+                  var cTitle = String(child.title || '').trim();
+                  var cRes = resolveHref(child.href);
+                  var cCurr = matchesPath(cRes);
+                  if (cCurr) anyChildCurrent = true;
+                  var cExt = cRes.isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+                  return '<a class="ncs-nav-dropdown__item" role="menuitem" href="' + esc(cRes.href) + '"' + (cCurr ? ' aria-current="page"' : '') + cExt + '>' + esc(cTitle) + '</a>';
+                }).join('');
+                var pCurr = anyChildCurrent || matchesPath(resolveHref(item.href));
+                return '<div class="ncs-nav-dropdown">' +
+                  '<button type="button" class="page-link ncs-nav-dropdown__toggle' + (pCurr ? ' is-current' : '') + '" aria-expanded="false" aria-haspopup="menu" aria-controls="' + menuId + '">' + esc(title) + caretSvg + '</button>' +
+                  '<div id="' + menuId + '" class="ncs-nav-dropdown__menu" role="menu">' + childHtml + '</div>' +
+                '</div>';
+              }
+              var res = resolveHref(item && item.href);
+              var isCurrent = matchesPath(res);
               var cls = item.isCta ? 'ocs__btn ncs-nav-donate' : 'page-link';
-              var extAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
-              return '<a class="' + cls + '" href="' + esc(href) + '"' + (isCurrent ? ' aria-current="page"' : '') + extAttrs + '>' + esc(title) + '</a>';
+              var extAttrs = res.isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+              return '<a class="' + cls + '" href="' + esc(res.href) + '"' + (isCurrent ? ' aria-current="page"' : '') + extAttrs + '>' + esc(title) + '</a>';
             }).join('');
           }
         }

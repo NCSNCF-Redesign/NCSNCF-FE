@@ -106,6 +106,7 @@ function renderEventsInto(gridContainer, list) {
         <p class="ncs-home-event-desc">
           ${evt.location ? 'Location: ' + evt.location : (evt.price ? 'Price: $' + evt.price : 'Open community event')}
         </p>
+        ${evt.accessibility ? `<p class="ncs-home-event-desc"><strong>Accessibility:</strong> ${evt.accessibility}</p>` : ''}
         <div class="ncs-home-event-cta">
           <a class="ocs_btn ocs_btn--compact" href="${eventDetailUrl}">
             RSVP &amp; Event Details &rarr;

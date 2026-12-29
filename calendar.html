@@ -61,6 +61,7 @@ show_reading_time: false
       <li><strong>When:</strong> <span id="preview-date"></span></li>
       <li><strong>Where:</strong> <span id="preview-location"></span></li>
       <li id="preview-format-row" hidden><strong>Format:</strong> <span id="preview-format"></span></li>
+      <li id="preview-accessibility-row" hidden><strong>Accessibility:</strong> <span id="preview-accessibility"></span></li>
     </ul>
     <p id="preview-description" class="ocs__description ncs-cal-preview__desc"></p>
     <p class="ncs-cal-preview__hint">Click event for full details &amp; RSVP</p>
@@ -136,6 +137,8 @@ show_reading_time: false
     const previewLocationEl = document.getElementById('preview-location');
     const previewFormatRowEl = document.getElementById('preview-format-row');
     const previewFormatEl = document.getElementById('preview-format');
+    const previewAccessibilityRowEl = document.getElementById('preview-accessibility-row');
+    const previewAccessibilityEl = document.getElementById('preview-accessibility');
     const previewDescEl = document.getElementById('preview-description');
 
     let allEvents = [];
@@ -688,6 +691,9 @@ show_reading_time: false
         ['Where:', item.location || 'Location TBD']
       ];
       if (item.format) metaItems.push(['Format:', item.format]);
+      if (item.accessibility && String(item.accessibility).trim()) {
+        metaItems.push(['Accessibility:', String(item.accessibility).trim()]);
+      }
 
       metaItems.forEach(([label, val]) => {
         const li = document.createElement('li');
@@ -805,6 +811,17 @@ show_reading_time: false
       } else {
         previewFormatEl.textContent = '';
         previewFormatRowEl.hidden = true;
+      }
+
+      if (previewAccessibilityRowEl && previewAccessibilityEl) {
+        const accessText = String(item.accessibility || '').trim();
+        if (accessText) {
+          previewAccessibilityEl.textContent = accessText;
+          previewAccessibilityRowEl.hidden = false;
+        } else {
+          previewAccessibilityEl.textContent = '';
+          previewAccessibilityRowEl.hidden = true;
+        }
       }
 
       previewDescEl.textContent = item.description || 'More details coming soon.';
@@ -1044,7 +1061,9 @@ show_reading_time: false
       },
       eventDidMount: function (info) {
         info.el.removeAttribute('title');
-        info.el.setAttribute('aria-label', info.event.title);
+        const origEvt = info.event.extendedProps.original;
+        const accessLabel = origEvt && origEvt.accessibility ? `. Accessibility: ${origEvt.accessibility}` : '';
+        info.el.setAttribute('aria-label', `${info.event.title}${accessLabel}`);
         info.el.setAttribute('tabindex', '0');
         info.el.setAttribute('role', 'button');
 
